@@ -1,8 +1,19 @@
 import * as React from "react"
-import { DynamicIcon, type IconName } from "lucide-react/dynamic"
+import type { LucideIcon } from "lucide-react"
 
 import { iconCodes } from "@/lib/icon-codes"
 import { Input } from "@/components/ui/input"
+
+type IconSet = Record<string, LucideIcon | undefined>
+
+let iconSetPromise: Promise<IconSet> | null = null
+
+function loadIconSet() {
+  iconSetPromise ??= import("virtual:lucide-icon-set").then(
+    (mod) => mod.iconSet
+  )
+  return iconSetPromise
+}
 
 function componentName(code: string) {
   return (
@@ -15,6 +26,7 @@ function componentName(code: string) {
 
 export default function IconGallery() {
   const [query, setQuery] = React.useState("")
+  const [icons, setIcons] = React.useState<IconSet | null>(null)
   const [tip, setTip] = React.useState<{
     name: string
     x: number
@@ -28,6 +40,18 @@ export default function IconGallery() {
           componentName(code).toLowerCase().includes(normalized)
       )
     : iconCodes
+
+  React.useEffect(() => {
+    let active = true
+    loadIconSet().then((set) => {
+      if (active) {
+        setIcons(set)
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   React.useEffect(() => {
     if (!tip) {
@@ -53,27 +77,51 @@ export default function IconGallery() {
           className="sm:max-w-64"
         />
       </div>
-      {visible.length === 0 ? (
+      {icons == null ? (
+        <p className="py-12 text-center text-sm text-muted-foreground">
+          아이콘을 불러오는 중
+        </p>
+      ) : visible.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted-foreground">
           해당하는 아이콘이 없습니다
         </p>
       ) : (
         <div className="flex flex-wrap gap-0.5">
-          {visible.map((code) => (
-            <IconButton
-              key={code}
-              code={code}
-              onShow={(name, target) => {
-                const rect = target.getBoundingClientRect()
-                setTip({
-                  name,
-                  x: rect.left + rect.width / 2,
-                  y: rect.top,
-                })
-              }}
-              onHide={() => setTip(null)}
-            />
-          ))}
+          {visible.map((code) => {
+            const name = componentName(code)
+            const Icon = icons[code]
+            return (
+              <button
+                key={code}
+                type="button"
+                aria-label={name}
+                onMouseEnter={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect()
+                  setTip({
+                    name,
+                    x: rect.left + rect.width / 2,
+                    y: rect.top,
+                  })
+                }}
+                onFocus={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect()
+                  setTip({
+                    name,
+                    x: rect.left + rect.width / 2,
+                    y: rect.top,
+                  })
+                }}
+                onMouseLeave={() => setTip(null)}
+                onBlur={() => setTip(null)}
+                onClick={() => {
+                  void navigator.clipboard.writeText(name)
+                }}
+                className="inline-flex size-8 items-center justify-center rounded-md text-foreground [content-visibility:auto] [contain-intrinsic-size:2rem] hover:bg-muted"
+              >
+                {Icon ? <Icon className="size-4" /> : null}
+              </button>
+            )
+          })}
         </div>
       )}
       {tip ? (
@@ -86,58 +134,5 @@ export default function IconGallery() {
         </div>
       ) : null}
     </div>
-  )
-}
-
-function IconButton({
-  code,
-  onShow,
-  onHide,
-}: {
-  code: string
-  onShow: (name: string, target: HTMLButtonElement) => void
-  onHide: () => void
-}) {
-  const ref = React.useRef<HTMLButtonElement>(null)
-  const [shown, setShown] = React.useState(false)
-  const name = componentName(code)
-
-  React.useEffect(() => {
-    const node = ref.current
-    if (!node) {
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setShown(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: "160px" }
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <button
-      ref={ref}
-      type="button"
-      aria-label={name}
-      onMouseEnter={(event) => onShow(name, event.currentTarget)}
-      onFocus={(event) => onShow(name, event.currentTarget)}
-      onMouseLeave={onHide}
-      onBlur={onHide}
-      onClick={() => {
-        void navigator.clipboard.writeText(name)
-      }}
-      className="inline-flex size-8 items-center justify-center rounded-md text-foreground [content-visibility:auto] [contain-intrinsic-size:2rem] hover:bg-muted"
-    >
-      {shown ? (
-        <DynamicIcon name={code as IconName} className="size-4" />
-      ) : null}
-    </button>
   )
 }
