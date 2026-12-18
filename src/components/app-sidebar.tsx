@@ -187,7 +187,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               render={<a href="#" />}
             >
               <CommandIcon className="size-5!" />
-              <span className="text-base font-semibold">박준화연습용</span>
+              <span className="text-base font-semibold">샘플사이트</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
