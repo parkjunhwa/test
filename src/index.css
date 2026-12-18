@@ -131,3 +131,23 @@
     @apply font-sans;
     }
 }
+
+.sidebar-preview {
+  position: relative;
+  isolation: isolate;
+  height: 36rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--background);
+}
+
+.sidebar-preview [data-slot="sidebar-wrapper"] {
+  height: 36rem;
+  min-height: 36rem;
+}
+
+.sidebar-preview [data-slot="sidebar-container"] {
+  position: absolute;
+  height: 100%;
+}
