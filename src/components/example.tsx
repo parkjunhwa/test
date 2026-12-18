@@ -1,17 +1,65 @@
+import * as React from "react"
 import { cn } from "cn"
 
-function ExampleWrapper({ className, ...props }: React.ComponentProps<"div">) {
+function columnCount(width: number) {
+  if (width >= 1400) return 6
+  if (width >= 960) return 4
+  if (width >= 700) return 3
+  if (width >= 480) return 2
+  return 1
+}
+
+function ExampleWrapper({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const [columns, setColumns] = React.useState(1)
+  const items = React.Children.toArray(children)
+  const columnTotal = Math.min(columns, Math.max(items.length, 1))
+  const buckets = Array.from({ length: columnTotal }, () => [] as React.ReactNode[])
+
+  items.forEach((item, index) => {
+    buckets[index % columnTotal].push(item)
+  })
+
+  React.useLayoutEffect(() => {
+    const node = ref.current
+    if (!node) return
+
+    const update = () => {
+      const next = columnCount(node.clientWidth)
+      setColumns((current) => (current === next ? current : next))
+    }
+
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="w-full bg-muted dark:bg-background">
+    <div className="w-full">
       <div
+        ref={ref}
         data-slot="example-wrapper"
         className={cn(
-          "mx-auto grid w-full max-w-5xl min-w-0 items-start gap-8 p-4 pt-2 sm:gap-12 sm:p-6 md:grid-cols-2 md:gap-8 lg:p-12 2xl:max-w-6xl",
-
-          className
+          "flex w-full min-w-0 items-start gap-2 p-2 sm:p-3",
+          className,
+          "max-w-none 2xl:max-w-none"
         )}
         {...props}
-      />
+      >
+        {buckets.map((bucket, index) => (
+          <div
+            key={index}
+            className="flex min-w-0 flex-1 flex-col gap-2"
+          >
+            {bucket}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -29,24 +77,21 @@ function Example({
   return (
     <div
       data-slot="example"
-      className={cn(
-        "mx-auto flex w-full max-w-lg min-w-0 flex-col gap-3 self-stretch lg:max-w-none",
-        containerClassName
-      )}
+      className={cn("flex w-full min-w-0 flex-col", containerClassName)}
       {...props}
     >
-      {title && (
-        <h4 className="px-1 text-xl font-semibold tracking-tight text-foreground">
-          {title}
-        </h4>
-      )}
       <div
         data-slot="example-content"
         className={cn(
-          "flex min-w-0 flex-1 flex-col items-start gap-6 rounded-xl bg-card p-12 text-foreground style-lyra:rounded-none style-sera:rounded-none *:[div:not([class*='w-'])]:w-full",
+          "flex min-w-0 flex-col items-start gap-3 overflow-x-auto rounded-xl bg-card p-3 text-foreground sm:p-4 style-lyra:rounded-none style-sera:rounded-none *:[div:not([class*='w-'])]:w-full",
           className
         )}
       >
+        {title && (
+          <h4 className="text-base font-semibold tracking-tight text-foreground">
+            {title}
+          </h4>
+        )}
         {children}
       </div>
     </div>

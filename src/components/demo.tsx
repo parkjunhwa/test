@@ -67,8 +67,8 @@ export function Demo() {
   )
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-muted p-4 sm:p-6 lg:p-12 dark:bg-background">
-      <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+    <div className="w-full bg-muted p-4 sm:p-6 lg:p-8 dark:bg-background">
+      <div className="mx-auto grid max-w-3xl items-start gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-4">
           <Card>
             <CardHeader>

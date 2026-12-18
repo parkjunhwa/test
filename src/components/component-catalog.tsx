@@ -203,9 +203,9 @@ export function ComponentCatalog() {
         <section
           key={section.id}
           id={section.id}
-          className="scroll-mt-4 border-b"
+          className="scroll-mt-4 border-b bg-muted dark:bg-background"
         >
-          <h3 className="px-4 pt-10 pb-2 text-3xl font-semibold tracking-tight lg:px-6">
+          <h3 className="px-4 pt-6 pb-1 text-3xl font-semibold tracking-tight lg:px-6">
             {section.title}
           </h3>
           <ExampleBoundary name={section.title}>
