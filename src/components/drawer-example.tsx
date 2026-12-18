@@ -23,7 +23,7 @@ const PARAGRAPHS = [
   "2단계 인증은 계정에 보안을 한 겹 더합니다. 켜면 비밀번호와 함께 인증 앱의 코드를 입력해야 합니다. 결제 수단이나 민감한 정보를 저장한다면 켜 두는 것이 좋습니다.",
   "계속하면 서비스 약관과 개인정보 처리방침에 동의하게 됩니다. 제품 개선, 맞춤 경험, 문제 해결을 위해 사용 데이터를 수집합니다. 계정 설정에서 언제든 데이터를 내보내거나 삭제할 수 있습니다. 외부 서비스는 각자의 정책이 있으니 연결 전에 확인하세요.",
   "Refunds are processed within five to ten business days after we receive your return. Items must be unused and in their original packaging to qualify. Shipping costs are non-refundable unless the return is due to our error or a defective product. Once approved, the refund is issued to your original payment method; credit card refunds may take an additional billing cycle to appear on your statement. If you paid with store credit, the balance is restored to your account immediately. Contact support if you haven't received your refund after two weeks.",
-  "마지막 업데이트: 2026년 3월 12일",
+  "마지막 업데이트: 2026.03.12",
   "프로로 업그레이드하면 프로젝트 무제한, 우선 지원, 고급 분석을 사용할 수 있습니다. 결제 설정에서 언제든 취소할 수 있습니다.",
   "아직 이메일을 확인하지 않았습니다. 가입할 때 보낸 확인 링크를 받은편지함에서 확인하세요. 링크는 24시간 뒤 만료되며, 아래에서 다시 받을 수 있습니다.",
   "무료 요금제는 API 요청이 시간당 1,000회로 제한됩니다. 넘으면 Retry-After 헤더와 함께 429 응답이 돌아옵니다. 유료 요금제는 한도가 더 높고 전담 지원이 있습니다. 웹훅은 대상이 2xx가 아니면 최대 세 번 재시도합니다.",

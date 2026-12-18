@@ -6,9 +6,18 @@ import {
   type DayButton,
   type Locale,
 } from "react-day-picker"
+import { ko } from "react-day-picker/locale"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
+
+const koCalendar: Locale = {
+  ...ko,
+  options: {
+    ...ko.options,
+    weekStartsOn: 0,
+  },
+}
 
 function Calendar({
   className,
@@ -16,7 +25,8 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
-  locale,
+  locale = koCalendar,
+  weekStartsOn = 0,
   formatters,
   components,
   ...props
@@ -36,9 +46,13 @@ function Calendar({
       )}
       captionLayout={captionLayout}
       locale={locale}
+      weekStartsOn={weekStartsOn}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString(locale?.code, { month: "short" }),
+          String(date.getMonth() + 1).padStart(2, "0"),
+        formatYearDropdown: (date) => String(date.getFullYear()),
+        formatCaption: (date) =>
+          `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}`,
         ...formatters,
       }}
       classNames={{
@@ -185,6 +199,7 @@ function CalendarDayButton({
   locale,
   ...props
 }: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
+  void locale
   const defaultClassNames = getDefaultClassNames()
 
   const ref = React.useRef<HTMLButtonElement>(null)
@@ -196,7 +211,7 @@ function CalendarDayButton({
     <Button
       variant="ghost"
       size="icon"
-      data-day={day.date.toLocaleDateString(locale?.code)}
+      data-day={`${day.date.getFullYear()}.${String(day.date.getMonth() + 1).padStart(2, "0")}.${String(day.date.getDate()).padStart(2, "0")}`}
       data-selected-single={
         modifiers.selected &&
         !modifiers.range_start &&

@@ -30,15 +30,15 @@ function Example({
     <div
       data-slot="example"
       className={cn(
-        "mx-auto flex w-full max-w-lg min-w-0 flex-col gap-1 self-stretch lg:max-w-none",
+        "mx-auto flex w-full max-w-lg min-w-0 flex-col gap-3 self-stretch lg:max-w-none",
         containerClassName
       )}
       {...props}
     >
       {title && (
-        <div className="px-1.5 py-2 text-xs font-medium text-muted-foreground">
+        <h4 className="px-1 text-xl font-semibold tracking-tight text-foreground">
           {title}
-        </div>
+        </h4>
       )}
       <div
         data-slot="example-content"

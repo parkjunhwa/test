@@ -1356,7 +1356,7 @@ function ItemFooterExamples() {
     <Example title="항목 바닥글">
       <Item>
         <ItemContent>
-          <ItemTitle>2024년 4분기 보고서</ItemTitle>
+          <ItemTitle>2024.10.01–2024.12.31 보고서</ItemTitle>
           <ItemDescription>
             4분기 매출, 비용, 성장 지표가 담긴 재무 요약입니다.
           </ItemDescription>

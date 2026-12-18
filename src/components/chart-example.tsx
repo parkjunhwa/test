@@ -121,7 +121,7 @@ function ChartAreaExample() {
                 <TrendingUpIcon className="size-4" />
               </div>
               <div className="flex items-center gap-2 leading-none text-muted-foreground">
-                2024년 1월 - 6월
+                2024.01.01 - 2024.06.30
               </div>
             </div>
           </div>
@@ -157,7 +157,7 @@ function ChartBarExample() {
       <Card className="w-full">
         <CardHeader>
           <CardTitle>막대 차트 - 여러 계열</CardTitle>
-          <CardDescription>2024년 1월 - 6월</CardDescription>
+          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
         </CardHeader>
         <CardContent>
           <ChartContainer config={barChartConfig}>
@@ -219,7 +219,7 @@ function ChartLineExample() {
       <Card className="w-full">
         <CardHeader>
           <CardTitle>선 차트 - 여러 계열</CardTitle>
-          <CardDescription>2024년 1월 - 6월</CardDescription>
+          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
         </CardHeader>
         <CardContent>
           <ChartContainer config={lineChartConfig}>
@@ -319,7 +319,7 @@ function ChartPieExample() {
       <Card className="w-full">
         <CardHeader className="items-center pb-0">
           <CardTitle>원형 차트 - 글자가 있는 도넛</CardTitle>
-          <CardDescription>2024년 1월 - 6월</CardDescription>
+          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 pb-0">
           <ChartContainer
@@ -442,7 +442,7 @@ function ChartRadarExample() {
             <TrendingUpIcon className="size-4" />
           </div>
           <div className="flex items-center gap-2 leading-none text-muted-foreground">
-            2024년 1월 - 6월
+            2024.01.01 - 2024.06.30
           </div>
         </CardFooter>
       </Card>
@@ -470,7 +470,7 @@ function ChartRadialExample() {
       <Card className="w-full">
         <CardHeader>
           <CardTitle>원형 진행 차트 - 모양</CardTitle>
-          <CardDescription>2024년 1월 - 6월</CardDescription>
+          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 pb-0">
           <ChartContainer

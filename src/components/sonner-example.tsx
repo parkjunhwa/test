@@ -35,7 +35,7 @@ function SonnerWithDescription() {
       <Button
         onClick={() =>
           toast("일정이 생성되었습니다", {
-            description: "1월 3일 월요일 오후 6시",
+            description: "2026.01.03 18:00",
           })
         }
         variant="outline"

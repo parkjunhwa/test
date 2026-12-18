@@ -761,7 +761,7 @@ function SliderFields() {
             step={5}
           />
           <FieldDescription>
-            ${priceRange[0]} - ${priceRange[1]}
+            ₩{priceRange[0].toLocaleString("ko-KR")},000 - ₩{priceRange[1].toLocaleString("ko-KR")},000
           </FieldDescription>
         </Field>
         <Field>

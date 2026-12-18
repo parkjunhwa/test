@@ -30,6 +30,13 @@ import {
 
 export const description = "An interactive area chart"
 
+function formatYmd(value: string | number | Date) {
+  const date = new Date(value)
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  return `${date.getFullYear()}.${month}.${day}`
+}
+
 const chartData = [
   { date: "2024-04-01", desktop: 222, mobile: 150 },
   { date: "2024-04-02", desktop: 97, mobile: 180 },
@@ -269,23 +276,14 @@ export function ChartAreaInteractive() {
               axisLine={false}
               tickMargin={8}
               minTickGap={32}
-              tickFormatter={(value) => {
-                const date = new Date(value)
-                return date.toLocaleDateString("ko-KR", {
-                  month: "short",
-                  day: "numeric",
-                })
-              }}
+              tickFormatter={(value) => formatYmd(value)}
             />
             <ChartTooltip
               cursor={false}
               content={
                 <ChartTooltipContent
                   labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString("ko-KR", {
-                      month: "short",
-                      day: "numeric",
-                    })
+                    return formatYmd(value)
                   }}
                   indicator="dot"
                 />

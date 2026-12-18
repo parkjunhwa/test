@@ -163,13 +163,13 @@ function InputWithSelect() {
     <Example title="선택 포함">
       <div className="flex w-full gap-2">
         <Input type="text" placeholder="금액 입력" className="flex-1" />
-        <Select defaultValue="usd">
+        <Select defaultValue="krw">
           <SelectTrigger className="w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="usd">USD</SelectItem>
+              <SelectItem value="krw">KRW</SelectItem>
               <SelectItem value="eur">EUR</SelectItem>
               <SelectItem value="gbp">GBP</SelectItem>
             </SelectGroup>

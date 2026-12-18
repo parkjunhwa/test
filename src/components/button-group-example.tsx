@@ -195,7 +195,7 @@ function ButtonGroupWithDropdown() {
 }
 
 const currencyItems = [
-  { label: "$", value: "$" },
+  { label: "₩", value: "₩" },
   { label: "€", value: "€" },
   { label: "£", value: "£" },
 ]

@@ -156,10 +156,10 @@ function AnalyticsPage() {
 
 function ProjectsPage() {
   const projects = [
-    { name: "웹사이트 개편", owner: "김서연", due: "12월 28일", status: "진행 중" },
-    { name: "모바일 앱", owner: "박서준", due: "1월 15일", status: "검토" },
-    { name: "결제 개선", owner: "이하은", due: "12월 20일", status: "완료" },
-    { name: "디자인 시스템", owner: "김민준", due: "2월 3일", status: "시작 전" },
+    { name: "웹사이트 개편", owner: "김서연", due: "2026.12.28", status: "진행 중" },
+    { name: "모바일 앱", owner: "박서준", due: "2027.01.15", status: "검토" },
+    { name: "결제 개선", owner: "이하은", due: "2026.12.20", status: "완료" },
+    { name: "디자인 시스템", owner: "김민준", due: "2027.02.03", status: "시작 전" },
   ]
 
   return (
@@ -252,8 +252,8 @@ function LibraryPage() {
 
 function ReportsPage() {
   const reports = [
-    { name: "4분기 매출", period: "2026년 10월–12월" },
-    { name: "주간 방문자", period: "12월 8일–14일" },
+    { name: "4분기 매출", period: "2026.10.01–2026.12.31" },
+    { name: "주간 방문자", period: "2026.12.08–2026.12.14" },
     { name: "팀 활동", period: "12월" },
   ]
 

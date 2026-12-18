@@ -26,7 +26,7 @@ function ToastBasic() {
         onClick={() =>
           toast.add({
             title: "일정이 만들어졌습니다",
-            description: "12월 3일 일요일 오전 9시",
+            description: "2026.12.03 09:00",
           })
         }
       >

@@ -37,43 +37,43 @@ const invoices = [
   {
     invoice: "INV001",
     paymentStatus: "결제됨",
-    totalAmount: "$250.00",
+    totalAmount: "₩250,000",
     paymentMethod: "신용카드",
   },
   {
     invoice: "INV002",
     paymentStatus: "대기",
-    totalAmount: "$150.00",
+    totalAmount: "₩150,000",
     paymentMethod: "페이팔",
   },
   {
     invoice: "INV003",
     paymentStatus: "미결제",
-    totalAmount: "$350.00",
+    totalAmount: "₩350,000",
     paymentMethod: "계좌 이체",
   },
   {
     invoice: "INV004",
     paymentStatus: "결제됨",
-    totalAmount: "$450.00",
+    totalAmount: "₩450,000",
     paymentMethod: "신용카드",
   },
   {
     invoice: "INV005",
     paymentStatus: "결제됨",
-    totalAmount: "$550.00",
+    totalAmount: "₩550,000",
     paymentMethod: "페이팔",
   },
   {
     invoice: "INV006",
     paymentStatus: "대기",
-    totalAmount: "$200.00",
+    totalAmount: "₩200,000",
     paymentMethod: "계좌 이체",
   },
   {
     invoice: "INV007",
     paymentStatus: "미결제",
-    totalAmount: "$300.00",
+    totalAmount: "₩300,000",
     paymentMethod: "신용카드",
   },
 ]
@@ -150,7 +150,7 @@ function TableWithFooter() {
         <TableFooter>
           <TableRow>
             <TableCell colSpan={3}>합계</TableCell>
-            <TableCell className="text-right">$2,500.00</TableCell>
+            <TableCell className="text-right">₩2,500,000</TableCell>
           </TableRow>
         </TableFooter>
       </Table>
@@ -262,7 +262,7 @@ function TableWithActions() {
         <TableBody>
           <TableRow>
             <TableCell className="font-medium">무선 마우스</TableCell>
-            <TableCell>$29.99</TableCell>
+            <TableCell>₩29,900</TableCell>
             <TableCell className="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger
@@ -287,7 +287,7 @@ function TableWithActions() {
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">기계식 키보드</TableCell>
-            <TableCell>$129.99</TableCell>
+            <TableCell>₩129,900</TableCell>
             <TableCell className="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger
@@ -312,7 +312,7 @@ function TableWithActions() {
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">USB-C 허브</TableCell>
-            <TableCell>$49.99</TableCell>
+            <TableCell>₩49,900</TableCell>
             <TableCell className="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger
@@ -436,7 +436,7 @@ function TableWithInput() {
                 min="0"
               />
             </TableCell>
-            <TableCell>$29.99</TableCell>
+            <TableCell>₩29,900</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">기계식 키보드</TableCell>
@@ -448,7 +448,7 @@ function TableWithInput() {
                 min="0"
               />
             </TableCell>
-            <TableCell>$129.99</TableCell>
+            <TableCell>₩129,900</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">USB-C 허브</TableCell>
@@ -460,7 +460,7 @@ function TableWithInput() {
                 min="0"
               />
             </TableCell>
-            <TableCell>$49.99</TableCell>
+            <TableCell>₩49,900</TableCell>
           </TableRow>
         </TableBody>
       </Table>

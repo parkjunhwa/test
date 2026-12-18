@@ -1,7 +1,7 @@
 import * as React from "react"
 import { addDays, format } from "date-fns"
+import { ko } from "date-fns/locale"
 import { type DateRange } from "react-day-picker"
-import { es } from "react-day-picker/locale"
 
 import {
   Example,
@@ -22,6 +22,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { CalendarIcon, Clock2Icon, ChevronDownIcon } from "lucide-react"
+
+function formatKo(date: Date) {
+  return format(date, "yyyy.MM.dd", { locale: ko })
+}
 
 export default function CalendarExample() {
   return (
@@ -156,7 +160,6 @@ function CalendarRangeMultipleMonths() {
             selected={range}
             onSelect={setRange}
             numberOfMonths={3}
-            locale={es}
             fixedWeeks
           />
         </CardContent>
@@ -270,11 +273,6 @@ function CalendarCustomDays() {
             numberOfMonths={1}
             captionLayout="dropdown"
             className="[--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
-            formatters={{
-              formatMonthDropdown: (date) => {
-                return date.toLocaleString("default", { month: "long" })
-              },
-            }}
             components={{
               DayButton: ({ children, modifiers, day, ...props }) => {
                 const isWeekend =
@@ -284,7 +282,7 @@ function CalendarCustomDays() {
                   <CalendarDayButton day={day} modifiers={modifiers} {...props}>
                     {children}
                     {!modifiers.outside && (
-                      <span>{isWeekend ? "$120" : "$100"}</span>
+                      <span>{isWeekend ? "12만원" : "10만원"}</span>
                     )}
                   </CalendarDayButton>
                 )
@@ -367,7 +365,7 @@ function DatePickerSimple() {
             }
           >
             <CalendarIcon data-icon="inline-start" />
-            {date ? format(date, "PPP") : <span>날짜 선택</span>}
+            {date ? formatKo(date) : <span>날짜 선택</span>}
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
             <Calendar mode="single" selected={date} onSelect={setDate} />
@@ -402,11 +400,11 @@ function DatePickerWithRange() {
             {date?.from ? (
               date.to ? (
                 <>
-                  {format(date.from, "LLL dd, y")} -{" "}
-                  {format(date.to, "LLL dd, y")}
+                  {formatKo(date.from)} -{" "}
+                  {formatKo(date.to)}
                 </>
               ) : (
-                format(date.from, "LLL dd, y")
+                formatKo(date.from)
               )
             ) : (
               <span>날짜 선택</span>
@@ -447,7 +445,7 @@ function DataPickerWithDropdowns() {
               />
             }
           >
-            {date ? format(date, "PPP") : <span>날짜 선택</span>}
+            {date ? formatKo(date) : <span>날짜 선택</span>}
             <ChevronDownIcon data-icon="inline-start" className="ml-auto" />
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">

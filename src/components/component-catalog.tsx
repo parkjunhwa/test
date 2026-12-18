@@ -194,7 +194,7 @@ export function ComponentCatalog() {
   return (
     <div id="components" className="scroll-mt-4 border-t">
       <div className="flex items-baseline justify-between gap-3 px-4 pt-6 lg:px-6">
-        <h2 className="text-base font-semibold">Base UI 컴포넌트</h2>
+        <h2 className="text-3xl font-semibold tracking-tight">Base UI 컴포넌트</h2>
         <p className="text-xs text-muted-foreground">
           {sections.length}개 예제
         </p>
@@ -205,7 +205,7 @@ export function ComponentCatalog() {
           id={section.id}
           className="scroll-mt-4 border-b"
         >
-          <h3 className="px-4 pt-6 text-sm font-medium lg:px-6">
+          <h3 className="px-4 pt-10 pb-2 text-3xl font-semibold tracking-tight lg:px-6">
             {section.title}
           </h3>
           <ExampleBoundary name={section.title}>

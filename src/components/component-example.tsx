@@ -90,7 +90,7 @@ function CardExample() {
         <CardHeader>
           <CardTitle>옵저버빌리티 플러스가 모니터링을 대체합니다</CardTitle>
           <CardDescription>
-            자연어로 데이터를 살펴보는 새로운 방식으로 바꿔 보세요. 2025년 11월부터 프로 요금제에서 모니터링을 제공하지 않습니다
+            자연어로 데이터를 살펴보는 새로운 방식으로 바꿔 보세요. 2025.11.01부터 프로 요금제에서 모니터링을 제공하지 않습니다
           </CardDescription>
         </CardHeader>
         <CardFooter>
