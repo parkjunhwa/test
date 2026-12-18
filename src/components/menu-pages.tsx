@@ -17,7 +17,7 @@ const pages = [
   { id: "team", title: "팀", hint: "구성원과 역할" },
   { id: "library", title: "데이터 라이브러리", hint: "보관 중인 데이터" },
   { id: "reports", title: "보고서", hint: "기간별 리포트" },
-  { id: "assistant", title: "문서 도우미", hint: "기술과 운영 장점" },
+  { id: "assistant", title: "문서 도우미", hint: "shadcn, 기술과 운영 장점" },
   { id: "settings", title: "설정", hint: "알림과 환경설정" },
   { id: "help", title: "도움말", hint: "자주 묻는 질문" },
 ]
@@ -285,6 +285,10 @@ function ReportsPage() {
 function AssistantPage() {
   const points = [
     {
+      title: "shadcn으로 부품을 프로젝트 안에 둡니다",
+      body: "shadcn은 화면을 외부 라이브러리에 가두지 않습니다. 버튼, 대화상자, 표 같은 부품이 이 저장소의 코드로 들어와 Base UI와 Tailwind 토큰에 연결됩니다. 스타일과 변형이 정리되어 있어 같은 품질로 바로 배치하고, 동작을 바꿔야 할 때는 그 파일만 고치면 됩니다.",
+    },
+    {
       title: "컴포넌트를 바꿔도 화면이 따라옵니다",
       body: "버튼, 입력, 대화상자, 표는 화면과 분리된 공통 컴포넌트입니다. 부품의 구조나 스타일을 바꾸면 그 부품을 쓰는 화면이 함께 맞춰집니다. 화면마다 마크업을 다시 쓰지 않아도 기술과 컴포넌트를 교체할 수 있습니다.",
     },
@@ -320,7 +324,7 @@ function AssistantPage() {
         <CardHeader>
           <CardTitle>부품을 조립하면 화면이 됩니다</CardTitle>
           <CardDescription>
-            React, TypeScript, Tailwind, Base UI 컴포넌트를 한 체계로 묶어 두었습니다. 화면을 새로 그리는 대신 검증된 부품을 배치하므로 퍼블리싱이 빠르고, 테마와 레이아웃 변경도 한곳에서 끝납니다.
+            React, TypeScript, Tailwind, shadcn, Base UI를 한 체계로 묶어 두었습니다. shadcn 부품을 이 프로젝트 코드로 가져와 배치하므로 퍼블리싱이 빠르고, 테마와 레이아웃 변경도 한곳에서 끝납니다.
           </CardDescription>
         </CardHeader>
       </Card>
