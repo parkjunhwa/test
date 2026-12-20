@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { useActiveSection } from "@/hooks/use-active-section"
+import { useAppPath } from "@/hooks/use-app-path"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -20,7 +20,7 @@ export function NavMain({
     icon?: React.ReactNode
   }[]
 }) {
-  const activeId = useActiveSection()
+  const path = useAppPath()
 
   return (
     <SidebarGroup>
@@ -51,7 +51,7 @@ export function NavMain({
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
                 tooltip={item.title}
-                isActive={activeId === item.url.replace("#", "")}
+                isActive={path === item.url}
                 render={<a href={item.url} />}
               >
                 {item.icon}

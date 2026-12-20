@@ -2,6 +2,8 @@ import * as React from "react"
 
 import { toast } from "sonner"
 
+import { useAppPath } from "@/hooks/use-app-path"
+import { pageTitle } from "@/lib/app-routes"
 import { findColorToken, useColorToken } from "@/components/color-token-provider"
 import { useTheme } from "@/components/theme-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -53,6 +55,8 @@ const user = {
 }
 
 export function SiteHeader() {
+  const path = useAppPath()
+
   return (
     <header className="sticky top-0 z-30 flex h-(--header-height) shrink-0 items-center gap-2 border-b bg-background/95 backdrop-blur transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
       <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
@@ -61,7 +65,7 @@ export function SiteHeader() {
           orientation="vertical"
           className="mx-2 h-4 data-vertical:self-auto"
         />
-        <h1 className="text-base font-medium">대시보드</h1>
+        <h1 className="text-base font-medium">{pageTitle(path)}</h1>
         <div className="ml-auto flex items-center gap-1.5">
           <FullscreenButton />
           <AvatarMenu />

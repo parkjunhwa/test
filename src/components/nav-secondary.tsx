@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { useActiveSection } from "@/hooks/use-active-section"
+import { useAppPath } from "@/hooks/use-app-path"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -19,7 +19,7 @@ export function NavSecondary({
     icon: React.ReactNode
   }[]
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
-  const activeId = useActiveSection()
+  const path = useAppPath()
 
   return (
     <SidebarGroup {...props}>
@@ -28,7 +28,7 @@ export function NavSecondary({
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
-                isActive={activeId === item.url.replace("#", "")}
+                isActive={path === item.url}
                 render={<a href={item.url} />}
               >
                 {item.icon}

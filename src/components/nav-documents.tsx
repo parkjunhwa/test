@@ -14,7 +14,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { useActiveSection } from "@/hooks/use-active-section"
+import { useAppPath } from "@/hooks/use-app-path"
 import { MoreHorizontalIcon, FolderIcon, ShareIcon, Trash2Icon } from "lucide-react"
 
 export function NavDocuments({
@@ -27,7 +27,7 @@ export function NavDocuments({
   }[]
 }) {
   const { isMobile } = useSidebar()
-  const activeId = useActiveSection()
+  const path = useAppPath()
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
       <SidebarGroupLabel>문서</SidebarGroupLabel>
@@ -35,7 +35,7 @@ export function NavDocuments({
         {items.map((item) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton
-              isActive={activeId === item.url.replace("#", "")}
+              isActive={path === item.url}
               render={<a href={item.url} />}
             >
               {item.icon}

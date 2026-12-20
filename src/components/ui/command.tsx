@@ -89,12 +89,53 @@ function CommandInput({
   )
 }
 
+function scrollItemInsideList(list: HTMLElement, item: HTMLElement) {
+  const itemRect = item.getBoundingClientRect()
+  const listRect = list.getBoundingClientRect()
+  if (itemRect.bottom > listRect.bottom) {
+    list.scrollTop += itemRect.bottom - listRect.bottom
+  } else if (itemRect.top < listRect.top) {
+    list.scrollTop -= listRect.top - itemRect.top
+  }
+}
+
+function containCommandScroll(list: HTMLElement) {
+  list
+    .querySelectorAll<HTMLElement>("[cmdk-item], [cmdk-group-heading]")
+    .forEach((item) => {
+      item.scrollIntoView = () => {
+        scrollItemInsideList(list, item)
+      }
+    })
+}
+
 function CommandList({
   className,
+  ref,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
+  const localRef = React.useRef<HTMLDivElement | null>(null)
+
+  React.useEffect(() => {
+    const list = localRef.current
+    if (!list) return
+
+    containCommandScroll(list)
+    const observer = new MutationObserver(() => containCommandScroll(list))
+    observer.observe(list, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <CommandPrimitive.List
+      ref={(node) => {
+        localRef.current = node
+        if (typeof ref === "function") {
+          ref(node)
+        } else if (ref) {
+          ref.current = node
+        }
+      }}
       data-slot="command-list"
       className={cn(
         "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",

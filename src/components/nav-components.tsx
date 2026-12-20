@@ -2,6 +2,7 @@
 
 import { componentNav } from "@/components/component-catalog"
 import { useActiveSection } from "@/hooks/use-active-section"
+import { useAppPath } from "@/hooks/use-app-path"
 import {
   Collapsible,
   CollapsibleContent,
@@ -154,6 +155,7 @@ const componentIcons: Record<string, LucideIcon> = {
 
 export function NavComponents() {
   const activeId = useActiveSection()
+  const path = useAppPath()
 
   return (
     <SidebarGroup>
@@ -176,8 +178,8 @@ export function NavComponents() {
                   return (
                     <SidebarMenuSubItem key={item.id}>
                       <SidebarMenuSubButton
-                        href={`#${item.id}`}
-                        isActive={activeId === item.id}
+                        href={`/components#${item.id}`}
+                        isActive={path === "/components" && activeId === item.id}
                       >
                         {Icon ? <Icon /> : null}
                         <span>{item.title}</span>

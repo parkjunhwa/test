@@ -11,7 +11,13 @@ export function useActiveSection() {
     }
 
     window.addEventListener("hashchange", sync)
-    return () => window.removeEventListener("hashchange", sync)
+    window.addEventListener("app:navigate", sync)
+    window.addEventListener("popstate", sync)
+    return () => {
+      window.removeEventListener("hashchange", sync)
+      window.removeEventListener("app:navigate", sync)
+      window.removeEventListener("popstate", sync)
+    }
   }, [])
 
   return activeId

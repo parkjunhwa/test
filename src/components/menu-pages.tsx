@@ -1,6 +1,7 @@
 import * as React from "react"
 import { toast } from "sonner"
 
+import { menuPath } from "@/lib/app-routes"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -47,21 +48,31 @@ function Page({
   )
 }
 
-export function MenuPages() {
-  return (
-    <>
-      <LifecyclePage />
-      <AnalyticsPage />
-      <ProjectsPage />
-      <TeamPage />
-      <LibraryPage />
-      <ReportsPage />
-      <AssistantPage />
-      <SettingsPage />
-      <HelpPage />
-      <SearchPage />
-    </>
-  )
+export function MenuPage({ id }: { id: string }) {
+  switch (id) {
+    case "lifecycle":
+      return <LifecyclePage />
+    case "analytics":
+      return <AnalyticsPage />
+    case "projects":
+      return <ProjectsPage />
+    case "team":
+      return <TeamPage />
+    case "library":
+      return <LibraryPage />
+    case "reports":
+      return <ReportsPage />
+    case "assistant":
+      return <AssistantPage />
+    case "settings":
+      return <SettingsPage />
+    case "help":
+      return <HelpPage />
+    case "search":
+      return <SearchPage />
+    default:
+      return null
+  }
 }
 
 function LifecyclePage() {
@@ -423,7 +434,7 @@ function SearchPage() {
               {results.map((page) => (
                 <a
                   key={page.id}
-                  href={`#${page.id}`}
+                  href={menuPath(page.id)}
                   className="flex items-center justify-between gap-3 rounded-md px-2 py-2 text-sm hover:bg-muted"
                 >
                   <span className="font-medium">{page.title}</span>

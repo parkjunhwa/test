@@ -27,7 +27,7 @@ const data = {
   navMain: [
     {
       title: "대시보드",
-      url: "#dashboard",
+      url: "/",
       icon: (
         <LayoutDashboardIcon
         />
@@ -35,7 +35,7 @@ const data = {
     },
     {
       title: "라이프사이클",
-      url: "#lifecycle",
+      url: "/lifecycle",
       icon: (
         <ListIcon
         />
@@ -43,7 +43,7 @@ const data = {
     },
     {
       title: "분석",
-      url: "#analytics",
+      url: "/analytics",
       icon: (
         <ChartBarIcon
         />
@@ -51,7 +51,7 @@ const data = {
     },
     {
       title: "프로젝트",
-      url: "#projects",
+      url: "/projects",
       icon: (
         <FolderIcon
         />
@@ -59,7 +59,7 @@ const data = {
     },
     {
       title: "팀",
-      url: "#team",
+      url: "/team",
       icon: (
         <UsersIcon
         />
@@ -126,7 +126,7 @@ const data = {
   navSecondary: [
     {
       title: "설정",
-      url: "#settings",
+      url: "/settings",
       icon: (
         <Settings2Icon
         />
@@ -134,7 +134,7 @@ const data = {
     },
     {
       title: "도움말",
-      url: "#help",
+      url: "/help",
       icon: (
         <CircleHelpIcon
         />
@@ -142,7 +142,7 @@ const data = {
     },
     {
       title: "검색",
-      url: "#search",
+      url: "/search",
       icon: (
         <SearchIcon
         />
@@ -152,7 +152,7 @@ const data = {
   documents: [
     {
       name: "데이터 라이브러리",
-      url: "#library",
+      url: "/library",
       icon: (
         <DatabaseIcon
         />
@@ -160,7 +160,7 @@ const data = {
     },
     {
       name: "보고서",
-      url: "#reports",
+      url: "/reports",
       icon: (
         <FileChartColumnIcon
         />
@@ -168,7 +168,7 @@ const data = {
     },
     {
       name: "문서 도우미",
-      url: "#assistant",
+      url: "/assistant",
       icon: (
         <FileIcon
         />
@@ -184,7 +184,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton
               className="data-[slot=sidebar-menu-button]:p-1.5!"
-              render={<a href="#" />}
+              render={<a href="/" />}
             >
               <CommandIcon className="size-5!" />
               <span className="text-base font-semibold">샘플데쉬보드</span>
