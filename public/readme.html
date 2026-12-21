@@ -158,6 +158,7 @@
         </p>
         <nav>
           <a href="#stack">기술 구성</a>
+          <a href="#layers">React, shadcn, Base UI</a>
           <a href="#run">실행 방법</a>
           <a href="#login">로그인</a>
           <a href="#folders">폴더 구조</a>
@@ -185,6 +186,134 @@
         </ul>
         <p>경로 별칭 <code>@/</code>는 <code>src/</code>를 가리킵니다.</p>
         <pre><code>import { Button } from "@/components/ui/button"</code></pre>
+      </section>
+
+      <section id="layers">
+        <h2>React, shadcn, Base UI의 관계</h2>
+        <p>
+          React가 화면을 그리는 기반이고, Base UI가 동작과 접근성을 맡고,
+          shadcn이 그 위에 이 프로젝트용 스타일과 조합을 입힌 구조입니다.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>층</th>
+              <th>역할</th>
+              <th>이 프로젝트에서</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>React</strong></td>
+              <td>컴포넌트, 상태, 렌더링</td>
+              <td><code>react</code> 19</td>
+            </tr>
+            <tr>
+              <td><strong>Base UI</strong></td>
+              <td>버튼, 대화상자, 선택 같은 동작</td>
+              <td><code>@base-ui/react</code></td>
+            </tr>
+            <tr>
+              <td><strong>shadcn/ui</strong></td>
+              <td>Base UI를 감싼 디자인된 컴포넌트 소스</td>
+              <td><code>src/components/ui</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          화면 코드는 shadcn이 만들어 둔
+          <code>@/components/ui/...</code>를 씁니다.
+        </p>
+
+        <h3>React</h3>
+        <p>
+          React는 UI를 컴포넌트로 나누고, 상태가 바뀌면 화면을 다시 그리는
+          라이브러리입니다. 로그인, 사이드바, 카탈로그 예제가 모두 React
+          컴포넌트입니다.
+        </p>
+        <p>
+          React만으로는 대화상자의 포커스 가두기, 키보드 이동,
+          <code>aria-*</code> 같은 복잡한 동작을 매번 직접 만들어야 합니다. 그
+          부분을 Base UI가 담당합니다.
+        </p>
+
+        <h3>Base UI</h3>
+        <p>
+          Base UI(<code>@base-ui/react</code>)는 헤드리스 React 컴포넌트입니다.
+          열기/닫기, 키보드, 포커스, 접근성 속성은 제공하고, 색·간격·둥근
+          모서리 같은 모양은 거의 주지 않습니다.
+        </p>
+        <p>예를 들어 대화상자의 실제 엔진은 여기입니다.</p>
+        <pre><code>import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+
+function Dialog({ ...props }: DialogPrimitive.Root.Props) {
+  return &lt;DialogPrimitive.Root data-slot="dialog" {...props} /&gt;
+}</code></pre>
+        <p>
+          예전 shadcn은 이 자리에 Radix UI를 많이 썼습니다. 이 프로젝트는
+          <code>components.json</code>의 <code>"style": "base-nova"</code>처럼
+          Base UI 기반 shadcn입니다.
+        </p>
+
+        <h3>shadcn/ui</h3>
+        <p>
+          shadcn은 CLI로 컴포넌트 소스 코드를 프로젝트 안에 복사해 두고, 그
+          파일을 고쳐 쓰는 방식입니다.
+        </p>
+        <p>
+          그래서 버튼 파일은 Base UI 버튼에 Tailwind 스타일을 입힌 래퍼입니다.
+        </p>
+        <pre><code>import { Button as ButtonPrimitive } from "@base-ui/react/button"
+
+function Button({ className, variant = "default", size = "default", ...props }) {
+  return (
+    &lt;ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    /&gt;
+  )
+}</code></pre>
+        <p>카탈로그 예제는 이 래퍼를 가져옵니다.</p>
+        <pre><code>import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/dialog"</code></pre>
+        <p>
+          정리하면, 예제 화면 → shadcn 컴포넌트(<code>src/components/ui</code>)
+          → Base UI 프리미티브 → React 순으로 호출됩니다.
+        </p>
+
+        <h3>이 프로젝트에서의 실제 흐름</h3>
+        <ol>
+          <li>
+            <code>npx shadcn add dialog</code>처럼 추가하면
+            <code>src/components/ui/dialog.tsx</code>가 생깁니다.
+          </li>
+          <li>
+            그 파일은 <code>@base-ui/react/dialog</code>를 가져와 스타일과
+            <code>DialogHeader</code>, <code>DialogFooter</code> 같은 조합을
+            붙입니다.
+          </li>
+          <li>
+            퍼블리싱 예제와 페이지는 <code>@/components/ui/dialog</code>만
+            import합니다.
+          </li>
+          <li>
+            모양을 바꾸고 싶으면 프로젝트 안의 shadcn 파일을 수정합니다.
+          </li>
+        </ol>
+        <p>
+          캐러셀은 <code>embla-carousel-react</code>, 달력은
+          <code>react-day-picker</code>, 차트는 <code>recharts</code>를 씁니다.
+          Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.
+        </p>
+        <p>
+          퍼블리셔가 샘플 화면을 만들 때는 <code>@/components/ui</code>의
+          props와 조합만 조정하면 되고, 개발자가 실제 기능을 붙일 때도 같은
+          원본 컴포넌트를 재사용하면 됩니다.
+        </p>
       </section>
 
       <section id="run">
