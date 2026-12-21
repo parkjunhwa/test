@@ -4,13 +4,15 @@ import data from "@/app/dashboard/data.json"
 import { AppSidebar } from "@/components/app-sidebar"
 import { ChartAreaInteractive } from "@/components/chart-area-interactive"
 import { ComponentCatalog } from "@/components/component-catalog"
+import { LoginPage } from "@/components/login-page"
 import { MenuPage } from "@/components/menu-pages"
 import { DataTable, schema } from "@/components/data-table"
 import { SectionCards } from "@/components/section-cards"
 import { SiteHeader } from "@/components/site-header"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { useAppPath } from "@/hooks/use-app-path"
-import { componentsPath, navigate } from "@/lib/app-routes"
+import { useSession } from "@/hooks/use-session"
+import { componentsPath, loginPath, navigate } from "@/lib/app-routes"
 import { z } from "zod"
 
 const rows = z.array(schema).parse(data)
@@ -163,8 +165,25 @@ function CurrentPage({ path }: { path: string }) {
 
 export function App() {
   const path = useAppPath()
+  const signedIn = useSession()
   useClientNavigation()
   useRouteScroll(path)
+
+  React.useEffect(() => {
+    if (!signedIn && path !== loginPath) {
+      window.history.replaceState(null, "", loginPath)
+      window.dispatchEvent(new Event("app:navigate"))
+      return
+    }
+    if (signedIn && path === loginPath) {
+      window.history.replaceState(null, "", "/")
+      window.dispatchEvent(new Event("app:navigate"))
+    }
+  }, [path, signedIn])
+
+  if (!signedIn || path === loginPath) {
+    return <LoginPage />
+  }
 
   return (
     <SidebarProvider

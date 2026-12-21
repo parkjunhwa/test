@@ -4,6 +4,7 @@ import { toast } from "sonner"
 
 import { useAppPath } from "@/hooks/use-app-path"
 import { pageTitle } from "@/lib/app-routes"
+import { signOutAndLeave } from "@/lib/session"
 import { findColorToken, useColorToken } from "@/components/color-token-provider"
 import { useTheme } from "@/components/theme-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -164,7 +165,7 @@ function AvatarMenu() {
             <CircleUserRoundIcon />
             프로필 수정
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => toast("로그아웃했습니다")}>
+          <DropdownMenuItem onClick={signOutAndLeave}>
             <LogOutIcon />
             로그아웃
           </DropdownMenuItem>

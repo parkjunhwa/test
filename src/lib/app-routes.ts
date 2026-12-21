@@ -13,11 +13,13 @@ export const menuPages = [
 ] as const
 
 export const componentsPath = "/components"
+export const loginPath = "/login"
 
 const menuIds = new Set<string>(menuPages.map((page) => page.id))
 
 export function pageTitle(pathname: string) {
   if (pathname === componentsPath) return "Base UI 컴포넌트"
+  if (pathname === loginPath) return "로그인"
   const page = menuPages.find((item) => item.path === pathname)
   if (page) return page.title
   if (pathname === "/dashboard") return "대시보드"

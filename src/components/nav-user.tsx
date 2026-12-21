@@ -30,6 +30,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { signOutAndLeave } from "@/lib/session"
 import { EllipsisVerticalIcon, CircleUserRoundIcon, LogOutIcon } from "lucide-react"
 
 export function NavUser({
@@ -107,7 +108,7 @@ export function NavUser({
               <CircleUserRoundIcon />
               프로필 수정
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => toast("로그아웃했습니다")}>
+            <DropdownMenuItem onClick={signOutAndLeave}>
               <LogOutIcon />
               로그아웃
             </DropdownMenuItem>
