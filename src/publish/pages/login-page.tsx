@@ -37,11 +37,11 @@ export function LoginPage() {
   return (
     <main className="relative flex min-h-svh items-center justify-center overflow-hidden px-4 py-10">
       <img
-        src="/seoul-street-login.jpg"
+        src="/seoul-aerial-night-login.jpg"
         alt=""
         className="absolute inset-0 size-full object-cover"
       />
-      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 bg-black/40" />
       <Card className="relative z-10 w-full max-w-sm shadow-xl">
         <CardHeader className="gap-3">
           <div className="mb-4 flex flex-col items-center gap-2 text-center">
@@ -103,6 +103,9 @@ export function LoginPage() {
           </p>
         </CardFooter>
       </Card>
+      <p className="absolute right-4 bottom-3 z-10 text-[10px] text-white/55">
+        사진 Takipoint123, CC BY-SA 4.0
+      </p>
     </main>
   )
 }
