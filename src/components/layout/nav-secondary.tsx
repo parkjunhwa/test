@@ -17,6 +17,7 @@ export function NavSecondary({
     title: string
     url: string
     icon: React.ReactNode
+    newTab?: boolean
   }[]
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
   const path = useAppPath()
@@ -28,8 +29,14 @@ export function NavSecondary({
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
-                isActive={path === item.url}
-                render={<a href={item.url} />}
+                isActive={!item.newTab && path === item.url}
+                render={
+                  <a
+                    href={item.url}
+                    target={item.newTab ? "_blank" : undefined}
+                    rel={item.newTab ? "noreferrer" : undefined}
+                  />
+                }
               >
                 {item.icon}
                 <span>{item.title}</span>

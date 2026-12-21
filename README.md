@@ -2,6 +2,8 @@
 
 처음 이 저장소를 받은 개발자가 폴더 구조, 화면 구성, 기능을 파악할 수 있도록 정리한 안내입니다.
 
+같은 내용을 브라우저에서 바로 보려면 `readme.html`을 엽니다. 이 파일은 React나 개발 서버 없이 로컬에서 열 수 있고, 사이트가 실행 중이면 `/readme.html` 주소로도 볼 수 있습니다. 사이드바의 README 메뉴를 누르면 새 창으로 열립니다.
+
 이 프로젝트는 실제 서비스가 아니라, 퍼블리셔와 개발자가 함께 쓰기 위한 **샘플 대시보드**입니다. 화면과 데이터는 확인용이며, 로그인도 브라우저 세션으로만 동작합니다.
 
 ## 기술 구성
@@ -122,6 +124,7 @@ npx shadcn@latest add button
 | `/help` | 도움말 | `src/publish/pages/menu-pages.tsx` |
 | `/search` | 검색 | `src/publish/pages/menu-pages.tsx` |
 | `/components` | Base UI 컴포넌트 가이드 | `src/publish/catalog/component-catalog.tsx` |
+| `/readme.html` | 프로젝트 안내 문서 | `readme.html`, `public/readme.html` |
 
 `/components`만 한 페이지에서 스크롤하며 보고, 각 예시는 `#button`처럼 주소 뒤 앵커로 이동합니다. 나머지 메뉴는 각각 독립된 페이지입니다.
 
@@ -182,6 +185,7 @@ npx shadcn@latest add button
 - 헤더와 사이드바의 계정 메뉴
 - 프로필 수정 대화상자
 - 로그아웃
+- 사이드바 README 메뉴, 새 창으로 안내 문서 열기
 
 ## 작업할 때 지킬 점
 
