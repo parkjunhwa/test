@@ -2,14 +2,27 @@ import * as React from "react"
 
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { SiteHeader } from "@/components/layout/site-header"
-import { ComponentCatalog } from "@/publish/catalog/component-catalog"
-import { DashboardPage } from "@/publish/pages/dashboard-page"
 import { LoginPage } from "@/publish/pages/login-page"
-import { MenuPage } from "@/publish/pages/menu-pages"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { useAppPath } from "@/hooks/use-app-path"
 import { useSession } from "@/hooks/use-session"
 import { componentsPath, loginPath, navigate } from "@/lib/app-routes"
+
+const ComponentCatalog = React.lazy(() =>
+  import("@/publish/catalog/component-catalog").then((mod) => ({
+    default: mod.ComponentCatalog,
+  }))
+)
+const DashboardPage = React.lazy(() =>
+  import("@/publish/pages/dashboard-page").then((mod) => ({
+    default: mod.DashboardPage,
+  }))
+)
+const MenuPage = React.lazy(() =>
+  import("@/publish/pages/menu-pages").then((mod) => ({
+    default: mod.MenuPage,
+  }))
+)
 
 const menuIds = new Set([
   "lifecycle",
@@ -88,7 +101,7 @@ function useRouteScroll(path: string) {
       window.clearTimeout(stop)
       observer.disconnect()
       observer.observe(document.documentElement)
-      stop = window.setTimeout(() => observer.disconnect(), 2000)
+      stop = window.setTimeout(() => observer.disconnect(), 5000)
     }
 
     const observer = new ResizeObserver(() => apply())
@@ -125,21 +138,29 @@ function MissingPage() {
   )
 }
 
+function PageFallback() {
+  return (
+    <p className="px-4 py-6 text-sm text-muted-foreground lg:px-6">
+      화면을 불러오는 중
+    </p>
+  )
+}
+
 function CurrentPage({ path }: { path: string }) {
+  let page: React.ReactNode = <MissingPage />
+
   if (path === "/" || path === "/dashboard") {
-    return <DashboardPage />
+    page = <DashboardPage />
+  } else if (path === componentsPath) {
+    page = <ComponentCatalog />
+  } else {
+    const id = path.replace(/^\//, "")
+    if (menuIds.has(id)) {
+      page = <MenuPage id={id} />
+    }
   }
 
-  if (path === componentsPath) {
-    return <ComponentCatalog />
-  }
-
-  const id = path.replace(/^\//, "")
-  if (menuIds.has(id)) {
-    return <MenuPage id={id} />
-  }
-
-  return <MissingPage />
+  return <React.Suspense fallback={<PageFallback />}>{page}</React.Suspense>
 }
 
 export function App() {

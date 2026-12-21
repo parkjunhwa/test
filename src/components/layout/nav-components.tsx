@@ -1,6 +1,6 @@
 "use client"
 
-import { componentNav } from "@/publish/catalog/component-catalog"
+import { componentNav } from "@/publish/catalog/component-nav"
 import { useActiveSection } from "@/hooks/use-active-section"
 import { useAppPath } from "@/hooks/use-app-path"
 import {
