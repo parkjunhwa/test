@@ -169,7 +169,7 @@ export default function SidebarFloatingExample() {
   }
 
   return (
-    <SidebarProvider className="bg-background">
+    <SidebarProvider className="bg-muted">
       <Sidebar variant="floating">
         <SidebarHeader>
           <SidebarMenu>

@@ -142,6 +142,10 @@
   background: var(--background);
 }
 
+.sidebar-preview:has([data-variant="floating"]) {
+  background: var(--muted);
+}
+
 .sidebar-preview [data-slot="sidebar-wrapper"] {
   height: 36rem;
   min-height: 36rem;

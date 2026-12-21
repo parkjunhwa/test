@@ -448,7 +448,7 @@ function DirectionExample() {
           <DirectionReadout />
         </DirectionProvider>
       </Example>
-      <Example title="오른쪽에서 왼쪽">
+      <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
         <DirectionProvider direction="rtl">
           <DirectionReadout />
         </DirectionProvider>
@@ -459,11 +459,21 @@ function DirectionExample() {
 
 function DirectionReadout() {
   const direction = useDirection()
+  const rtl = direction === "rtl"
 
   return (
-    <p className="w-full text-start text-sm">
-      방향은 <span className="font-medium">{String(direction)}</span>입니다.
-      이 문장은 현재 쓰기 방향을 따릅니다.
+    <p className="w-full text-start text-sm" lang={rtl ? "ar" : "ko"}>
+      {rtl ? (
+        <>
+          الاتجاه <span className="font-medium">{String(direction)}</span>.
+          هذه الجملة تتبع اتجاه الكتابة الحالي.
+        </>
+      ) : (
+        <>
+          방향은 <span className="font-medium">{String(direction)}</span>입니다.
+          이 문장은 현재 쓰기 방향을 따릅니다.
+        </>
+      )}
     </p>
   )
 }
