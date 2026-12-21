@@ -19,6 +19,83 @@
 import { Button } from "@/components/ui/button"
 ```
 
+## React, shadcn, Base UI의 관계
+
+React가 화면을 그리는 기반이고, Base UI가 동작과 접근성을 맡고, shadcn이 그 위에 이 프로젝트용 스타일과 조합을 입힌 구조입니다.
+
+| 층 | 역할 | 이 프로젝트에서 |
+| --- | --- | --- |
+| **React** | 컴포넌트, 상태, 렌더링 | `react` 19 |
+| **Base UI** | 버튼, 대화상자, 선택 같은 동작 | `@base-ui/react` |
+| **shadcn/ui** | Base UI를 감싼 디자인된 컴포넌트 소스 | `src/components/ui` |
+
+화면 코드는 shadcn이 만들어 둔 `@/components/ui/...`를 씁니다.
+
+### React
+
+React는 UI를 컴포넌트로 나누고, 상태가 바뀌면 화면을 다시 그리는 라이브러리입니다. 로그인, 사이드바, 카탈로그 예제가 모두 React 컴포넌트입니다.
+
+React만으로는 대화상자의 포커스 가두기, 키보드 이동, `aria-*` 같은 복잡한 동작을 매번 직접 만들어야 합니다. 그 부분을 Base UI가 담당합니다.
+
+### Base UI
+
+Base UI(`@base-ui/react`)는 헤드리스 React 컴포넌트입니다. 열기/닫기, 키보드, 포커스, 접근성 속성은 제공하고, 색·간격·둥근 모서리 같은 모양은 거의 주지 않습니다.
+
+예를 들어 대화상자의 실제 엔진은 여기입니다.
+
+```tsx
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+
+function Dialog({ ...props }: DialogPrimitive.Root.Props) {
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+}
+```
+
+예전 shadcn은 이 자리에 Radix UI를 많이 썼습니다. 이 프로젝트는 `components.json`의 `"style": "base-nova"`처럼 Base UI 기반 shadcn입니다.
+
+### shadcn/ui
+
+shadcn은 CLI로 컴포넌트 소스 코드를 프로젝트 안에 복사해 두고, 그 파일을 고쳐 쓰는 방식입니다.
+
+그래서 버튼 파일은 Base UI 버튼에 Tailwind 스타일을 입힌 래퍼입니다.
+
+```tsx
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+
+function Button({ className, variant = "default", size = "default", ...props }) {
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+```
+
+카탈로그 예제는 이 래퍼를 가져옵니다.
+
+```tsx
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+```
+
+정리하면, 예제 화면 → shadcn 컴포넌트(`src/components/ui`) → Base UI 프리미티브 → React 순으로 호출됩니다.
+
+### 이 프로젝트에서의 실제 흐름
+
+1. `npx shadcn add dialog`처럼 추가하면 `src/components/ui/dialog.tsx`가 생깁니다.
+2. 그 파일은 `@base-ui/react/dialog`를 가져와 스타일과 `DialogHeader`, `DialogFooter` 같은 조합을 붙입니다.
+3. 퍼블리싱 예제와 페이지는 `@/components/ui/dialog`만 import합니다.
+4. 모양을 바꾸고 싶으면 프로젝트 안의 shadcn 파일을 수정합니다.
+
+캐러셀은 `embla-carousel-react`, 달력은 `react-day-picker`, 차트는 `recharts`를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.
+
+퍼블리셔가 샘플 화면을 만들 때는 `@/components/ui`의 props와 조합만 조정하면 되고, 개발자가 실제 기능을 붙일 때도 같은 원본 컴포넌트를 재사용하면 됩니다.
+
 ## 실행 방법
 
 ```bash
@@ -124,7 +201,7 @@ npx shadcn@latest add button
 | `/help` | 도움말 | `src/publish/pages/menu-pages.tsx` |
 | `/search` | 검색 | `src/publish/pages/menu-pages.tsx` |
 | `/components` | Base UI 컴포넌트 가이드 | `src/publish/catalog/component-catalog.tsx` |
-| `/readme.html` | 프로젝트 안내 문서 | `readme.html`, `public/readme.html` |
+| `/readme.html` | 이 안내 문서 | `readme.html`, `public/readme.html` |
 
 `/components`만 한 페이지에서 스크롤하며 보고, 각 예시는 `#button`처럼 주소 뒤 앵커로 이동합니다. 나머지 메뉴는 각각 독립된 페이지입니다.
 
@@ -185,7 +262,7 @@ npx shadcn@latest add button
 - 헤더와 사이드바의 계정 메뉴
 - 프로필 수정 대화상자
 - 로그아웃
-- 사이드바 README 메뉴, 새 창으로 안내 문서 열기
+- 사이드바 README 메뉴는 이 안내 문서를 새 창으로 엽니다.
 
 ## 작업할 때 지킬 점
 
