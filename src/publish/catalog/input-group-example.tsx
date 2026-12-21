@@ -713,7 +713,7 @@ function InputGroupTextareaExamples() {
           <InputGroup>
             <InputGroupTextarea
               id="textarea-code-32"
-              placeholder="console.log('Hello, world!');"
+              placeholder="console.log('안녕, 세상!');"
               className="min-h-[300px] py-3"
             />
             <InputGroupAddon align="block-start" className="border-b">

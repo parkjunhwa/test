@@ -50,15 +50,15 @@ function ToggleGroupBasic() {
   return (
     <Example title="기본">
       <ToggleGroup multiple spacing={1}>
-        <ToggleGroupItem value="bold" aria-label="bold 전환">
+        <ToggleGroupItem value="bold" aria-label="굵게 전환">
           <BoldIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="italic 전환">
+        <ToggleGroupItem value="italic" aria-label="기울임 전환">
           <ItalicIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="underline 전환">
+        <ToggleGroupItem value="underline" aria-label="밑줄 전환">
           <UnderlineIcon
           />
         </ToggleGroupItem>
@@ -71,10 +71,10 @@ function ToggleGroupOutline() {
   return (
     <Example title="외곽선">
       <ToggleGroup variant="outline" defaultValue={["all"]}>
-        <ToggleGroupItem value="all" aria-label="all 전환">
+        <ToggleGroupItem value="all" aria-label="전체 전환">
           전체
         </ToggleGroupItem>
-        <ToggleGroupItem value="missed" aria-label="missed 전환">
+        <ToggleGroupItem value="missed" aria-label="놓친 항목 전환">
           놓침
         </ToggleGroupItem>
       </ToggleGroup>
@@ -86,15 +86,15 @@ function ToggleGroupOutlineWithIcons() {
   return (
     <Example title="아이콘 있는 외곽선">
       <ToggleGroup variant="outline" multiple size="sm">
-        <ToggleGroupItem value="bold" aria-label="bold 전환">
+        <ToggleGroupItem value="bold" aria-label="굵게 전환">
           <BoldIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="italic 전환">
+        <ToggleGroupItem value="italic" aria-label="기울임 전환">
           <ItalicIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="underline 전환">
+        <ToggleGroupItem value="underline" aria-label="밑줄 전환">
           <UnderlineIcon
           />
         </ToggleGroupItem>
@@ -108,30 +108,30 @@ function ToggleGroupSizes() {
     <Example title="크기">
       <div className="flex flex-col gap-4">
         <ToggleGroup size="sm" defaultValue={["top"]} variant="outline">
-          <ToggleGroupItem value="top" aria-label="top 전환">
+          <ToggleGroupItem value="top" aria-label="위 전환">
             위
           </ToggleGroupItem>
-          <ToggleGroupItem value="bottom" aria-label="bottom 전환">
+          <ToggleGroupItem value="bottom" aria-label="아래 전환">
             아래
           </ToggleGroupItem>
-          <ToggleGroupItem value="left" aria-label="left 전환">
+          <ToggleGroupItem value="left" aria-label="왼쪽 전환">
             왼쪽
           </ToggleGroupItem>
-          <ToggleGroupItem value="right" aria-label="right 전환">
+          <ToggleGroupItem value="right" aria-label="오른쪽 전환">
             오른쪽
           </ToggleGroupItem>
         </ToggleGroup>
         <ToggleGroup defaultValue={["top"]} variant="outline">
-          <ToggleGroupItem value="top" aria-label="top 전환">
+          <ToggleGroupItem value="top" aria-label="위 전환">
             위
           </ToggleGroupItem>
-          <ToggleGroupItem value="bottom" aria-label="bottom 전환">
+          <ToggleGroupItem value="bottom" aria-label="아래 전환">
             아래
           </ToggleGroupItem>
-          <ToggleGroupItem value="left" aria-label="left 전환">
+          <ToggleGroupItem value="left" aria-label="왼쪽 전환">
             왼쪽
           </ToggleGroupItem>
-          <ToggleGroupItem value="right" aria-label="right 전환">
+          <ToggleGroupItem value="right" aria-label="오른쪽 전환">
             오른쪽
           </ToggleGroupItem>
         </ToggleGroup>
@@ -144,16 +144,16 @@ function ToggleGroupSpacing() {
   return (
     <Example title="간격 포함">
       <ToggleGroup size="sm" defaultValue={["top"]} spacing={2}>
-        <ToggleGroupItem value="top" aria-label="top 전환">
+        <ToggleGroupItem value="top" aria-label="위 전환">
           위
         </ToggleGroupItem>
-        <ToggleGroupItem value="bottom" aria-label="bottom 전환">
+        <ToggleGroupItem value="bottom" aria-label="아래 전환">
           아래
         </ToggleGroupItem>
-        <ToggleGroupItem value="left" aria-label="left 전환">
+        <ToggleGroupItem value="left" aria-label="왼쪽 전환">
           왼쪽
         </ToggleGroupItem>
-        <ToggleGroupItem value="right" aria-label="right 전환">
+        <ToggleGroupItem value="right" aria-label="오른쪽 전환">
           오른쪽
         </ToggleGroupItem>
       </ToggleGroup>
@@ -167,7 +167,7 @@ function ToggleGroupWithIcons() {
       <ToggleGroup multiple variant="outline" spacing={2} size="sm">
         <ToggleGroupItem
           value="star"
-          aria-label="star 전환"
+          aria-label="별 전환"
           className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <StarIcon
@@ -176,7 +176,7 @@ function ToggleGroupWithIcons() {
         </ToggleGroupItem>
         <ToggleGroupItem
           value="heart"
-          aria-label="heart 전환"
+          aria-label="하트 전환"
           className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <HeartIcon
@@ -185,7 +185,7 @@ function ToggleGroupWithIcons() {
         </ToggleGroupItem>
         <ToggleGroupItem
           value="bookmark"
-          aria-label="bookmark 전환"
+          aria-label="북마크 전환"
           className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
         >
           <BookmarkIcon
@@ -309,15 +309,15 @@ function ToggleGroupVertical() {
   return (
     <Example title="세로">
       <ToggleGroup multiple orientation="vertical" spacing={1}>
-        <ToggleGroupItem value="bold" aria-label="bold 전환">
+        <ToggleGroupItem value="bold" aria-label="굵게 전환">
           <BoldIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="italic 전환">
+        <ToggleGroupItem value="italic" aria-label="기울임 전환">
           <ItalicIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="underline 전환">
+        <ToggleGroupItem value="underline" aria-label="밑줄 전환">
           <UnderlineIcon
           />
         </ToggleGroupItem>
@@ -335,16 +335,16 @@ function ToggleGroupVerticalOutline() {
         orientation="vertical"
         size="sm"
       >
-        <ToggleGroupItem value="all" aria-label="all 전환">
+        <ToggleGroupItem value="all" aria-label="전체 전환">
           전체
         </ToggleGroupItem>
-        <ToggleGroupItem value="active" aria-label="active 전환">
+        <ToggleGroupItem value="active" aria-label="진행 중 전환">
           활성
         </ToggleGroupItem>
-        <ToggleGroupItem value="completed" aria-label="completed 전환">
+        <ToggleGroupItem value="completed" aria-label="완료 전환">
           완료됨
         </ToggleGroupItem>
-        <ToggleGroupItem value="archived" aria-label="archived 전환">
+        <ToggleGroupItem value="archived" aria-label="보관 전환">
           보관됨
         </ToggleGroupItem>
       </ToggleGroup>
@@ -356,15 +356,15 @@ function ToggleGroupVerticalOutlineWithIcons() {
   return (
     <Example title="아이콘 있는 세로 외곽선">
       <ToggleGroup variant="outline" multiple orientation="vertical" size="sm">
-        <ToggleGroupItem value="bold" aria-label="bold 전환">
+        <ToggleGroupItem value="bold" aria-label="굵게 전환">
           <BoldIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="italic" aria-label="italic 전환">
+        <ToggleGroupItem value="italic" aria-label="기울임 전환">
           <ItalicIcon
           />
         </ToggleGroupItem>
-        <ToggleGroupItem value="underline" aria-label="underline 전환">
+        <ToggleGroupItem value="underline" aria-label="밑줄 전환">
           <UnderlineIcon
           />
         </ToggleGroupItem>
@@ -420,11 +420,11 @@ function ToggleGroupFontWeightSelector() {
           </ToggleGroupItem>
         </ToggleGroup>
         <FieldDescription>
-          Use{" "}
+          글자 굵기는{" "}
           <code className="rounded-md bg-muted px-1 py-0.5 font-mono">
             font-{fontWeight}
-          </code>{" "}
-          to set the font weight.
+          </code>
+          로 지정합니다.
         </FieldDescription>
       </Field>
     </Example>
@@ -440,16 +440,16 @@ function ToggleGroupVerticalWithSpacing() {
         orientation="vertical"
         spacing={1}
       >
-        <ToggleGroupItem value="top" aria-label="top 전환">
+        <ToggleGroupItem value="top" aria-label="위 전환">
           위
         </ToggleGroupItem>
-        <ToggleGroupItem value="bottom" aria-label="bottom 전환">
+        <ToggleGroupItem value="bottom" aria-label="아래 전환">
           아래
         </ToggleGroupItem>
-        <ToggleGroupItem value="left" aria-label="left 전환">
+        <ToggleGroupItem value="left" aria-label="왼쪽 전환">
           왼쪽
         </ToggleGroupItem>
-        <ToggleGroupItem value="right" aria-label="right 전환">
+        <ToggleGroupItem value="right" aria-label="오른쪽 전환">
           오른쪽
         </ToggleGroupItem>
       </ToggleGroup>

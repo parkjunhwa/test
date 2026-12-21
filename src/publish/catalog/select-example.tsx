@@ -113,7 +113,18 @@ function SelectSides() {
         ).map((side) => (
           <Select key={side} items={items}>
             <SelectTrigger className="w-28 capitalize">
-              <SelectValue placeholder={side.replace("-", " ")} />
+              <SelectValue
+                placeholder={
+                  {
+                    "inline-start": "인라인 시작",
+                    left: "왼쪽",
+                    top: "위",
+                    bottom: "아래",
+                    right: "오른쪽",
+                    "inline-end": "인라인 끝",
+                  }[side]
+                }
+              />
             </SelectTrigger>
             <SelectContent side={side} alignItemWithTrigger={false}>
               <SelectGroup>
@@ -260,7 +271,7 @@ function SelectLargeList() {
   const items = [
     { label: "항목 선택", value: null },
     ...Array.from({ length: 100 }).map((_, i) => ({
-      label: `Item ${i}`,
+      label: `항목 ${i}`,
       value: `item-${i}`,
     })),
   ]
@@ -640,7 +651,7 @@ function SelectMultiple() {
               if (value.length === 1) {
                 return items.find((item) => item.value === value[0])?.label
               }
-              return `${value.length} fruits selected`
+              return `과일 ${value.length}개 선택`
             }}
           </SelectValue>
         </SelectTrigger>

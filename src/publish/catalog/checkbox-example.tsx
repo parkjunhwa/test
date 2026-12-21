@@ -120,25 +120,25 @@ const tableData = [
   {
     id: "1",
     name: "김서연",
-    email: "sarah.chen@example.com",
+    email: "seoyeon.kim@example.com",
     role: "관리자",
   },
   {
     id: "2",
     name: "박서준",
-    email: "marcus.rodriguez@example.com",
+    email: "seojun.park@example.com",
     role: "사용자",
   },
   {
     id: "3",
     name: "프리야",
-    email: "priya.patel@example.com",
+    email: "priya@example.com",
     role: "사용자",
   },
   {
     id: "4",
     name: "김민수",
-    email: "david.kim@example.com",
+    email: "minsu.kim@example.com",
     role: "편집기",
   },
 ]

@@ -41,8 +41,53 @@ import { ArrowUpIcon, StopCircleIcon } from "lucide-react"
 export default function MessageScrollerExample() {
   return (
     <ExampleWrapper>
+      <MessageScrollerStatic />
       <MessageScrollerDemo />
     </ExampleWrapper>
+  )
+}
+
+function MessageScrollerStatic() {
+  const notes = [
+    "회의는 2026.12.21 10:00에 시작합니다.",
+    "안건은 컴포넌트 카탈로그 확장입니다.",
+    "예제 카드는 화면 너비에 맞춰 배치됩니다.",
+    "스크롤을 올리면 이전 메시지를 볼 수 있습니다.",
+    "아래 버튼으로 다시 맨 아래로 이동할 수 있습니다.",
+    "입력창은 목록과 분리되어 있습니다.",
+  ]
+
+  return (
+    <Example title="고정 대화">
+      <Card className="h-80 w-full">
+        <CardHeader>
+          <CardTitle>팀 메모</CardTitle>
+          <CardDescription>저장된 대화만 보여 줍니다.</CardDescription>
+        </CardHeader>
+        <CardContent className="min-h-0 flex-1 overflow-hidden p-0">
+          <MessageScrollerProvider>
+            <MessageScroller>
+              <MessageScrollerViewport>
+                <MessageScrollerContent className="p-(--card-spacing)">
+                  {notes.map((note, index) => (
+                    <MessageScrollerItem key={note} messageId={`note-${index}`}>
+                      <Message align={index % 2 === 0 ? "start" : "end"}>
+                        <MessageContent>
+                          <Bubble variant={index % 2 === 0 ? "muted" : "default"}>
+                            <BubbleContent>{note}</BubbleContent>
+                          </Bubble>
+                        </MessageContent>
+                      </Message>
+                    </MessageScrollerItem>
+                  ))}
+                </MessageScrollerContent>
+              </MessageScrollerViewport>
+              <MessageScrollerButton />
+            </MessageScroller>
+          </MessageScrollerProvider>
+        </CardContent>
+      </Card>
+    </Example>
   )
 }
 
@@ -51,28 +96,28 @@ const chat = createChat()
   .sleep(2000)
   .assistant("잘 지내고 있나요?")
   .user(
-    `I'm prototyping an AI chat surface for our product docs.
+    `제품 문서용 AI 채팅 화면을 프로토타입으로 만들고 있습니다.
 
-Can you sketch a sensible component breakdown and call out anything I'd regret baking into v1?`
+컴포넌트를 어떻게 나누면 좋을지 잡아 주고, v1에 넣었다가 나중에 후회할 점도 알려 주세요.`
   )
   .sleep(2000)
   .assistant(
-    `## Recommended layout
+    `## 권장 레이아웃
 
-Treat the chat as three layers so scrolling and the composer never fight each other:
+스크롤과 입력창이 서로 방해하지 않도록 채팅을 세 층으로 나누세요.
 
-| Layer | Responsibility |
+| 층 | 역할 |
 | --- | --- |
-| **Shell** | Card or page frame, title, status indicator |
-| **Transcript** | \`overflow-y-auto\` message list |
-| **Composer** | Input group, send, stop |
+| **셸** | 카드 또는 페이지 틀, 제목, 상태 표시 |
+| **대화 목록** | \`overflow-y-auto\` 메시지 목록 |
+| **입력창** | 입력 그룹, 보내기, 중지 |
 
-### Message rendering
+### 메시지 표시
 
-- **User messages**: right-aligned, muted background, \`max-w-[80%]\`.
-- **Assistant messages**: full width within the column; use \`whitespace-pre-wrap\` for text.
+- **사용자 메시지**: 오른쪽 정렬, 옅은 배경, \`max-w-[80%]\`.
+- **도우미 메시지**: 열 안에서 전체 너비. 텍스트에는 \`whitespace-pre-wrap\`을 사용합니다.
 
-### Suggested component split
+### 컴포넌트 분리 예시
 
 \`\`\`tsx
 <ChatCard>
@@ -82,30 +127,30 @@ Treat the chat as three layers so scrolling and the composer never fight each ot
 </ChatCard>
 \`\`\`
 
-### v1 pitfalls to avoid
+### v1에서 피할 점
 
-1. **Inlining transport logic in the UI** — keep scripted/demo transport beside your example, not inside shared components.
-2. **Fixed transcript height without \`overflow-hidden\`** — parent must clip, child must scroll, or the composer jumps.
-3. **Not giving the scroller a ref or auto-scroll flag** — long replies should stay pinned to the bottom unless the user scrolls up.
+1. **전송 로직을 UI에 직접 넣기** — 스크립트나 데모 전송은 공유 컴포넌트가 아니라 예제 옆에 두세요.
+2. **고정 높이 대화 목록에 \`overflow-hidden\`이 없음** — 부모는 잘라 내고, 자식은 스크롤해야 합니다. 그렇지 않으면 입력창이 밀립니다.
+3. **스크롤러에 ref나 자동 스크롤 플래그가 없음** — 긴 답변은 사용자가 위로 스크롤하기 전까지 맨 아래에 붙어 있어야 합니다.
 
-### Practical next step
+### 다음 단계
 
-Start with plain \`whitespace-pre-wrap\` text to validate spacing and scroll behavior. Once the transcript feels right, you can swap assistant text rendering to a richer renderer if you need it.
+먼저 일반 \`whitespace-pre-wrap\` 텍스트로 간격과 스크롤을 확인하세요. 대화 목록이 자연스러워지면, 필요할 때 도우미 텍스트를 더 풍부한 렌더러로 바꿀 수 있습니다.
 
-Want me to walk through auto-scroll vs. manual scroll-to-bottom next?`
+자동 스크롤과 수동으로 맨 아래 이동하는 방식의 차이도 이어서 설명해 드릴까요?`
   )
   .user(
     "답장이 짧다가 다음이 아주 길면 메시지 간격은 어떻게 되나요?"
   )
   .sleep(2000)
   .assistant(
-    `Good question. The scroll container should own vertical rhythm, not individual bubbles.
+    `좋은 질문입니다. 세로 간격은 개별 말풍선이 아니라 스크롤 영역이 가져야 합니다.
 
-Use a consistent \`gap\` on the message list (something like \`gap-4\` or \`gap-6\`) so short and long messages sit on the same grid. For assistant replies that span many paragraphs, keep everything in one bubble rather than splitting on every line break — otherwise the transcript feels choppy when you're skimming.
+메시지 목록에 \`gap-4\`나 \`gap-6\`처럼 일정한 \`gap\`을 두면 짧은 메시지와 긴 메시지가 같은 간격으로 놓입니다. 여러 문단의 도우미 답변은 줄바꿈마다 나누지 말고 하나의 말풍선에 담으세요. 그렇지 않으면 훑어볼 때 대화가 끊겨 보입니다.
 
-When a long reply streams in, pin the viewport to the bottom with \`MessageScroller autoScroll\` until the user scrolls up. If they've scrolled away, show a scroll-to-bottom affordance instead of yanking them back mid-read.
+긴 답변이 스트리밍될 때는 사용자가 위로 스크롤하기 전까지 \`MessageScroller autoScroll\`로 화면을 맨 아래에 고정하세요. 이미 다른 곳을 보고 있다면 읽는 도중에 끌어내리지 말고, 맨 아래로 이동하는 버튼을 보여 주면 됩니다.
 
-That's usually enough for v1. Fancy diff animations or per-paragraph fade-ins can wait until you've validated that the base scroll + composer layout holds up on real devices.`
+v1에는 이 정도면 충분합니다. 차이 애니메이션이나 문단별 페이드인은 기본 스크롤과 입력창 배치가 실제 기기에서 잘 동작하는지 확인한 뒤에 해도 됩니다.`
   )
   .user("감사합니다. 도움이 됐습니다.")
   .sleep(1000)
@@ -136,11 +181,20 @@ function MessageScrollerDemo() {
   }
 
   return (
-    <Example title="채팅" containerClassName="self-start">
-      <Card className="h-140">
+    <Example title="채팅">
+      <Card className="h-140 w-full">
         <CardHeader>
           <CardTitle>오늘 무엇을 도와드릴까요?</CardTitle>
-          <CardDescription>Status: {status}</CardDescription>
+          <CardDescription>
+            상태:{" "}
+            {status === "submitted"
+              ? "전송 중"
+              : status === "streaming"
+                ? "생성 중"
+                : status === "error"
+                  ? "오류"
+                  : "준비"}
+          </CardDescription>
         </CardHeader>
         <CardContent className="min-h-0 flex-1 overflow-hidden p-0">
           <MessageScrollerProvider>

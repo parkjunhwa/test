@@ -985,7 +985,7 @@ function MutedVariantItemsExtraSmall() {
 
 function DefaultLinkItems() {
   return (
-    <Example title="asChild">
+    <Example title="자식으로 렌더">
       <ItemGroup>
         <Item render={<a href="#" />}>
           <ItemContent>
@@ -1456,11 +1456,11 @@ function DefaultVariantItemsWithImage() {
       <Item>
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Project"
+            src="/item/project.jpg"
             alt="프로젝트"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1473,11 +1473,11 @@ function DefaultVariantItemsWithImage() {
       <Item>
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Document"
+            src="/item/document.jpg"
             alt="문서"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1493,11 +1493,11 @@ function DefaultVariantItemsWithImage() {
       <Item>
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/File"
+            src="/item/file.jpg"
             alt="파일"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1520,11 +1520,11 @@ function OutlineVariantItemsWithImage() {
       <Item variant="outline">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Project"
+            src="/item/project.jpg"
             alt="프로젝트"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1537,11 +1537,11 @@ function OutlineVariantItemsWithImage() {
       <Item variant="outline">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Document"
+            src="/item/document.jpg"
             alt="문서"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1557,11 +1557,11 @@ function OutlineVariantItemsWithImage() {
       <Item variant="outline">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/File"
+            src="/item/file.jpg"
             alt="파일"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1584,11 +1584,11 @@ function OutlineVariantItemsWithImageSmall() {
       <Item variant="outline" size="sm">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Project"
+            src="/item/project.jpg"
             alt="프로젝트"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1601,11 +1601,11 @@ function OutlineVariantItemsWithImageSmall() {
       <Item variant="outline" size="sm">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Document"
+            src="/item/document.jpg"
             alt="문서"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1621,11 +1621,11 @@ function OutlineVariantItemsWithImageSmall() {
       <Item variant="outline" size="sm">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/File"
+            src="/item/file.jpg"
             alt="파일"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1648,11 +1648,11 @@ function OutlineVariantItemsWithImageExtraSmall() {
       <Item variant="outline" size="xs">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Project"
+            src="/item/project.jpg"
             alt="프로젝트"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1662,11 +1662,11 @@ function OutlineVariantItemsWithImageExtraSmall() {
       <Item variant="outline" size="xs">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Document"
+            src="/item/document.jpg"
             alt="문서"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1681,11 +1681,11 @@ function OutlineVariantItemsWithImageExtraSmall() {
       <Item variant="outline" size="xs">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/File"
+            src="/item/file.jpg"
             alt="파일"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1705,11 +1705,11 @@ function MutedVariantItemsWithImage() {
       <Item variant="muted">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Project"
+            src="/item/project.jpg"
             alt="프로젝트"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1722,11 +1722,11 @@ function MutedVariantItemsWithImage() {
       <Item variant="muted">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/Document"
+            src="/item/document.jpg"
             alt="문서"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>
@@ -1742,11 +1742,11 @@ function MutedVariantItemsWithImage() {
       <Item variant="muted">
         <ItemMedia variant="image">
           <Image
-            src="https://avatar.vercel.sh/File"
+            src="/item/file.jpg"
             alt="파일"
             width={40}
             height={40}
-            className="object-cover grayscale"
+            className="object-cover"
           />
         </ItemMedia>
         <ItemContent>

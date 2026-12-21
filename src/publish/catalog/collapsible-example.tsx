@@ -27,9 +27,69 @@ import { ChevronRightIcon, FolderIcon, FileIcon, MinimizeIcon, MaximizeIcon } fr
 export default function CollapsibleExample() {
   return (
     <ExampleWrapper>
+      <CollapsibleBasic />
+      <CollapsibleFaq />
+      <CollapsibleDisabled />
       <CollapsibleFileTree />
       <CollapsibleSettings />
     </ExampleWrapper>
+  )
+}
+
+function CollapsibleBasic() {
+  return (
+    <Example title="기본">
+      <Collapsible className="flex w-full max-w-sm flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm font-medium">주문 상세</p>
+          <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+            펼치기
+          </CollapsibleTrigger>
+        </div>
+        <CollapsibleContent className="rounded-lg border p-3 text-sm text-muted-foreground">
+          주문번호 20261221-001 · 결제 금액 128,000원 · 배송 준비 중
+        </CollapsibleContent>
+      </Collapsible>
+    </Example>
+  )
+}
+
+function CollapsibleFaq() {
+  return (
+    <Example title="자주 묻는 질문">
+      <div className="flex w-full max-w-sm flex-col gap-2">
+        {[
+          ["배송은 얼마나 걸리나요?", "평일 기준 1~2일 안에 출고됩니다."],
+          ["영수증을 받을 수 있나요?", "주문 상세에서 PDF로 내려받을 수 있습니다."],
+        ].map(([question, answer]) => (
+          <Collapsible key={question} className="rounded-lg border px-3 py-2">
+            <CollapsibleTrigger
+              render={
+                <Button variant="ghost" className="h-auto w-full justify-between px-0" />
+              }
+            >
+              {question}
+            </CollapsibleTrigger>
+            <CollapsibleContent className="pt-2 text-sm text-muted-foreground">
+              {answer}
+            </CollapsibleContent>
+          </Collapsible>
+        ))}
+      </div>
+    </Example>
+  )
+}
+
+function CollapsibleDisabled() {
+  return (
+    <Example title="비활성">
+      <Collapsible disabled className="flex w-full max-w-sm flex-col gap-2">
+        <CollapsibleTrigger render={<Button variant="outline" disabled />}>
+          잠긴 내용
+        </CollapsibleTrigger>
+        <CollapsibleContent>이 내용은 열 수 없습니다.</CollapsibleContent>
+      </Collapsible>
+    </Example>
   )
 }
 

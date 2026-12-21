@@ -17,6 +17,7 @@ export default function CarouselExample() {
       <CarouselBasic />
       <CarouselMultiple />
       <CarouselWithGap />
+      <CarouselVertical />
     </ExampleWrapper>
   )
 }
@@ -76,7 +77,7 @@ function CarouselMultiple() {
 
 function CarouselWithGap() {
   return (
-    <Example title="Gap 포함">
+    <Example title="간격 포함">
       <Carousel className="mx-auto max-w-xs sm:max-w-sm">
         <CarouselContent className="-ml-1">
           {Array.from({ length: 5 }).map((_, index) => (
@@ -94,6 +95,36 @@ function CarouselWithGap() {
         <CarouselPrevious className="hidden sm:inline-flex" />
         <CarouselNext className="hidden sm:inline-flex" />
       </Carousel>
+    </Example>
+  )
+}
+
+function CarouselVertical() {
+  return (
+    <Example title="세로">
+      <div className="w-full pt-12 pb-12">
+        <Carousel
+          orientation="vertical"
+          className="mx-auto w-full max-w-xs"
+          opts={{ align: "start" }}
+        >
+          <CarouselContent className="h-56">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <CarouselItem key={index} className="basis-1/2">
+                <div className="p-1">
+                  <Card className="w-full">
+                    <CardContent className="flex items-center justify-center p-6">
+                      <span className="text-2xl font-semibold">{index + 1}</span>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </div>
     </Example>
   )
 }

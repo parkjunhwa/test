@@ -25,15 +25,15 @@ function ToggleBasic() {
   return (
     <Example title="기본">
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle aria-label="bold 전환" defaultPressed>
+        <Toggle aria-label="굵게 전환" defaultPressed>
           <BoldIcon
           />
         </Toggle>
-        <Toggle aria-label="italic 전환">
+        <Toggle aria-label="기울임 전환">
           <ItalicIcon
           />
         </Toggle>
-        <Toggle aria-label="underline 전환">
+        <Toggle aria-label="밑줄 전환">
           <UnderlineIcon
           />
         </Toggle>
@@ -46,12 +46,12 @@ function ToggleOutline() {
   return (
     <Example title="외곽선">
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle variant="outline" aria-label="italic 전환">
+        <Toggle variant="outline" aria-label="기울임 전환">
           <ItalicIcon
           />
           기울임
         </Toggle>
-        <Toggle variant="outline" aria-label="bold 전환">
+        <Toggle variant="outline" aria-label="굵게 전환">
           <BoldIcon
           />
           굵게
@@ -65,13 +65,13 @@ function ToggleSizes() {
   return (
     <Example title="크기">
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle variant="outline" aria-label="small 전환" size="sm">
+        <Toggle variant="outline" aria-label="작게 전환" size="sm">
           작게
         </Toggle>
-        <Toggle variant="outline" aria-label="default 전환" size="default">
+        <Toggle variant="outline" aria-label="기본 전환" size="default">
           기본
         </Toggle>
-        <Toggle variant="outline" aria-label="large 전환" size="lg">
+        <Toggle variant="outline" aria-label="크게 전환" size="lg">
           크게
         </Toggle>
       </div>
@@ -87,7 +87,7 @@ function ToggleWithButtonText() {
           <Button size="sm" variant="outline">
             버튼
           </Button>
-          <Toggle variant="outline" aria-label="sm 전환" size="sm">
+          <Toggle variant="outline" aria-label="작은 전환" size="sm">
             전환
           </Toggle>
         </div>
@@ -95,7 +95,7 @@ function ToggleWithButtonText() {
           <Button size="default" variant="outline">
             버튼
           </Button>
-          <Toggle variant="outline" aria-label="default 전환" size="default">
+          <Toggle variant="outline" aria-label="기본 전환" size="default">
             전환
           </Toggle>
         </div>
@@ -103,7 +103,7 @@ function ToggleWithButtonText() {
           <Button size="lg" variant="outline">
             버튼
           </Button>
-          <Toggle variant="outline" aria-label="lg 전환" size="lg">
+          <Toggle variant="outline" aria-label="큰 전환" size="lg">
             전환
           </Toggle>
         </div>
@@ -121,7 +121,7 @@ function ToggleWithButtonIcon() {
             <BoldIcon
             />
           </Button>
-          <Toggle variant="outline" aria-label="sm icon 전환" size="sm">
+          <Toggle variant="outline" aria-label="작은 아이콘 전환" size="sm">
             <BoldIcon
             />
           </Toggle>
@@ -133,7 +133,7 @@ function ToggleWithButtonIcon() {
           </Button>
           <Toggle
             variant="outline"
-            aria-label="default icon 전환"
+            aria-label="기본 아이콘 전환"
             size="default"
           >
             <ItalicIcon
@@ -145,7 +145,7 @@ function ToggleWithButtonIcon() {
             <UnderlineIcon
             />
           </Button>
-          <Toggle variant="outline" aria-label="lg icon 전환" size="lg">
+          <Toggle variant="outline" aria-label="큰 아이콘 전환" size="lg">
             <UnderlineIcon
             />
           </Toggle>
@@ -164,7 +164,7 @@ function ToggleWithButtonIconText() {
             <BoldIcon data-icon="inline-start" />
             버튼
           </Button>
-          <Toggle variant="outline" aria-label="sm icon text 전환" size="sm">
+          <Toggle variant="outline" aria-label="작은 아이콘 텍스트 전환" size="sm">
             <BoldIcon
             />
             전환
@@ -177,7 +177,7 @@ function ToggleWithButtonIconText() {
           </Button>
           <Toggle
             variant="outline"
-            aria-label="default icon text 전환"
+            aria-label="기본 아이콘 텍스트 전환"
             size="default"
           >
             <ItalicIcon
@@ -190,7 +190,7 @@ function ToggleWithButtonIconText() {
             <UnderlineIcon data-icon="inline-start" />
             버튼
           </Button>
-          <Toggle variant="outline" aria-label="lg icon text 전환" size="lg">
+          <Toggle variant="outline" aria-label="큰 아이콘 텍스트 전환" size="lg">
             <UnderlineIcon
             />
             전환
@@ -205,10 +205,10 @@ function ToggleDisabled() {
   return (
     <Example title="비활성">
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle aria-label="disabled 전환" disabled>
+        <Toggle aria-label="비활성 전환" disabled>
           비활성
         </Toggle>
-        <Toggle variant="outline" aria-label="disabled outline 전환" disabled>
+        <Toggle variant="outline" aria-label="비활성 외곽선 전환" disabled>
           비활성
         </Toggle>
       </div>
@@ -220,10 +220,10 @@ function ToggleWithIcon() {
   return (
     <Example title="아이콘 포함">
       <div className="flex flex-wrap items-center gap-2">
-        <Toggle aria-label="bookmark 전환" defaultPressed>
+        <Toggle aria-label="북마크 전환" defaultPressed>
           <BookmarkIcon className="group-data-[state=on]/toggle:fill-accent-foreground" />
         </Toggle>
-        <Toggle variant="outline" aria-label="bookmark outline 전환">
+        <Toggle variant="outline" aria-label="북마크 외곽선 전환">
           <BookmarkIcon className="group-data-[state=on]/toggle:fill-accent-foreground" />
           북마크
         </Toggle>

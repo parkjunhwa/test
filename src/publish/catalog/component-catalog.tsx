@@ -4,6 +4,7 @@ import AccordionExample from "@/publish/catalog/accordion-example"
 import AlertDialogExample from "@/publish/catalog/alert-dialog-example"
 import AlertExample from "@/publish/catalog/alert-example"
 import AspectRatioExample from "@/publish/catalog/aspect-ratio-example"
+import AutocompleteExample from "@/publish/catalog/autocomplete-example"
 import IconGallery from "@/publish/catalog/icon-gallery"
 import AttachmentExample from "@/publish/catalog/attachment-example"
 import AvatarExample from "@/publish/catalog/avatar-example"
@@ -17,6 +18,7 @@ import CardExample from "@/publish/catalog/card-example"
 import CarouselExample from "@/publish/catalog/carousel-example"
 import ChartExample from "@/publish/catalog/chart-example"
 import CheckboxExample from "@/publish/catalog/checkbox-example"
+import CheckboxGroupExample from "@/publish/catalog/checkbox-group-example"
 import CodeBlockExample from "@/publish/catalog/code-block-example"
 import CollapsibleExample from "@/publish/catalog/collapsible-example"
 import ComboboxExample from "@/publish/catalog/combobox-example"
@@ -30,6 +32,8 @@ import DropdownMenuExample from "@/publish/catalog/dropdown-menu-example"
 import EmptyExample from "@/publish/catalog/empty-example"
 import { Example, ExampleWrapper } from "@/publish/catalog/example"
 import FieldExample from "@/publish/catalog/field-example"
+import FieldsetExample from "@/publish/catalog/fieldset-example"
+import FormExample from "@/publish/catalog/form-example"
 import HoverCardExample from "@/publish/catalog/hover-card-example"
 import InputGroupExample from "@/publish/catalog/input-group-example"
 import InputOtpExample from "@/publish/catalog/input-otp-example"
@@ -39,9 +43,11 @@ import KbdExample from "@/publish/catalog/kbd-example"
 import LabelExample from "@/publish/catalog/label-example"
 import MarkerExample from "@/publish/catalog/marker-example"
 import MenubarExample from "@/publish/catalog/menubar-example"
+import MeterExample from "@/publish/catalog/meter-example"
 import MessageExample from "@/publish/catalog/message-example"
 import MessageScrollerExample from "@/publish/catalog/message-scroller-example"
 import NativeSelectExample from "@/publish/catalog/native-select-example"
+import NumberFieldExample from "@/publish/catalog/number-field-example"
 import NavigationMenuExample from "@/publish/catalog/navigation-menu-example"
 import PaginationExample from "@/publish/catalog/pagination-example"
 import PopoverExample from "@/publish/catalog/popover-example"
@@ -68,6 +74,7 @@ import TextareaExample from "@/publish/catalog/textarea-example"
 import ToastExample from "@/publish/catalog/toast-example"
 import ToggleGroupExample from "@/publish/catalog/toggle-group-example"
 import ToggleExample from "@/publish/catalog/toggle-example"
+import ToolbarExample from "@/publish/catalog/toolbar-example"
 import TooltipExample from "@/publish/catalog/tooltip-example"
 import TraceExample from "@/publish/catalog/trace-example"
 import {
@@ -89,6 +96,7 @@ const sections: {
   { id: "alert-dialog", title: "알림 대화상자", node: <AlertDialogExample /> },
   { id: "aspect-ratio", title: "화면 비율", node: <AspectRatioExample /> },
   { id: "attachment", title: "첨부", node: <AttachmentExample /> },
+  { id: "autocomplete", title: "자동완성", node: <AutocompleteExample /> },
   { id: "avatar", title: "아바타", node: <AvatarExample /> },
   { id: "badge", title: "배지", node: <BadgeExample /> },
   { id: "breadcrumb", title: "경로", node: <BreadcrumbExample /> },
@@ -100,6 +108,7 @@ const sections: {
   { id: "carousel", title: "캐러셀", node: <CarouselExample /> },
   { id: "chart", title: "차트", node: <ChartExample /> },
   { id: "checkbox", title: "체크박스", node: <CheckboxExample /> },
+  { id: "checkbox-group", title: "체크박스 그룹", node: <CheckboxGroupExample /> },
   { id: "code-block", title: "코드 블록", node: <CodeBlockExample /> },
   { id: "collapsible", title: "접기", node: <CollapsibleExample /> },
   { id: "combobox", title: "콤보박스", node: <ComboboxExample /> },
@@ -115,6 +124,8 @@ const sections: {
   },
   { id: "empty", title: "빈 상태", node: <EmptyExample /> },
   { id: "field", title: "필드", node: <FieldExample /> },
+  { id: "fieldset", title: "필드셋", node: <FieldsetExample /> },
+  { id: "form", title: "폼", node: <FormExample /> },
   { id: "hover-card", title: "호버 카드", node: <HoverCardExample /> },
   { id: "input", title: "입력", node: <InputExample /> },
   { id: "input-group", title: "입력 그룹", node: <InputGroupExample /> },
@@ -124,6 +135,7 @@ const sections: {
   { id: "label", title: "레이블", node: <LabelExample /> },
   { id: "marker", title: "마커", node: <MarkerExample /> },
   { id: "menubar", title: "메뉴바", node: <MenubarExample /> },
+  { id: "meter", title: "미터", node: <MeterExample /> },
   { id: "message", title: "메시지", node: <MessageExample /> },
   {
     id: "message-scroller",
@@ -135,6 +147,7 @@ const sections: {
     title: "기본 선택",
     node: <NativeSelectExample />,
   },
+  { id: "number-field", title: "숫자 입력", node: <NumberFieldExample /> },
   {
     id: "navigation-menu",
     title: "내비게이션 메뉴",
@@ -184,6 +197,7 @@ const sections: {
   { id: "toast", title: "토스트", node: <ToastExample /> },
   { id: "toggle", title: "토글", node: <ToggleExample /> },
   { id: "toggle-group", title: "토글 그룹", node: <ToggleGroupExample /> },
+  { id: "toolbar", title: "툴바", node: <ToolbarExample /> },
   { id: "tooltip", title: "툴팁", node: <TooltipExample /> },
   { id: "trace", title: "트레이스", node: <TraceExample /> },
 ]

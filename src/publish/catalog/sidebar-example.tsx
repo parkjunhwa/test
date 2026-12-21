@@ -124,11 +124,11 @@ export default function SidebarExample() {
             url: "#",
           },
           {
-            title: "next.config.js Options",
+            title: "next.config.js 옵션",
             url: "#",
           },
           {
-            title: "CLI",
+            title: "명령줄",
             url: "#",
           },
           {

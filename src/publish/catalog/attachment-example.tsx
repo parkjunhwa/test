@@ -56,7 +56,7 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+              <AttachmentTitle>영업-대시보드.pdf</AttachmentTitle>
               <AttachmentDescription>PDF · 2.4MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -72,7 +72,7 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>customer-import.csv</AttachmentTitle>
+              <AttachmentTitle>고객-가져오기.csv</AttachmentTitle>
               <AttachmentDescription>CSV · 18KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -88,11 +88,11 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
+              <AttachmentTitle>메시지-렌더러.tsx</AttachmentTitle>
               <AttachmentDescription>TypeScript · 12KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="message-renderer.tsx 제거">
+              <AttachmentAction aria-label="메시지-렌더러.tsx 제거">
                 <XIcon
                 />
               </AttachmentAction>
@@ -111,7 +111,7 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+              <AttachmentTitle>영업-대시보드.pdf</AttachmentTitle>
               <AttachmentDescription>PDF · 2.4MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -127,7 +127,7 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>customer-import.csv</AttachmentTitle>
+              <AttachmentTitle>고객-가져오기.csv</AttachmentTitle>
               <AttachmentDescription>CSV · 18KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -143,11 +143,11 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
+              <AttachmentTitle>메시지-렌더러.tsx</AttachmentTitle>
               <AttachmentDescription>TypeScript · 12KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label="message-renderer.tsx 제거">
+              <AttachmentAction aria-label="메시지-렌더러.tsx 제거">
                 <XIcon
                 />
               </AttachmentAction>
@@ -159,7 +159,7 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>source-assets.zip</AttachmentTitle>
+              <AttachmentTitle>원본-자료.zip</AttachmentTitle>
               <AttachmentDescription>ZIP · 4.2MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -175,7 +175,7 @@ function AttachmentFiles() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>quarterly-review.key</AttachmentTitle>
+              <AttachmentTitle>분기-검토.key</AttachmentTitle>
               <AttachmentDescription>Keynote · 9MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -305,7 +305,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>selected-file.pdf</AttachmentTitle>
+              <AttachmentTitle>선택한-파일.pdf</AttachmentTitle>
               <AttachmentDescription>업로드 준비됨</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -320,7 +320,7 @@ function AttachmentStates() {
               <Spinner />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>design-system.zip</AttachmentTitle>
+              <AttachmentTitle>디자인-시스템.zip</AttachmentTitle>
               <AttachmentDescription>업로드 중 · 64%</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -336,7 +336,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>market-research.pdf</AttachmentTitle>
+              <AttachmentTitle>시장-조사.pdf</AttachmentTitle>
               <AttachmentDescription>문서 처리 중</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -352,7 +352,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
+              <AttachmentTitle>재무-모델.xlsx</AttachmentTitle>
               <AttachmentDescription>
                 업로드에 실패했습니다. 다시 시도하세요.
               </AttachmentDescription>
@@ -362,7 +362,7 @@ function AttachmentStates() {
                 <RefreshCwIcon
                 />
               </AttachmentAction>
-              <AttachmentAction aria-label="attachment 제거">
+              <AttachmentAction aria-label="첨부 제거">
                 <XIcon
                 />
               </AttachmentAction>
@@ -374,7 +374,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
+              <AttachmentTitle>올린-보고서.pdf</AttachmentTitle>
               <AttachmentDescription>업로드됨 · 1.8MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -397,7 +397,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>selected-file.pdf</AttachmentTitle>
+              <AttachmentTitle>선택한-파일.pdf</AttachmentTitle>
               <AttachmentDescription>준비</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -412,7 +412,7 @@ function AttachmentStates() {
               <Spinner />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>design-system.zip</AttachmentTitle>
+              <AttachmentTitle>디자인-시스템.zip</AttachmentTitle>
               <AttachmentDescription>업로드 중</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -428,7 +428,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>market-research.pdf</AttachmentTitle>
+              <AttachmentTitle>시장-조사.pdf</AttachmentTitle>
               <AttachmentDescription>처리 중</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -444,7 +444,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
+              <AttachmentTitle>재무-모델.xlsx</AttachmentTitle>
               <AttachmentDescription>실패</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -464,7 +464,7 @@ function AttachmentStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
+              <AttachmentTitle>올린-보고서.pdf</AttachmentTitle>
               <AttachmentDescription>완료</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -496,7 +496,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>workspace.png</AttachmentTitle>
+              <AttachmentTitle>작업공간.png</AttachmentTitle>
               <AttachmentDescription>PNG · 820KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -524,7 +524,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>책상-참고.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.1MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -552,7 +552,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>사무실-참고.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 940KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -587,7 +587,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>workspace.png</AttachmentTitle>
+              <AttachmentTitle>작업공간.png</AttachmentTitle>
               <AttachmentDescription>PNG · 820KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -615,7 +615,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>책상-참고.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.1MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -643,7 +643,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>사무실-참고.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 940KB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -671,7 +671,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>patio-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>테라스-참고.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.6MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -699,7 +699,7 @@ function AttachmentImages() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>house-exterior.jpg</AttachmentTitle>
+              <AttachmentTitle>집-외관.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.4MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -741,7 +741,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>사무실-참고.jpg</AttachmentTitle>
               <AttachmentDescription>업로드 준비됨</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -759,7 +759,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>workspace.png</AttachmentTitle>
+              <AttachmentTitle>작업공간.png</AttachmentTitle>
               <AttachmentDescription>업로드 중 · 72%</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -777,7 +777,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>책상-참고.jpg</AttachmentTitle>
               <AttachmentDescription>이미지 처리 중</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -795,7 +795,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>사무실-참고.jpg</AttachmentTitle>
               <AttachmentDescription>업로드 실패</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -803,7 +803,7 @@ function AttachmentImageStates() {
                 <RefreshCwIcon
                 />
               </AttachmentAction>
-              <AttachmentAction aria-label="attachment 제거">
+              <AttachmentAction aria-label="첨부 제거">
                 <XIcon
                 />
               </AttachmentAction>
@@ -817,7 +817,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>workspace.png</AttachmentTitle>
+              <AttachmentTitle>작업공간.png</AttachmentTitle>
               <AttachmentDescription>업로드됨 · 1.2MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -842,7 +842,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>사무실-참고.jpg</AttachmentTitle>
               <AttachmentDescription>준비</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -860,7 +860,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>workspace.png</AttachmentTitle>
+              <AttachmentTitle>작업공간.png</AttachmentTitle>
               <AttachmentDescription>업로드 중</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -878,7 +878,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>책상-참고.jpg</AttachmentTitle>
               <AttachmentDescription>처리 중</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -896,7 +896,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
+              <AttachmentTitle>사무실-참고.jpg</AttachmentTitle>
               <AttachmentDescription>실패</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -918,7 +918,7 @@ function AttachmentImageStates() {
               />
             </AttachmentMedia>
             <AttachmentContent>
-              <AttachmentTitle>workspace.png</AttachmentTitle>
+              <AttachmentTitle>작업공간.png</AttachmentTitle>
               <AttachmentDescription>완료</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
@@ -972,7 +972,7 @@ function AttachmentSizes() {
 
 function AttachmentScrollableGroup() {
   return (
-    <Example title="Scrollable Group" className="gap-4">
+    <Example title="스크롤 그룹" className="gap-4">
       <AttachmentGroup className="w-full">
         <Attachment className="w-64">
           <AttachmentMedia>
@@ -980,7 +980,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>briefing-notes.pdf</AttachmentTitle>
+            <AttachmentTitle>브리핑-메모.pdf</AttachmentTitle>
             <AttachmentDescription>PDF · 1.4MB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -998,7 +998,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>workspace.png</AttachmentTitle>
+            <AttachmentTitle>작업공간.png</AttachmentTitle>
             <AttachmentDescription>PNG · 820KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1014,7 +1014,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>customers.csv</AttachmentTitle>
+            <AttachmentTitle>고객.csv</AttachmentTitle>
             <AttachmentDescription>CSV · 18KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1030,11 +1030,11 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>renderer.tsx</AttachmentTitle>
+            <AttachmentTitle>렌더러.tsx</AttachmentTitle>
             <AttachmentDescription>TSX · 12KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="renderer.tsx 제거">
+            <AttachmentAction aria-label="렌더러.tsx 제거">
               <XIcon
               />
             </AttachmentAction>
@@ -1048,7 +1048,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>invoice.pdf</AttachmentTitle>
+            <AttachmentTitle>청구서.pdf</AttachmentTitle>
             <AttachmentDescription>PDF</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1066,7 +1066,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>desk.jpg</AttachmentTitle>
+            <AttachmentTitle>책상.jpg</AttachmentTitle>
             <AttachmentDescription>JPG</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1082,7 +1082,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>assets.zip</AttachmentTitle>
+            <AttachmentTitle>자료.zip</AttachmentTitle>
             <AttachmentDescription>ZIP</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1100,7 +1100,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>office.jpg</AttachmentTitle>
+            <AttachmentTitle>사무실.jpg</AttachmentTitle>
             <AttachmentDescription>JPG</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1116,7 +1116,7 @@ function AttachmentScrollableGroup() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>notes.pdf</AttachmentTitle>
+            <AttachmentTitle>메모.pdf</AttachmentTitle>
             <AttachmentDescription>PDF</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1143,7 +1143,7 @@ function AttachmentTriggers() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>contract-review.pdf</AttachmentTitle>
+            <AttachmentTitle>계약-검토.pdf</AttachmentTitle>
             <AttachmentDescription>PDF · 820KB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1152,7 +1152,7 @@ function AttachmentTriggers() {
               />
             </AttachmentAction>
             <AttachmentAction
-              aria-label="attachment 제거"
+              aria-label="첨부 제거"
               onClick={() => setIsVisible(false)}
             >
               <XIcon
@@ -1182,7 +1182,7 @@ function AttachmentTriggers() {
             />
           </AttachmentMedia>
           <AttachmentContent>
-            <AttachmentTitle>research-summary.pdf</AttachmentTitle>
+            <AttachmentTitle>조사-요약.pdf</AttachmentTitle>
             <AttachmentDescription>미리보기 대화상자 열기</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
@@ -1197,13 +1197,13 @@ function AttachmentTriggers() {
           </AttachmentActions>
           <DialogTrigger
             render={
-              <AttachmentTrigger aria-label="Preview research-summary.pdf" />
+              <AttachmentTrigger aria-label="조사-요약.pdf 미리보기" />
             }
           />
         </Attachment>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>research-summary.pdf</DialogTitle>
+            <DialogTitle>조사-요약.pdf</DialogTitle>
             <DialogDescription>
               첨부 트리거로 대화상자를 열어도 작업 버튼은 따로 누를 수 있습니다.
             </DialogDescription>

@@ -72,14 +72,14 @@ function AccordionMultiple() {
       trigger:
         "기업용 인증 시스템을 만들 때 무엇을 고려해야 하나요?",
       content:
-        "Implementing a robust enterprise authentication system requires careful consideration of multiple factors. This includes secure password hashing and storage, multi-factor authentication (MFA) implementation, session management, OAuth2 and SSO integration, regular security audits, rate limiting to prevent brute force attacks, and maintaining detailed audit logs. Additionally, you'll need to consider scalability, performance impact, and compliance with relevant data protection regulations such as GDPR or HIPAA.",
+        "기업용 인증 시스템을 만들 때는 여러 요소를 함께 봐야 합니다. 비밀번호 해시와 안전한 저장, 다중 인증, 세션 관리, OAuth2와 SSO 연동, 정기 보안 점검, 무차별 대입을 막는 요청 제한, 자세한 감사 로그가 필요합니다. 확장성, 성능 영향, 개인정보 보호 규정 준수도 함께 고려해야 합니다.",
     },
     {
       value: "item-2",
       trigger:
         "현대 분산 시스템은 여러 지역의 최종 일관성과 데이터 동기화를 어떻게 처리하나요?",
       content:
-        "Modern distributed systems employ various strategies to maintain data consistency across regions. This often involves using techniques like CRDT (Conflict-Free Replicated Data Types), vector clocks, and gossip protocols. Systems might implement event sourcing patterns, utilize message queues for asynchronous updates, and employ sophisticated conflict resolution strategies. Popular solutions like Amazon's DynamoDB and Google's Spanner demonstrate different approaches to solving these challenges, balancing between consistency, availability, and partition tolerance as described in the CAP theorem.",
+        "현대 분산 시스템은 여러 지역의 데이터 일관성을 지키기 위해 다양한 전략을 씁니다. 충돌 없는 복제 자료형, 벡터 시계, 가십 프로토콜 같은 기법이 자주 쓰입니다. 이벤트 소싱, 비동기 갱신용 메시지 큐, 정교한 충돌 해결도 함께 사용합니다. 이런 시스템은 일관성, 가용성, 분할 내성 사이에서 균형을 맞춥니다.",
     },
   ]
 

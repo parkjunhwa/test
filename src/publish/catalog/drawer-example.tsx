@@ -22,7 +22,7 @@ const PARAGRAPHS = [
   "이메일로 계정 알림과 주문 소식을 보냅니다. 프로필 설정에서 언제든 바꿀 수 있습니다.",
   "2단계 인증은 계정에 보안을 한 겹 더합니다. 켜면 비밀번호와 함께 인증 앱의 코드를 입력해야 합니다. 결제 수단이나 민감한 정보를 저장한다면 켜 두는 것이 좋습니다.",
   "계속하면 서비스 약관과 개인정보 처리방침에 동의하게 됩니다. 제품 개선, 맞춤 경험, 문제 해결을 위해 사용 데이터를 수집합니다. 계정 설정에서 언제든 데이터를 내보내거나 삭제할 수 있습니다. 외부 서비스는 각자의 정책이 있으니 연결 전에 확인하세요.",
-  "Refunds are processed within five to ten business days after we receive your return. Items must be unused and in their original packaging to qualify. Shipping costs are non-refundable unless the return is due to our error or a defective product. Once approved, the refund is issued to your original payment method; credit card refunds may take an additional billing cycle to appear on your statement. If you paid with store credit, the balance is restored to your account immediately. Contact support if you haven't received your refund after two weeks.",
+  "반품을 받은 뒤 영업일 기준 5일에서 10일 안에 환불합니다. 사용하지 않은 상품이고 원래 포장이 있어야 합니다. 저희 실수나 불량이 아니면 배송비는 환불되지 않습니다. 승인되면 원래 결제 수단으로 돌려 드리며, 카드 환불은 명세서에 반영되기까지 청구 주기가 한 번 더 걸릴 수 있습니다. 스토어 크레딧으로 결제했다면 잔액은 바로 복구됩니다. 2주가 지나도 환불이 없으면 지원팀에 문의하세요.",
   "마지막 업데이트: 2026.03.12",
   "프로로 업그레이드하면 프로젝트 무제한, 우선 지원, 고급 분석을 사용할 수 있습니다. 결제 설정에서 언제든 취소할 수 있습니다.",
   "아직 이메일을 확인하지 않았습니다. 가입할 때 보낸 확인 링크를 받은편지함에서 확인하세요. 링크는 24시간 뒤 만료되며, 아래에서 다시 받을 수 있습니다.",
@@ -116,7 +116,7 @@ function DrawerDemo() {
         </Drawer>
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
-            Edge to Edge
+            가장자리까지
           </DrawerTrigger>
           <DrawerContent>
             <div className="h-80 w-full bg-blue-200" />
@@ -136,7 +136,12 @@ function DrawerSwipeHandleExample() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {{
+                up: "위",
+                right: "오른쪽",
+                down: "아래",
+                left: "왼쪽",
+              }[side]}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
@@ -284,7 +289,12 @@ function DrawerPosition() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {{
+                up: "위",
+                right: "오른쪽",
+                down: "아래",
+                left: "왼쪽",
+              }[side]}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
@@ -319,7 +329,12 @@ function DrawerScrollable() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {{
+                up: "위",
+                right: "오른쪽",
+                down: "아래",
+                left: "왼쪽",
+              }[side]}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
@@ -359,7 +374,7 @@ function DrawerSnapPoints() {
     <Example title="스냅 지점">
       <Drawer snapPoints={SNAP_POINTS} showSwipeHandle>
         <DrawerTrigger render={<Button variant="outline" />}>
-          Open Snap Drawer
+          스냅 서랍 열기
         </DrawerTrigger>
         <DrawerContent className="max-h-[calc(100dvh-1rem)]">
           <DrawerHeader>
@@ -388,11 +403,24 @@ function DrawerNested() {
             <DrawerTrigger
               render={<Button variant="outline" className="capitalize" />}
             >
-              {side}
+              {{
+                up: "위",
+                right: "오른쪽",
+                down: "아래",
+                left: "왼쪽",
+              }[side]}
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>
-                <DrawerTitle className="capitalize">{side} drawer</DrawerTitle>
+                <DrawerTitle className="capitalize">
+                  {{
+                    up: "위",
+                    right: "오른쪽",
+                    down: "아래",
+                    left: "왼쪽",
+                  }[side]}{" "}
+                  서랍
+                </DrawerTitle>
                 <DrawerDescription>
                   같은 방향에서 서랍을 하나 더 엽니다.
                 </DrawerDescription>
@@ -403,7 +431,7 @@ function DrawerNested() {
               <DrawerFooter>
                 <Drawer swipeDirection={side}>
                   <DrawerTrigger render={<Button />}>
-                    Open nested drawer
+                    중첩 서랍 열기
                   </DrawerTrigger>
                   <DrawerContent>
                     <DrawerHeader>
@@ -418,7 +446,7 @@ function DrawerNested() {
                     <DrawerFooter>
                       <Drawer swipeDirection={side}>
                         <DrawerTrigger render={<Button />}>
-                          Open third drawer
+                          세 번째 서랍 열기
                         </DrawerTrigger>
                         <DrawerContent>
                           <DrawerHeader>

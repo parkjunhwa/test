@@ -59,11 +59,11 @@ import {
 } from "@/components/ui/trace"
 import { ChevronRightIcon, ArrowUpRightIcon, BrainIcon, SearchIcon, FileTextIcon, FileSearchIcon, TerminalIcon, SunIcon, BookOpenIcon, LinkIcon, GlobeIcon } from "lucide-react"
 
-const REASONING = `The user wants to know why the checkout deploy is slow, so I should start from the build log instead of guessing.
+const REASONING = `사용자가 결제 배포가 왜 느린지 물었으니, 추측하기보다 빌드 로그부터 보겠습니다.
 
-The install and compile steps finish in under a minute. Image optimization takes almost four, and it runs on every deploy because the cache key includes the commit hash.
+설치와 컴파일은 1분 안에 끝납니다. 이미지 최적화는 거의 4분이 걸리고, 캐시 키에 커밋 해시가 들어가서 배포마다 다시 실행됩니다.
 
-Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.`
+캐시 키를 잠금 파일과 이미지 폴더 기준으로 바꾸면 대부분의 배포에서 그 단계를 건너뛸 수 있습니다.`
 
 export default function TraceExample() {
   return (
@@ -115,19 +115,19 @@ type ToolPart = Extract<ChatbotPart, { toolCallId: string }>
 
 type ApprovalResponse = { id: string; approved: boolean }
 
-const README = `# Acme Chat
+const README = `# 아크미 채팅
 
-A chat app built with Next.js and the AI SDK.
+Next.js와 AI SDK로 만든 채팅 앱입니다.
 
-## Getting started
+## 시작하기
 
 pnpm install
 pnpm dev
 
-## Chat route
+## 채팅 경로
 
-app/api/chat/route.ts streams responses through the AI Gateway.
-Set AI_GATEWAY_API_KEY in .env.local.`
+app/api/chat/route.ts가 AI 게이트웨이로 응답을 스트리밍합니다.
+.env.local에 AI_GATEWAY_API_KEY를 설정하세요.`
 
 const chatbot = createChat<ChatbotMessage>()
   .user("리스본과 도쿄 날씨는 어떤가요?")
@@ -368,7 +368,7 @@ function ChatbotMessageItem({
           <Trace>
             <ActivityRow
               icon={<LinkGlyph />}
-              title={`Used ${sources.length} sources`}
+              title={`출처 ${sources.length}개 사용`}
             >
               <Trace>
                 {sources.map((source) => (
@@ -489,9 +489,9 @@ function ToolActivity({
           {...props}
           icon={<SunGlyph />}
           title={{
-            running: `Getting weather for ${city}`,
-            done: `Got weather for ${city}`,
-            failed: `Couldn't get weather for ${city}`,
+            running: `${city} 날씨 확인 중`,
+            done: `${city} 날씨 확인함`,
+            failed: `${city} 날씨를 확인하지 못함`,
           }}
         >
           {part.state === "output-available" && (
@@ -512,9 +512,9 @@ function ToolActivity({
           {...props}
           icon={<BookGlyph />}
           title={{
-            running: `Searching Wikipedia for “${query}”`,
-            done: `Searched Wikipedia for “${query}”`,
-            failed: `Couldn't search Wikipedia for “${query}”`,
+            running: `위키백과에서 “${query}” 검색 중`,
+            done: `위키백과에서 “${query}” 검색함`,
+            failed: `위키백과에서 “${query}”를 검색하지 못함`,
           }}
         >
           {part.state === "output-available" && (
@@ -540,9 +540,9 @@ function ToolActivity({
           {...props}
           icon={<GlobeGlyph />}
           title={{
-            running: `Fetching ${url}`,
-            done: `Fetched ${url}`,
-            failed: `Couldn't fetch ${url}`,
+            running: `${url} 가져오는 중`,
+            done: `${url} 가져옴`,
+            failed: `${url}을 가져오지 못함`,
           }}
         >
           {part.state === "output-available" && (
@@ -569,9 +569,9 @@ function ToolActivity({
           {...props}
           icon={<FileGlyph />}
           title={{
-            running: `Reading ${path}`,
-            done: `Read ${path}`,
-            failed: `Couldn't read ${path}`,
+            running: `${path} 읽는 중`,
+            done: `${path} 읽음`,
+            failed: `${path}을 읽지 못함`,
           }}
         />
       )
@@ -585,10 +585,10 @@ function ToolActivity({
           {...props}
           icon={<TerminalGlyph />}
           title={{
-            running: `Running ${command}`,
-            done: `Ran ${command}`,
-            failed: `Couldn't run ${command}`,
-            denied: `Denied ${command}`,
+            running: `${command} 실행 중`,
+            done: `${command} 실행함`,
+            failed: `${command} 실행에 실패함`,
+            denied: `${command} 실행을 거부함`,
           }}
         >
           {part.state === "output-available" && (
@@ -628,7 +628,7 @@ function ToolRow({
   children?: React.ReactNode
 }) {
   const running = isStreaming ? "running" : undefined
-  const denied = title.denied ?? `Denied: ${title.running}`
+  const denied = title.denied ?? `거부: ${title.running}`
 
   switch (part.state) {
     case "input-streaming":
@@ -719,7 +719,7 @@ function ToolApproval({
         <TerminalGlyph />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>Run {part.input.command}?</ItemTitle>
+        <ItemTitle>{part.input.command}을 실행할까요?</ItemTitle>
         <ItemDescription>명령은 이 프로젝트에서 실행됩니다.</ItemDescription>
       </ItemContent>
       <ItemActions>
@@ -768,7 +768,7 @@ function FileActivity({ path, content }: { path: string; content: string }) {
           <TraceIcon>
             <FileGlyph />
           </TraceIcon>
-          <TraceTitle>Read {path}</TraceTitle>
+          <TraceTitle>{path} 읽음</TraceTitle>
           <TraceIcon>
             <ChevronRightGlyph />
           </TraceIcon>
@@ -850,7 +850,7 @@ function TraceRows() {
             <TraceIcon>
               <FileGlyph />
             </TraceIcon>
-            <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
+            <TraceTitle>apps/v4/lib/docs.ts 읽음</TraceTitle>
             <TraceIcon>
               <ChevronRightGlyph />
             </TraceIcon>
@@ -986,7 +986,7 @@ function TraceToolCalls() {
           <TraceCollapsibleContent>
             <CodeBlock size="sm" variant="destructive">
               <CodeBlockContent wrap className="max-h-64">
-                command not found: pnpm
+                명령을 찾을 수 없음: pnpm
               </CodeBlockContent>
             </CodeBlock>
           </TraceCollapsibleContent>
@@ -1217,7 +1217,7 @@ function TraceTask() {
                 <TraceIcon>
                   <FileGlyph />
                 </TraceIcon>
-                <TraceTitle>Read app/page.tsx</TraceTitle>
+                <TraceTitle>app/page.tsx 읽음</TraceTitle>
                 <TraceIcon>
                   <ChevronRightGlyph />
                 </TraceIcon>
@@ -1234,7 +1234,7 @@ function TraceTask() {
                 <TraceIcon>
                   <FileGlyph />
                 </TraceIcon>
-                <TraceTitle>Read app/layout.tsx</TraceTitle>
+                <TraceTitle>app/layout.tsx 읽음</TraceTitle>
                 <TraceIcon>
                   <ChevronRightGlyph />
                 </TraceIcon>
@@ -1268,7 +1268,7 @@ function TraceSources() {
       <TraceCollapsible className="max-w-md" defaultOpen>
         <TraceCollapsibleTrigger>
           <TraceLine>
-            <TraceTitle>Used {SOURCES.length} sources</TraceTitle>
+            <TraceTitle>출처 {SOURCES.length}개 사용</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
@@ -1357,7 +1357,7 @@ function TraceTurn() {
                     <TraceIcon>
                       <TerminalGlyph />
                     </TraceIcon>
-                    <TraceTitle>Ran mkdir -p dist</TraceTitle>
+                    <TraceTitle>mkdir -p dist 실행함</TraceTitle>
                   </TraceLine>
                   <TraceCollapsible>
                     <TraceCollapsibleTrigger>
@@ -1371,7 +1371,7 @@ function TraceTurn() {
                     <TraceCollapsibleContent>
                       <CodeBlock size="sm" variant="destructive">
                         <CodeBlockContent wrap className="max-h-64">
-                          command not found: pnpm
+                          명령을 찾을 수 없음: pnpm
                         </CodeBlockContent>
                       </CodeBlock>
                     </TraceCollapsibleContent>
@@ -1380,14 +1380,14 @@ function TraceTurn() {
               </TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-          <p>Node is installed and pnpm is not. Reading the docs config.</p>
+          <p>Node는 설치되어 있고 pnpm은 없습니다. 문서 설정을 읽습니다.</p>
           <Trace>
             <a href="#whole-turn">
               <TraceLine>
                 <TraceIcon>
                   <FileGlyph />
                 </TraceIcon>
-                <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
+                <TraceTitle>apps/v4/lib/docs.ts 읽음</TraceTitle>
                 <TraceIcon>
                   <ChevronRightGlyph />
                 </TraceIcon>

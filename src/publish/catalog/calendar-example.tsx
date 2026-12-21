@@ -304,7 +304,7 @@ function CalendarWithPresets() {
   )
 
   return (
-    <Example title="Presets 포함">
+    <Example title="빠른 선택 포함">
       <Card className="mx-auto w-fit max-w-[300px]" size="sm">
         <CardContent>
           <Calendar

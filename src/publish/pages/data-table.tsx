@@ -198,7 +198,7 @@ const columns = columnHelper.columns([
     header: "상태",
     cell: ({ row }) => (
       <Badge variant="outline" className="px-1.5 text-muted-foreground">
-        {row.original.status === "Done" ? (
+        {row.original.status === "완료" ? (
           <CircleCheckIcon className="fill-green-500 dark:fill-green-400" />
         ) : (
           <LoaderIcon
@@ -259,7 +259,7 @@ const columns = columnHelper.columns([
   columnHelper.accessor("reviewer", {
     header: "검토자",
     cell: ({ row }) => {
-      const isAssigned = row.original.reviewer !== "Assign reviewer"
+      const isAssigned = row.original.reviewer !== "검토자 지정"
       if (isAssigned) {
         return ko(row.original.reviewer)
       }
@@ -270,8 +270,8 @@ const columns = columnHelper.columns([
           </Label>
           <Select
             items={[
-              { label: "에디 레이크", value: "Eddie Lake" },
-              { label: "자미크 타시풀라토프", value: "Jamik Tashpulatov" },
+              { label: "에디 레이크", value: "에디 레이크" },
+              { label: "자미크 타시풀라토프", value: "자미크 타시풀라토프" },
             ]}
           >
             <SelectTrigger
@@ -283,8 +283,8 @@ const columns = columnHelper.columns([
             </SelectTrigger>
             <SelectContent align="end">
               <SelectGroup>
-                <SelectItem value="Eddie Lake">에디 레이크</SelectItem>
-                <SelectItem value="Jamik Tashpulatov">
+                <SelectItem value="에디 레이크">에디 레이크</SelectItem>
+                <SelectItem value="자미크 타시풀라토프">
                   자미크 타시풀라토프
                 </SelectItem>
               </SelectGroup>
@@ -780,16 +780,16 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                 <Select
                   defaultValue={item.type}
                   items={[
-                    { label: "표지", value: "Cover page" },
-                    { label: "목차", value: "Table of contents" },
-                    { label: "서술", value: "Narrative" },
-                    { label: "기술 내용", value: "Technical content" },
-                    { label: "쉬운 문장", value: "Plain language" },
-                    { label: "법률", value: "Legal" },
-                    { label: "시각 자료", value: "Visual" },
-                    { label: "재무", value: "Financial" },
-                    { label: "조사", value: "Research" },
-                    { label: "계획", value: "Planning" },
+                    { label: "표지", value: "표지" },
+                    { label: "목차", value: "목차" },
+                    { label: "서술", value: "서술" },
+                    { label: "기술 내용", value: "기술 내용" },
+                    { label: "쉬운 문장", value: "쉬운 문장" },
+                    { label: "법률", value: "법률" },
+                    { label: "시각 자료", value: "시각 자료" },
+                    { label: "재무", value: "재무" },
+                    { label: "조사", value: "조사" },
+                    { label: "계획", value: "계획" },
                   ]}
                 >
                   <SelectTrigger id="type" className="w-full">
@@ -797,16 +797,16 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="Cover page">표지</SelectItem>
-                      <SelectItem value="Table of contents">목차</SelectItem>
-                      <SelectItem value="Narrative">서술</SelectItem>
-                      <SelectItem value="Technical content">기술 내용</SelectItem>
-                      <SelectItem value="Plain language">쉬운 문장</SelectItem>
-                      <SelectItem value="Legal">법률</SelectItem>
-                      <SelectItem value="Visual">시각 자료</SelectItem>
-                      <SelectItem value="Financial">재무</SelectItem>
-                      <SelectItem value="Research">조사</SelectItem>
-                      <SelectItem value="Planning">계획</SelectItem>
+                      <SelectItem value="표지">표지</SelectItem>
+                      <SelectItem value="목차">목차</SelectItem>
+                      <SelectItem value="서술">서술</SelectItem>
+                      <SelectItem value="기술 내용">기술 내용</SelectItem>
+                      <SelectItem value="쉬운 문장">쉬운 문장</SelectItem>
+                      <SelectItem value="법률">법률</SelectItem>
+                      <SelectItem value="시각 자료">시각 자료</SelectItem>
+                      <SelectItem value="재무">재무</SelectItem>
+                      <SelectItem value="조사">조사</SelectItem>
+                      <SelectItem value="계획">계획</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -816,9 +816,9 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                 <Select
                   defaultValue={item.status}
                   items={[
-                    { label: "완료", value: "Done" },
-                    { label: "진행 중", value: "In Process" },
-                    { label: "시작 전", value: "Not Started" },
+                    { label: "완료", value: "완료" },
+                    { label: "진행 중", value: "진행 중" },
+                    { label: "시작 전", value: "시작 전" },
                   ]}
                 >
                   <SelectTrigger id="status" className="w-full">
@@ -826,9 +826,9 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="Done">완료</SelectItem>
-                      <SelectItem value="In Process">진행 중</SelectItem>
-                      <SelectItem value="Not Started">시작 전</SelectItem>
+                      <SelectItem value="완료">완료</SelectItem>
+                      <SelectItem value="진행 중">진행 중</SelectItem>
+                      <SelectItem value="시작 전">시작 전</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -849,9 +849,9 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
               <Select
                 defaultValue={item.reviewer}
                 items={[
-                  { label: "에디 레이크", value: "Eddie Lake" },
-                  { label: "자미크 타시풀라토프", value: "Jamik Tashpulatov" },
-                  { label: "에밀리 웨일런", value: "Emily Whalen" },
+                  { label: "에디 레이크", value: "에디 레이크" },
+                  { label: "자미크 타시풀라토프", value: "자미크 타시풀라토프" },
+                  { label: "에밀리 웨일런", value: "에밀리 웨일런" },
                 ]}
               >
                 <SelectTrigger id="reviewer" className="w-full">
@@ -859,11 +859,11 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="Eddie Lake">에디 레이크</SelectItem>
-                    <SelectItem value="Jamik Tashpulatov">
+                    <SelectItem value="에디 레이크">에디 레이크</SelectItem>
+                    <SelectItem value="자미크 타시풀라토프">
                       자미크 타시풀라토프
                     </SelectItem>
-                    <SelectItem value="Emily Whalen">에밀리 웨일런</SelectItem>
+                    <SelectItem value="에밀리 웨일런">에밀리 웨일런</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>

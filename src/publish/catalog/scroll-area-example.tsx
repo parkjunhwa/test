@@ -32,6 +32,8 @@ export default function ScrollAreaExample() {
     <ExampleWrapper>
       <ScrollAreaVertical />
       <ScrollAreaHorizontal />
+      <ScrollAreaBoth />
+      <ScrollAreaChat />
     </ExampleWrapper>
   )
 }
@@ -64,7 +66,7 @@ function ScrollAreaHorizontal() {
               <div className="overflow-hidden rounded-md">
                 <Image
                   src={artwork.art}
-                  alt={`Photo by ${artwork.artist}`}
+                  alt={`${artwork.artist}의 사진`}
                   className="aspect-[3/4] h-fit w-fit object-cover"
                   width={300}
                   height={400}
@@ -80,6 +82,44 @@ function ScrollAreaHorizontal() {
           ))}
         </div>
         <ScrollBar orientation="horizontal" />
+      </ScrollArea>
+    </Example>
+  )
+}
+
+function ScrollAreaBoth() {
+  return (
+    <Example title="양방향">
+      <ScrollArea className="mx-auto h-48 w-full max-w-72 rounded-md border">
+        <div className="w-[36rem] p-4">
+          {Array.from({ length: 12 }).map((_, row) => (
+            <div key={row} className="flex gap-4 py-1 text-sm whitespace-nowrap">
+              {Array.from({ length: 6 }).map((__, col) => (
+                <span key={col}>항목 {row + 1}-{col + 1}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea>
+    </Example>
+  )
+}
+
+function ScrollAreaChat() {
+  return (
+    <Example title="대화 목록">
+      <ScrollArea className="mx-auto h-56 w-full max-w-72 rounded-md border">
+        <div className="flex flex-col gap-2 p-3">
+          {Array.from({ length: 16 }).map((_, index) => (
+            <div
+              key={index}
+              className="rounded-lg bg-muted px-3 py-2 text-sm"
+            >
+              메시지 {index + 1}: 스크롤해서 이전 대화를 확인하세요.
+            </div>
+          ))}
+        </div>
       </ScrollArea>
     </Example>
   )

@@ -273,7 +273,7 @@ function CardMeetingNotes() {
 
 function CardWithImage() {
   return (
-    <Example title="Image 포함">
+    <Example title="이미지 포함">
       <Card size="default" className="relative mx-auto w-full max-w-sm pt-0">
         <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img
@@ -301,7 +301,7 @@ function CardWithImage() {
 
 function CardWithImageSmall() {
   return (
-    <Example title="Image (작게) 포함">
+    <Example title="이미지 (작게) 포함">
       <Card size="sm" className="relative mx-auto w-full max-w-sm pt-0">
         <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
         <img

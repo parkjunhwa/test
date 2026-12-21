@@ -59,24 +59,24 @@ const build = `$ pnpm build
 > next build
 
    ▲ Next.js 16.0.0
-   Creating an optimized production build ...
- ✓ Compiled successfully in 4.2s
- ✓ Generating static pages (12/12)
+   최적화된 프로덕션 빌드를 만드는 중...
+ ✓ 4.2초에 컴파일했습니다
+ ✓ 정적 페이지 생성 (12/12)
 
-Route (app)                Size  First Load JS
+경로 (앱)                  크기  첫 로드 JS
 ┌ ○ /                    1.9 kB         112 kB
 ├ ○ /_not-found           993 B         103 kB
 └ ƒ /api/chat             141 B         102 kB`
 
 const install = `$ pnpm add ai @ai-sdk/react zod
 Progress: resolved 412, reused 398, downloaded 14, added 14, done
-dependencies:
+의존성:
 + @ai-sdk/react 3.0.12
 + ai 6.0.12
 + zod 4.1.12
-Done in 2.8s using pnpm v10.18.0`
+pnpm v10.18.0으로 2.8초 만에 완료`
 
-const error = `TypeError: Cannot read properties of undefined (reading 'map')
+const error = `TypeError: undefined의 'map' 속성을 읽을 수 없습니다
     at MessageList (components/message-list.tsx:18:22)
     at renderWithHooks (react-dom.development.js:16305:18)
     at mountIndeterminateComponent (react-dom.development.js:20069:13)`
@@ -681,7 +681,7 @@ const ansi = `$ pnpm test
 
 Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m6 passed\x1b[39m (7)`
 
-const answer = `Wrap the input in a \`useDebounce\` hook:
+const answer = `입력을 \`useDebounce\` 훅으로 감싸세요:
 
 \`\`\`tsx
 export function useDebounce<T>(value: T, delay = 300) {
@@ -696,7 +696,7 @@ export function useDebounce<T>(value: T, delay = 300) {
 }
 \`\`\`
 
-Then install it:
+그다음 설치하세요:
 
 \`\`\`bash
 pnpm dlx shadcn@latest add use-debounce
@@ -1228,7 +1228,7 @@ function CodeBlockTabs() {
 
 function CodeBlockRtl() {
   return (
-    <Example title="RTL">
+    <Example title="오른쪽에서 왼쪽">
       <div dir="rtl" className="flex flex-col gap-3 text-sm">
         <p>أنشئ ملف المسار وأعد البث إلى العميل.</p>
         <CodeBlock>

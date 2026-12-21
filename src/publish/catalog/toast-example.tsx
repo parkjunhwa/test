@@ -13,6 +13,8 @@ export default function ToastExample() {
       <ToastBasic />
       <ToastWithAction />
       <ToastPromise />
+      <ToastSuccess />
+      <ToastError />
     </ExampleWrapper>
   )
 }
@@ -70,7 +72,7 @@ function ToastPromise() {
       }),
       {
         loading: "일정을 만드는 중…",
-        success: (data) => `${data.name} created.`,
+        success: (data) => `${data.name}을 만들었습니다.`,
         error: "일정을 만들지 못했습니다.",
       }
     )
@@ -80,6 +82,46 @@ function ToastPromise() {
     <Example title="프로미스" className="items-center justify-center">
       <Button variant="outline" className="w-fit" onClick={showToast}>
         일정 만들기
+      </Button>
+    </Example>
+  )
+}
+
+function ToastSuccess() {
+  return (
+    <Example title="성공" className="items-center justify-center">
+      <Button
+        variant="outline"
+        className="w-fit"
+        onClick={() =>
+          toast.add({
+            type: "success",
+            title: "저장했습니다",
+            description: "변경 내용이 반영되었습니다.",
+          })
+        }
+      >
+        성공 토스트
+      </Button>
+    </Example>
+  )
+}
+
+function ToastError() {
+  return (
+    <Example title="오류" className="items-center justify-center">
+      <Button
+        variant="outline"
+        className="w-fit"
+        onClick={() =>
+          toast.add({
+            type: "error",
+            title: "저장하지 못했습니다",
+            description: "잠시 후 다시 시도해 주세요.",
+          })
+        }
+      >
+        오류 토스트
       </Button>
     </Example>
   )

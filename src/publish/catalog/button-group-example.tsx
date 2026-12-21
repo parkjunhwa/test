@@ -337,7 +337,7 @@ const durationItems = [
 
 function ButtonGroupWithSelectAndInput() {
   return (
-    <Example title="선택 and 입력 포함">
+    <Example title="선택과 입력 포함">
       <ButtonGroup>
         <Select items={durationItems} defaultValue={durationItems[0]}>
           <SelectTrigger id="duration">

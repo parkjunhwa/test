@@ -22,6 +22,7 @@ export default function SheetExample() {
       <SheetWithForm />
       <SheetNoCloseButton />
       <SheetWithSides />
+      <SheetSimple />
     </ExampleWrapper>
   )
 }
@@ -30,7 +31,7 @@ function SheetWithForm() {
   return (
     <Example title="양식 포함">
       <Sheet>
-        <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
+        <SheetTrigger render={<Button variant="outline" />}>열기</SheetTrigger>
         <SheetContent>
           <SheetHeader>
             <SheetTitle>프로필 편집</SheetTitle>
@@ -52,7 +53,7 @@ function SheetWithForm() {
           </div>
           <SheetFooter>
             <Button type="submit">변경 내용 저장</Button>
-            <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
+            <SheetClose render={<Button variant="outline" />}>닫기</SheetClose>
           </SheetFooter>
         </SheetContent>
       </Sheet>
@@ -72,6 +73,26 @@ function SheetNoCloseButton() {
             <SheetTitle>닫기 버튼 없음</SheetTitle>
             <SheetDescription>
               이 시트에는 오른쪽 위 닫기 버튼이 없습니다. 아래 버튼으로만 닫을 수 있습니다.
+            </SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
+    </Example>
+  )
+}
+
+function SheetSimple() {
+  return (
+    <Example title="간단">
+      <Sheet>
+        <SheetTrigger render={<Button variant="outline" />}>
+          안내 열기
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>안내</SheetTitle>
+            <SheetDescription>
+              시트는 화면 가장자리에서 보조 내용을 보여 줍니다.
             </SheetDescription>
           </SheetHeader>
         </SheetContent>
@@ -109,14 +130,10 @@ function SheetWithSides() {
                     key={index}
                     className="mb-4 leading-normal style-lyra:mb-2 style-lyra:leading-relaxed"
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                    do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                    Duis aute irure dolor in reprehenderit in voluptate velit
-                    esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-                    occaecat cupidatat non proident, sunt in culpa qui officia
-                    deserunt mollit anim id est laborum.
+                    샘플 대시보드는 화면 너비에 맞춰 카드와 메뉴를 배치합니다.
+                    이 문단은 내용이 길어졌을 때 시트가 어떻게 스크롤되는지
+                    확인하기 위한 예시입니다. 제목과 버튼은 한글로 두고,
+                    본문은 실제 문서처럼 여러 줄로 이어집니다.
                   </p>
                 ))}
               </div>

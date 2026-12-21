@@ -87,7 +87,7 @@ function AlertDialogSmall() {
 
 function AlertDialogWithMedia() {
   return (
-    <Example title="Media 포함" className="items-center">
+    <Example title="미디어 포함" className="items-center">
       <AlertDialog>
         <AlertDialogTrigger
           render={<Button variant="outline">기본 (미디어)</Button>}
@@ -187,7 +187,7 @@ function AlertDialogInDialog() {
           <DialogFooter>
             <AlertDialog>
               <AlertDialogTrigger render={<Button />}>
-                Open Alert Dialog
+                알림 대화상자 열기
               </AlertDialogTrigger>
               <AlertDialogContent size="sm">
                 <AlertDialogHeader>

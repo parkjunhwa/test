@@ -66,10 +66,21 @@ function PopoverSides() {
                   <Button variant="outline" className="w-fit capitalize" />
                 }
               >
-                {side.replace("-", " ")}
+                {{
+                  "inline-start": "인라인 시작",
+                  left: "왼쪽",
+                  top: "위",
+                }[side]}
               </PopoverTrigger>
               <PopoverContent side={side} className="w-40">
-                <p>Popover on {side.replace("-", " ")}</p>
+                <p>
+                  {{
+                    "inline-start": "인라인 시작",
+                    left: "왼쪽",
+                    top: "위",
+                  }[side]}{" "}
+                  팝오버
+                </p>
               </PopoverContent>
             </Popover>
           ))}
@@ -82,10 +93,21 @@ function PopoverSides() {
                   <Button variant="outline" className="w-fit capitalize" />
                 }
               >
-                {side.replace("-", " ")}
+                {{
+                  bottom: "아래",
+                  right: "오른쪽",
+                  "inline-end": "인라인 끝",
+                }[side]}
               </PopoverTrigger>
               <PopoverContent side={side} className="w-40">
-                <p>Popover on {side.replace("-", " ")}</p>
+                <p>
+                  {{
+                    bottom: "아래",
+                    right: "오른쪽",
+                    "inline-end": "인라인 끝",
+                  }[side]}{" "}
+                  팝오버
+                </p>
               </PopoverContent>
             </Popover>
           ))}

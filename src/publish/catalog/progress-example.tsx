@@ -82,25 +82,25 @@ function FileUploadList() {
     () => [
       {
         id: "1",
-        name: "document.pdf",
+        name: "문서.pdf",
         progress: 45,
-        timeRemaining: "2m 30s",
+        timeRemaining: "2분 30초",
       },
       {
         id: "2",
-        name: "presentation.pptx",
+        name: "발표자료.pptx",
         progress: 78,
-        timeRemaining: "45s",
+        timeRemaining: "45초",
       },
       {
         id: "3",
-        name: "spreadsheet.xlsx",
+        name: "스프레드시트.xlsx",
         progress: 12,
-        timeRemaining: "5m 12s",
+        timeRemaining: "5분 12초",
       },
       {
         id: "4",
-        name: "image.jpg",
+        name: "이미지.jpg",
         progress: 100,
         timeRemaining: "완료",
       },

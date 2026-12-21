@@ -38,7 +38,7 @@ const components: { title: string; href: string; description: string }[] = [
       "작업 진행 정도를 주로 막대로 보여 줍니다.",
   },
   {
-    title: "Scroll-area",
+    title: "스크롤 영역",
     href: "/docs/primitives/scroll-area",
     description: "내용을 시각적으로 구분합니다.",
   },
@@ -59,8 +59,44 @@ const components: { title: string; href: string; description: string }[] = [
 export default function NavigationMenuExample() {
   return (
     <ExampleWrapper className="lg:grid-cols-1">
+      <NavigationMenuLinks />
       <NavigationMenuBasic />
     </ExampleWrapper>
+  )
+}
+
+function NavigationMenuLinks() {
+  return (
+    <Example title="링크만">
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              render={<Link href="#navigation-menu" />}
+              className={navigationMenuTriggerStyle()}
+            >
+              홈
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              render={<Link href="#components" />}
+              className={navigationMenuTriggerStyle()}
+            >
+              컴포넌트
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              render={<Link href="#toolbar" />}
+              className={navigationMenuTriggerStyle()}
+            >
+              툴바
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    </Example>
   )
 }
 

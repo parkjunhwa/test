@@ -27,6 +27,7 @@ export default function PaginationExample() {
       <PaginationBasic />
       <PaginationSimple />
       <PaginationIconsOnly />
+      <PaginationCompact />
     </ExampleWrapper>
   )
 }
@@ -121,6 +122,28 @@ function PaginationIconsOnly() {
           </PaginationContent>
         </Pagination>
       </div>
+    </Example>
+  )
+}
+
+function PaginationCompact() {
+  return (
+    <Example title="현재 페이지만">
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious href="#" />
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLink href="#" isActive>
+              4
+            </PaginationLink>
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationNext href="#" />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
     </Example>
   )
 }

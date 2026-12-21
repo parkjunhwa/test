@@ -15,6 +15,8 @@ export default function LabelExample() {
       <LabelWithInput />
       <LabelDisabled />
       <LabelWithTextarea />
+      <LabelRequired />
+      <LabelWithHint />
     </ExampleWrapper>
   )
 }
@@ -58,6 +60,38 @@ function LabelWithTextarea() {
       <Field>
         <Label htmlFor="label-demo-message">메시지</Label>
         <Textarea id="label-demo-message" placeholder="메시지" />
+      </Field>
+    </Example>
+  )
+}
+
+function LabelRequired() {
+  return (
+    <Example title="필수">
+      <Field>
+        <Label htmlFor="label-demo-required">
+          이메일 <span className="text-destructive">*</span>
+        </Label>
+        <Input
+          id="label-demo-required"
+          type="email"
+          required
+          placeholder="email@example.com"
+        />
+      </Field>
+    </Example>
+  )
+}
+
+function LabelWithHint() {
+  return (
+    <Example title="도움말">
+      <Field>
+        <Label htmlFor="label-demo-hint">표시 이름</Label>
+        <Input id="label-demo-hint" placeholder="관리자" />
+        <p className="text-sm text-muted-foreground">
+          다른 사용자에게 보이는 이름입니다.
+        </p>
       </Field>
     </Example>
   )

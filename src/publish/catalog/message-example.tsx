@@ -355,14 +355,14 @@ function MessageGroupChat() {
             <Bubble variant="ghost">
               <BubbleContent>
                 <span className="whitespace-pre-wrap">
-                  {`I found the following error in the logs:
+                  {`로그에서 다음 오류를 찾았습니다.
 
-- Error: No users found
-- Stack trace:
-  - at src/users/services/user-service.ts:123
-  - at src/users/services/get-user.ts:230
+- 오류: 사용자를 찾을 수 없습니다
+- 스택:
+  - src/users/services/user-service.ts:123
+  - src/users/services/get-user.ts:230
 
-Can you check if the users are being created?`}
+사용자가 만들어지고 있는지 확인해 주시겠어요?`}
                 </span>
               </BubbleContent>
             </Bubble>
@@ -507,7 +507,7 @@ function MessageAttachment() {
                 />
               </AttachmentMedia>
               <AttachmentContent>
-                <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+                <AttachmentTitle>영업-대시보드.pdf</AttachmentTitle>
                 <AttachmentDescription>PDF · 2.4MB</AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
@@ -590,7 +590,7 @@ function MessageAttachmentGroup() {
                   />
                 </AttachmentMedia>
                 <AttachmentContent>
-                  <AttachmentTitle>brand-deck.pdf</AttachmentTitle>
+                  <AttachmentTitle>브랜드-발표.pdf</AttachmentTitle>
                   <AttachmentDescription>PDF · 3.1MB</AttachmentDescription>
                 </AttachmentContent>
                 <AttachmentActions>
@@ -612,7 +612,7 @@ function MessageAttachmentGroup() {
                   />
                 </AttachmentMedia>
                 <AttachmentContent>
-                  <AttachmentTitle>brand-deck.key</AttachmentTitle>
+                  <AttachmentTitle>브랜드-발표.key</AttachmentTitle>
                   <AttachmentDescription>Keynote · 9MB</AttachmentDescription>
                 </AttachmentContent>
                 <AttachmentActions>
@@ -634,7 +634,7 @@ function MessageAttachmentGroup() {
                   />
                 </AttachmentMedia>
                 <AttachmentContent>
-                  <AttachmentTitle>brand-assets.zip</AttachmentTitle>
+                  <AttachmentTitle>브랜드-자료.zip</AttachmentTitle>
                   <AttachmentDescription>ZIP · 4.2MB</AttachmentDescription>
                 </AttachmentContent>
                 <AttachmentActions>

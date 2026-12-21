@@ -99,7 +99,7 @@ const frameworks = [
 ] as const
 
 const countries = [
-  { code: "", value: "", continent: "", label: "Select country" },
+  { code: "", value: "", continent: "", label: "국가 선택" },
   { code: "af", value: "afghanistan", label: "아프가니스탄", continent: "아시아" },
   { code: "al", value: "albania", label: "알바니아", continent: "유럽" },
   { code: "dz", value: "algeria", label: "알제리", continent: "아프리카" },
@@ -773,7 +773,7 @@ function ComboboxWithForm() {
     event.preventDefault()
     const formData = new FormData(event.target as HTMLFormElement)
     const framework = formData.get("framework") as string
-    toast(`You selected ${framework} as your framework.`)
+    toast(`프레임워크를 ${framework}(으)로 선택했습니다.`)
   }
 
   return (
@@ -820,7 +820,7 @@ function ComboboxWithForm() {
   )
 }
 
-const largeListItems = Array.from({ length: 100 }, (_, i) => `Item ${i + 1}`)
+const largeListItems = Array.from({ length: 100 }, (_, i) => `항목 ${i + 1}`)
 
 function ComboboxLargeList() {
   return (

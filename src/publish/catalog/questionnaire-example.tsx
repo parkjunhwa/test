@@ -242,7 +242,7 @@ function QuestionnaireDialog() {
                 className="font-semibold tracking-widest text-foreground uppercase"
                 render={(props, state) => (
                   <span {...props}>
-                    Question {state.current} of {state.total}
+                    질문 {state.current} / {state.total}
                   </span>
                 )}
               />
@@ -273,10 +273,10 @@ function QuestionnaireCardQuestions() {
         <Card className="mx-auto w-full max-w-lg">
           <CardHeader>
             <QuestionnaireTitle id={directionTitleId} render={<CardTitle />}>
-              What should we prototype next?
+              다음에는 무엇을 프로토타입으로 만들까요?
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Choose one direction or write another answer.
+              방향 하나를 고르거나 다른 답을 쓰세요.
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -322,10 +322,10 @@ function QuestionnaireCardQuestions() {
         <Card className="mx-auto w-full max-w-lg">
           <CardHeader>
             <QuestionnaireTitle id={signalsTitleId} render={<CardTitle />}>
-              What should every progress update include?
+              진행 업데이트에는 무엇을 넣어야 하나요?
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Select all that apply, or skip this question.
+              해당하는 항목을 모두 고르거나 이 질문을 건너뛰세요.
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -352,10 +352,10 @@ function QuestionnaireCardQuestions() {
         <Card className="mx-auto w-full max-w-lg">
           <CardHeader>
             <QuestionnaireTitle id={timingTitleId} render={<CardTitle />}>
-              When should this be revisited?
+              언제 다시 살펴볼까요?
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
-              Choose when this should be revisited.
+              언제 다시 볼지 고르세요.
             </QuestionnaireDescription>
             <CardAction>
               <QuestionnaireProgress />
@@ -468,6 +468,6 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
   }
 
   toast("설문이 제출되었습니다", {
-    description: `Direction: ${values.direction ?? "없음"} · Progress signals: ${values.signals.join(", ") || "없음"} · Timing: ${values.timing ?? "없음"}`,
+    description: `방향: ${values.direction ?? "없음"} · 진행 신호: ${values.signals.join(", ") || "없음"} · 시점: ${values.timing ?? "없음"}`,
   })
 }

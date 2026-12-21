@@ -22,6 +22,7 @@ function Questionnaire({
 
 function QuestionnaireProgress({
   className,
+  render,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Progress>) {
   return (
@@ -31,6 +32,14 @@ function QuestionnaireProgress({
         "min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums",
         className
       )}
+      render={
+        render ??
+        ((progressProps, state) => (
+          <span {...progressProps}>
+            질문 {state.current} / {state.total}
+          </span>
+        ))
+      }
       {...props}
     />
   )
@@ -225,7 +234,7 @@ function QuestionnairePrevious({
       )}
       {...props}
     >
-      {children ?? "Previous"}
+      {children ?? "이전"}
     </QuestionnairePrimitive.Previous>
   )
 }
@@ -250,7 +259,7 @@ function QuestionnaireSkip({
       )}
       {...props}
     >
-      {children ?? "Skip"}
+      {children ?? "건너뛰기"}
     </QuestionnairePrimitive.Skip>
   )
 }
@@ -275,7 +284,7 @@ function QuestionnaireNext({
       )}
       {...props}
     >
-      {children ?? "Next"}
+      {children ?? "다음"}
     </QuestionnairePrimitive.Next>
   )
 }
@@ -300,7 +309,7 @@ function QuestionnaireSubmit({
       )}
       {...props}
     >
-      {children ?? "Submit"}
+      {children ?? "제출"}
     </QuestionnairePrimitive.Submit>
   )
 }

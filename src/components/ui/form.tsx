@@ -1,0 +1,81 @@
+import { Field as FieldPrimitive } from "@base-ui/react/field"
+import { Form as FormPrimitive } from "@base-ui/react/form"
+import { cn } from "cn"
+
+function Form({ className, ...props }: FormPrimitive.Props) {
+  return (
+    <FormPrimitive
+      data-slot="form"
+      className={cn("flex w-full flex-col gap-4", className)}
+      {...props}
+    />
+  )
+}
+
+function FormField({ className, ...props }: FieldPrimitive.Root.Props) {
+  return (
+    <FieldPrimitive.Root
+      data-slot="form-field"
+      className={cn("flex w-full flex-col gap-1.5", className)}
+      {...props}
+    />
+  )
+}
+
+function FormFieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
+  return (
+    <FieldPrimitive.Label
+      data-slot="form-field-label"
+      className={cn("text-sm font-medium", className)}
+      {...props}
+    />
+  )
+}
+
+function FormFieldControl({
+  className,
+  ...props
+}: FieldPrimitive.Control.Props) {
+  return (
+    <FieldPrimitive.Control
+      data-slot="form-field-control"
+      className={cn(
+        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function FormFieldDescription({
+  className,
+  ...props
+}: FieldPrimitive.Description.Props) {
+  return (
+    <FieldPrimitive.Description
+      data-slot="form-field-description"
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function FormFieldError({ className, ...props }: FieldPrimitive.Error.Props) {
+  return (
+    <FieldPrimitive.Error
+      data-slot="form-field-error"
+      className={cn("text-sm text-destructive", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  Form,
+  FormField,
+  FormFieldLabel,
+  FormFieldControl,
+  FormFieldDescription,
+  FormFieldError,
+}

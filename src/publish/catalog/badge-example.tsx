@@ -136,7 +136,7 @@ function BadgeWithSpinner() {
 
 function BadgeAsLink() {
   return (
-    <Example title="asChild">
+    <Example title="자식으로 렌더">
       <div className="flex flex-wrap gap-2 style-sera:gap-6">
         <Badge
           render={

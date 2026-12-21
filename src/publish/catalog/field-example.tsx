@@ -814,7 +814,7 @@ function InputOTPFields() {
   const [pinValue, setPinValue] = useState("")
 
   return (
-    <Example title="OTP 입력 필드">
+    <Example title="인증번호 입력 필드">
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="otp-basic">인증 코드</FieldLabel>
@@ -830,7 +830,7 @@ function InputOTPFields() {
           </InputOTP>
         </Field>
         <Field>
-          <FieldLabel htmlFor="otp-with-desc">OTP 입력</FieldLabel>
+          <FieldLabel htmlFor="otp-with-desc">인증번호 입력</FieldLabel>
           <InputOTP
             id="otp-with-desc"
             maxLength={6}
@@ -872,7 +872,7 @@ function InputOTPFields() {
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="otp-pin">PIN 코드</FieldLabel>
+          <FieldLabel htmlFor="otp-pin">비밀번호 숫자</FieldLabel>
           <InputOTP
             id="otp-pin"
             maxLength={4}
@@ -892,7 +892,7 @@ function InputOTPFields() {
           </FieldDescription>
         </Field>
         <Field data-invalid>
-          <FieldLabel htmlFor="otp-invalid">잘못된 OTP</FieldLabel>
+          <FieldLabel htmlFor="otp-invalid">잘못된 인증번호</FieldLabel>
           <InputOTP id="otp-invalid" maxLength={6}>
             <InputOTPGroup>
               <InputOTPSlot index={0} aria-invalid />
@@ -904,11 +904,11 @@ function InputOTPFields() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            이 OTP 항목에 유효성 오류가 있습니다.
+            이 인증번호 항목에 유효성 오류가 있습니다.
           </FieldDescription>
         </Field>
         <Field data-disabled>
-          <FieldLabel htmlFor="otp-disabled-field">비활성 OTP</FieldLabel>
+          <FieldLabel htmlFor="otp-disabled-field">비활성 인증번호</FieldLabel>
           <InputOTP id="otp-disabled-field" maxLength={6} disabled>
             <InputOTPGroup>
               <InputOTPSlot index={0} />
@@ -920,7 +920,7 @@ function InputOTPFields() {
             </InputOTPGroup>
           </InputOTP>
           <FieldDescription>
-            이 OTP 항목은 현재 비활성화되어 있습니다.
+            이 인증번호 항목은 현재 비활성화되어 있습니다.
           </FieldDescription>
         </Field>
       </FieldGroup>
@@ -944,7 +944,7 @@ function HorizontalFields() {
             <FieldLabel htmlFor="horizontal-input">사용자 이름</FieldLabel>
             <FieldDescription>원하는 사용자 이름을 입력하세요.</FieldDescription>
           </FieldContent>
-          <Input id="horizontal-input" placeholder="honggildong" />
+          <Input id="horizontal-input" placeholder="홍길동" />
         </Field>
         <Field orientation="horizontal">
           <FieldContent>

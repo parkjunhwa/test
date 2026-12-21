@@ -71,11 +71,11 @@ function BubbleVariants() {
         <Bubble variant="ghost">
           <BubbleContent>
             <span className="whitespace-pre-wrap">
-              {`Ghost bubbles work for assistant text and other content that should not be framed.
+              {`고스트 말풍선은 테두리 없이 보여 줄 도우미 글과 다른 내용에 씁니다.
 
-This is perfect for assistant messages that should not have a frame and can take the full width of the container.
+틀이 필요 없고 컨테이너 너비를 그대로 쓰는 도우미 메시지에 잘 맞습니다.
 
-Ghost bubbles are full width and can take the full width of the container.
+고스트 말풍선은 전체 너비이며 컨테이너 너비를 모두 쓸 수 있습니다.
 `}
             </span>
           </BubbleContent>
@@ -141,13 +141,13 @@ function BubbleGrouped() {
   )
 }
 
-const text = `The accessibility review found two focus states that were visually too subtle in dark mode.
+const text = `접근성 검토에서 어두운 모드의 포커스 상태 두 곳이 너무 흐리게 보였습니다.
 
-I checked the dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface.
+대화상자, 메뉴, 서랍은 겹친 화면 안에 포커스 가능한 컨트롤이 있어서 각각 확인했습니다.
 
-The dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.
+대화상자와 서랍은 괜찮습니다. 메뉴는 포인터가 없을 때도 키보드 포커스가 보이도록 호버와 포커스 토큰을 나눠야 합니다.
 
-I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.`
+변경은 기본 컴포넌트가 아니라 스타일 파일에 두는 편이 좋습니다. 다른 테마가 나중에 자기 포커스 처리를 고를 수 있습니다.`
 
 const previewLength = 180
 
@@ -182,11 +182,11 @@ function BubbleCollapsible() {
         <Bubble variant="ghost">
           <BubbleContent>
             <span className="whitespace-pre-wrap">
-              {`Ghost bubbles work for assistant text and other content that should not be framed.
+              {`고스트 말풍선은 테두리 없이 보여 줄 도우미 글과 다른 내용에 씁니다.
 
-This is perfect for assistant messages that should not have a frame and can take the full width of the container.
+틀이 필요 없고 컨테이너 너비를 그대로 쓰는 도우미 메시지에 잘 맞습니다.
 
-Use this for content that needs the whole row.`}
+한 줄 전체를 써야 하는 내용에 사용하세요.`}
             </span>
           </BubbleContent>
         </Bubble>
@@ -200,7 +200,7 @@ function BubbleWithReactions() {
     <Example title="반응 위치">
       <div className="flex w-full max-w-md flex-col gap-12">
         <Marker variant="separator">
-          <MarkerContent>side=bottom align=end</MarkerContent>
+          <MarkerContent>아래, 끝 정렬</MarkerContent>
         </Marker>
         <Bubble>
           <BubbleContent>한 줄 메시지입니다.</BubbleContent>
@@ -208,7 +208,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="end"
             role="img"
-            aria-label="Reaction: thumbs up"
+            aria-label="반응: 좋아요"
           >
             <span>👍</span>
           </BubbleReactions>
@@ -221,7 +221,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="start"
             role="img"
-            aria-label="Reactions: thumbs up, surprised"
+            aria-label="반응: 좋아요, 놀람"
           >
             <span>👍</span>
             <span>😮</span>
@@ -235,7 +235,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="end"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes, and 8 more"
+            aria-label="반응: 좋아요, 놀람, 불, 눈, 외 8개"
           >
             <span>👍</span>
             <span>😮</span>
@@ -245,7 +245,7 @@ function BubbleWithReactions() {
           </BubbleReactions>
         </Bubble>
         <Marker variant="separator">
-          <MarkerContent>side=bottom align=start</MarkerContent>
+          <MarkerContent>아래, 시작 정렬</MarkerContent>
         </Marker>
         <Bubble variant="secondary">
           <BubbleContent>한 줄 메시지입니다.</BubbleContent>
@@ -253,7 +253,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="start"
             role="img"
-            aria-label="Reaction: fire"
+            aria-label="반응: 불"
           >
             <span>🔥</span>
           </BubbleReactions>
@@ -266,7 +266,7 @@ function BubbleWithReactions() {
             side="bottom"
             align="start"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes"
+            aria-label="반응: 좋아요, 놀람, 불, 눈"
           >
             <span>👍</span>
             <span>😮</span>
@@ -275,7 +275,7 @@ function BubbleWithReactions() {
           </BubbleReactions>
         </Bubble>
         <Marker variant="separator">
-          <MarkerContent>side=top align=start</MarkerContent>
+          <MarkerContent>위, 시작 정렬</MarkerContent>
         </Marker>
         <Bubble variant="secondary">
           <BubbleContent>한 줄 메시지입니다.</BubbleContent>
@@ -283,7 +283,7 @@ function BubbleWithReactions() {
             side="top"
             align="start"
             role="img"
-            aria-label="Reaction: fire"
+            aria-label="반응: 불"
           >
             <span>🔥</span>
           </BubbleReactions>
@@ -296,7 +296,7 @@ function BubbleWithReactions() {
             side="top"
             align="start"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes"
+            aria-label="반응: 좋아요, 놀람, 불, 눈"
           >
             <span>👍</span>
             <span>😮</span>
@@ -305,7 +305,7 @@ function BubbleWithReactions() {
           </BubbleReactions>
         </Bubble>
         <Marker variant="separator">
-          <MarkerContent>side=bottom align=end</MarkerContent>
+          <MarkerContent>아래, 끝 정렬</MarkerContent>
         </Marker>
         <Bubble variant="muted">
           <BubbleContent>한 줄 메시지입니다.</BubbleContent>
@@ -313,7 +313,7 @@ function BubbleWithReactions() {
             side="top"
             align="end"
             role="img"
-            aria-label="Reaction: thumbs up"
+            aria-label="반응: 좋아요"
           >
             <span>👍</span>
           </BubbleReactions>
@@ -326,7 +326,7 @@ function BubbleWithReactions() {
             side="top"
             align="end"
             role="img"
-            aria-label="Reactions: thumbs up, surprised, fire, eyes"
+            aria-label="반응: 좋아요, 놀람, 불, 눈"
             className="px-1.5 py-0.5"
           >
             <span>👍</span>
@@ -447,17 +447,17 @@ function BubbleButtonLinks() {
       <div className="flex w-full max-w-md flex-col gap-8">
         <Bubble>
           <BubbleContent render={<a href="#" />}>
-            This bubble is a link.
+            이 말풍선은 링크입니다.
           </BubbleContent>
         </Bubble>
         <Bubble variant="secondary">
           <BubbleContent render={<button type="button" />}>
-            This one is a button you can click.
+            이 말풍선은 누를 수 있는 버튼입니다.
           </BubbleContent>
         </Bubble>
         <Bubble variant="muted">
           <BubbleContent render={<button type="button" />}>
-            You can also do tinted buttons. Even ones that are multilines.
+            색이 있는 버튼도 만들 수 있고, 여러 줄도 됩니다.
           </BubbleContent>
         </Bubble>
         <Marker variant="separator">

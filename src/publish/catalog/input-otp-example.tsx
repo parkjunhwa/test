@@ -177,7 +177,7 @@ function InputOTPFourDigits() {
     <Example title="숫자 4자리">
       <Field>
         <FieldLabel htmlFor="four-digits">숫자 4자리</FieldLabel>
-        <FieldDescription>PIN 코드에 자주 쓰는 패턴입니다.</FieldDescription>
+        <FieldDescription>비밀번호 숫자에 자주 쓰는 패턴입니다.</FieldDescription>
         <InputOTP id="four-digits" maxLength={4} pattern={REGEXP_ONLY_DIGITS}>
           <InputOTPGroup>
             <InputOTPSlot index={0} />

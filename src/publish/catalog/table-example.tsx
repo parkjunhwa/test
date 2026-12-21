@@ -172,17 +172,17 @@ function TableSimple() {
         <TableBody>
           <TableRow>
             <TableCell className="font-medium">김서연</TableCell>
-            <TableCell>sarah.chen@acme.com</TableCell>
+            <TableCell>seoyeon.kim@acme.com</TableCell>
             <TableCell className="text-right">관리자</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">박서준</TableCell>
-            <TableCell>marcus.rodriguez@acme.com</TableCell>
+            <TableCell>seojun.park@acme.com</TableCell>
             <TableCell className="text-right">사용자</TableCell>
           </TableRow>
           <TableRow>
             <TableCell className="font-medium">이하은</TableCell>
-            <TableCell>emily.watson@acme.com</TableCell>
+            <TableCell>haeun.lee@acme.com</TableCell>
             <TableCell className="text-right">사용자</TableCell>
           </TableRow>
         </TableBody>
