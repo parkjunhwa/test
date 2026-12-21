@@ -1,0 +1,198 @@
+"use client"
+
+import { componentNav } from "@/publish/catalog/component-catalog"
+import { useActiveSection } from "@/hooks/use-active-section"
+import { useAppPath } from "@/hooks/use-app-path"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import {
+  SidebarGroup,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+} from "@/components/ui/sidebar"
+import {
+  AppWindowIcon,
+  ArrowLeftRightIcon,
+  BadgeIcon,
+  BellIcon,
+  BoldIcon,
+  BookmarkIcon,
+  CalendarIcon,
+  ChartColumnIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronsDownUpIcon,
+  ChevronsUpDownIcon,
+  CircleAlertIcon,
+  CircleDashedIcon,
+  CircleDotIcon,
+  CircleUserIcon,
+  CodeXmlIcon,
+  ComponentIcon,
+  EllipsisIcon,
+  GalleryHorizontalIcon,
+  GitBranchIcon,
+  GroupIcon,
+  InfoIcon,
+  KeyboardIcon,
+  LayoutGridIcon,
+  ListChecksIcon,
+  ListIcon,
+  LoaderCircleIcon,
+  LoaderIcon,
+  MenuIcon,
+  MessageCircleIcon,
+  MessageSquareIcon,
+  MessagesSquareIcon,
+  MinusIcon,
+  NavigationIcon,
+  PanelBottomIcon,
+  PanelLeftIcon,
+  PanelRightIcon,
+  PaperclipIcon,
+  PointerIcon,
+  ProportionsIcon,
+  RectangleEllipsisIcon,
+  RectangleHorizontalIcon,
+  ScalingIcon,
+  ScrollIcon,
+  SlidersHorizontalIcon,
+  SquareCheckIcon,
+  SquareDashedIcon,
+  SquareIcon,
+  SwatchBookIcon,
+  TableIcon,
+  TagIcon,
+  TerminalIcon,
+  TextCursorIcon,
+  TextCursorInputIcon,
+  TextIcon,
+  ToggleLeftIcon,
+  ToggleRightIcon,
+  TriangleAlertIcon,
+  type LucideIcon,
+} from "lucide-react"
+
+const componentIcons: Record<string, LucideIcon> = {
+  icons: LayoutGridIcon,
+  demo: SwatchBookIcon,
+  "component-example": ComponentIcon,
+  accordion: ChevronsDownUpIcon,
+  alert: CircleAlertIcon,
+  "alert-dialog": TriangleAlertIcon,
+  "aspect-ratio": ProportionsIcon,
+  attachment: PaperclipIcon,
+  avatar: CircleUserIcon,
+  badge: BadgeIcon,
+  breadcrumb: ChevronRightIcon,
+  bubble: MessageCircleIcon,
+  button: RectangleHorizontalIcon,
+  "button-group": GroupIcon,
+  calendar: CalendarIcon,
+  card: SquareIcon,
+  carousel: GalleryHorizontalIcon,
+  chart: ChartColumnIcon,
+  checkbox: SquareCheckIcon,
+  "code-block": CodeXmlIcon,
+  collapsible: ChevronsUpDownIcon,
+  combobox: ChevronDownIcon,
+  command: TerminalIcon,
+  "context-menu": MenuIcon,
+  dialog: AppWindowIcon,
+  direction: ArrowLeftRightIcon,
+  drawer: PanelBottomIcon,
+  "dropdown-menu": ChevronDownIcon,
+  empty: CircleDashedIcon,
+  field: TextCursorInputIcon,
+  "hover-card": PointerIcon,
+  input: TextCursorIcon,
+  "input-group": TextCursorInputIcon,
+  "input-otp": RectangleEllipsisIcon,
+  item: ListIcon,
+  kbd: KeyboardIcon,
+  label: TagIcon,
+  marker: BookmarkIcon,
+  menubar: MenuIcon,
+  message: MessageSquareIcon,
+  "message-scroller": MessagesSquareIcon,
+  "native-select": ChevronDownIcon,
+  "navigation-menu": NavigationIcon,
+  pagination: EllipsisIcon,
+  popover: MessageSquareIcon,
+  progress: LoaderIcon,
+  questionnaire: ListChecksIcon,
+  "radio-group": CircleDotIcon,
+  resizable: ScalingIcon,
+  "scroll-area": ScrollIcon,
+  select: ChevronDownIcon,
+  separator: MinusIcon,
+  sheet: PanelRightIcon,
+  sidebar: PanelLeftIcon,
+  "sidebar-icon": PanelLeftIcon,
+  "sidebar-inset": PanelLeftIcon,
+  "sidebar-floating": PanelLeftIcon,
+  skeleton: SquareDashedIcon,
+  slider: SlidersHorizontalIcon,
+  sonner: BellIcon,
+  spinner: LoaderCircleIcon,
+  switch: ToggleRightIcon,
+  table: TableIcon,
+  tabs: AppWindowIcon,
+  textarea: TextIcon,
+  toast: BellIcon,
+  toggle: ToggleLeftIcon,
+  "toggle-group": BoldIcon,
+  tooltip: InfoIcon,
+  trace: GitBranchIcon,
+}
+
+export function NavComponents() {
+  const activeId = useActiveSection()
+  const path = useAppPath()
+
+  return (
+    <SidebarGroup>
+      <SidebarMenu>
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarMenuItem>
+            <CollapsibleTrigger
+              render={
+                <SidebarMenuButton tooltip="Base UI 컴포넌트" />
+              }
+            >
+              <LayoutGridIcon />
+              <span>Base UI 컴포넌트</span>
+              <ChevronRightIcon className="ml-auto transition-transform duration-100 group-data-open/collapsible:rotate-90" />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                {componentNav.map((item) => {
+                  const Icon = componentIcons[item.id]
+                  return (
+                    <SidebarMenuSubItem key={item.id}>
+                      <SidebarMenuSubButton
+                        href={`/components#${item.id}`}
+                        isActive={path === "/components" && activeId === item.id}
+                      >
+                        {Icon ? <Icon /> : null}
+                        <span>{item.title}</span>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  )
+                })}
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </SidebarMenuItem>
+        </Collapsible>
+      </SidebarMenu>
+    </SidebarGroup>
+  )
+}
+

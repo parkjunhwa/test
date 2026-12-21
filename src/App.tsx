@@ -1,21 +1,15 @@
 import * as React from "react"
 
-import data from "@/app/dashboard/data.json"
-import { AppSidebar } from "@/components/app-sidebar"
-import { ChartAreaInteractive } from "@/components/chart-area-interactive"
-import { ComponentCatalog } from "@/components/component-catalog"
-import { LoginPage } from "@/components/login-page"
-import { MenuPage } from "@/components/menu-pages"
-import { DataTable, schema } from "@/components/data-table"
-import { SectionCards } from "@/components/section-cards"
-import { SiteHeader } from "@/components/site-header"
+import { AppSidebar } from "@/components/layout/app-sidebar"
+import { SiteHeader } from "@/components/layout/site-header"
+import { ComponentCatalog } from "@/publish/catalog/component-catalog"
+import { DashboardPage } from "@/publish/pages/dashboard-page"
+import { LoginPage } from "@/publish/pages/login-page"
+import { MenuPage } from "@/publish/pages/menu-pages"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { useAppPath } from "@/hooks/use-app-path"
 import { useSession } from "@/hooks/use-session"
 import { componentsPath, loginPath, navigate } from "@/lib/app-routes"
-import { z } from "zod"
-
-const rows = z.array(schema).parse(data)
 
 const menuIds = new Set([
   "lifecycle",
@@ -118,21 +112,6 @@ function useRouteScroll(path: string) {
       window.removeEventListener("touchmove", markUser)
     }
   }, [path])
-}
-
-function DashboardPage() {
-  return (
-    <div
-      id="dashboard"
-      className="flex scroll-mt-4 flex-col gap-4 py-4 md:gap-6 md:py-6"
-    >
-      <SectionCards />
-      <div className="px-4 lg:px-6">
-        <ChartAreaInteractive />
-      </div>
-      <DataTable data={rows} />
-    </div>
-  )
 }
 
 function MissingPage() {
