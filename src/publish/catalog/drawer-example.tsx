@@ -87,10 +87,10 @@ function DrawerDemo() {
               <div className="h-80 w-full bg-muted" />
             </div>
             <DrawerFooter className="flex-row *:flex-1">
-              <Button>제출</Button>
               <DrawerClose render={<Button variant="outline" />}>
                 취소
               </DrawerClose>
+              <Button>제출</Button>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -109,10 +109,10 @@ function DrawerDemo() {
               <div className="h-80 w-full bg-muted" />
             </div>
             <DrawerFooter className="flex-row *:flex-1">
-              <Button>제출</Button>
               <DrawerClose render={<Button variant="outline" />}>
                 취소
               </DrawerClose>
+              <Button>제출</Button>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -309,10 +309,10 @@ function DrawerPosition() {
                 <div className="bg-muted group-data-[swipe-axis=x]/drawer-popup:size-full group-data-[swipe-axis=y]/drawer-popup:h-80 group-data-[swipe-axis=y]/drawer-popup:w-full" />
               </div>
               <DrawerFooter className="flex-row *:flex-1">
-                <Button>제출</Button>
                 <DrawerClose render={<Button variant="outline" />}>
                   취소
                 </DrawerClose>
+                <Button>제출</Button>
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
@@ -356,10 +356,10 @@ function DrawerScrollable() {
                 ))}
               </div>
               <DrawerFooter className="flex-row *:flex-1">
-                <Button>제출</Button>
                 <DrawerClose render={<Button variant="outline" />}>
                   취소
                 </DrawerClose>
+                <Button>제출</Button>
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
