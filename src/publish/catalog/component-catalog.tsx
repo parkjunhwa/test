@@ -419,14 +419,14 @@ function CatalogSection({
       id={id}
       className="scroll-mt-4 bg-background"
     >
-      <h3 className="px-4 pt-6 pb-1 text-lg font-semibold lg:px-6">
+      <h3 className="px-4 pt-6 pb-3 text-lg font-semibold lg:px-6">
         {title}
       </h3>
       {visible ? (
         <ExampleBoundary name={title}>
           <React.Suspense fallback={<SectionFallback />}>
             {sidebar ? (
-              <div className="flex flex-col gap-6 bg-muted px-4 py-4 lg:px-6 dark:bg-background">
+              <div className="flex flex-col gap-4 bg-muted p-4 sm:p-6 dark:bg-background">
                 {children}
               </div>
             ) : (

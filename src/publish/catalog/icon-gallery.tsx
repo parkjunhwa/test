@@ -64,7 +64,7 @@ export default function IconGallery() {
   }, [tip])
 
   return (
-    <div className="flex flex-col gap-3 bg-muted px-4 py-4 lg:px-6 dark:bg-background">
+    <div className="flex flex-col gap-4 bg-muted p-4 sm:p-6 dark:bg-background">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
           {visible.length.toLocaleString("ko-KR")}개

@@ -45,7 +45,7 @@ function ExampleWrapper({
         ref={ref}
         data-slot="example-wrapper"
         className={cn(
-          "flex w-full min-w-0 items-start gap-2 p-2 sm:p-3",
+          "flex w-full min-w-0 items-start gap-4 p-4 sm:p-6",
           className,
           "max-w-none 2xl:max-w-none"
         )}
@@ -54,7 +54,7 @@ function ExampleWrapper({
         {buckets.map((bucket, index) => (
           <div
             key={index}
-            className="flex min-w-0 flex-1 flex-col gap-2"
+            className="flex min-w-0 flex-1 flex-col gap-4"
           >
             {bucket}
           </div>
