@@ -28,6 +28,7 @@ export default function ProgressExample() {
       <ProgressValues />
       <ProgressWithLabel />
       <ProgressControlled />
+      <ProgressIndeterminate />
       <FileUploadList />
     </ExampleWrapper>
   )
@@ -73,6 +74,17 @@ function ProgressControlled() {
           step={1}
         />
       </div>
+    </Example>
+  )
+}
+
+function ProgressIndeterminate() {
+  return (
+    <Example title="진행 중">
+      <Progress value={null} className="w-full">
+        <ProgressLabel>파일을 분석하는 중</ProgressLabel>
+        <ProgressValue />
+      </Progress>
     </Example>
   )
 }

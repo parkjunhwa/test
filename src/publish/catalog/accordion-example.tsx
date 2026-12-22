@@ -1,7 +1,12 @@
+"use client"
+
+import * as React from "react"
+
 import {
   Example,
   ExampleWrapper,
 } from "@/publish/catalog/example"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Accordion,
   AccordionContent,
@@ -26,6 +31,8 @@ export default function AccordionExample() {
       <AccordionWithBorders />
       <AccordionInCard />
       <AccordionWithDisabled />
+      <AccordionControlled />
+      <AccordionRtl />
     </ExampleWrapper>
   )
 }
@@ -252,6 +259,57 @@ function AccordionInCard() {
           </Accordion>
         </CardContent>
       </Card>
+    </Example>
+  )
+}
+
+function AccordionControlled() {
+  const [value, setValue] = React.useState<string[]>(["shipping"])
+
+  return (
+    <Example title="제어됨">
+      <div className="mx-auto flex w-full max-w-lg flex-col gap-3">
+        <p className="text-sm text-muted-foreground">
+          열린 항목: {value[0] ?? "없음"}
+        </p>
+        <Accordion value={value} onValueChange={setValue}>
+          <AccordionItem value="shipping">
+            <AccordionTrigger>배송은 얼마나 걸리나요?</AccordionTrigger>
+            <AccordionContent>
+              일반 배송은 2~3일, 빠른 배송은 다음 날 도착합니다.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="returns">
+            <AccordionTrigger>반품은 어떻게 하나요?</AccordionTrigger>
+            <AccordionContent>
+              수령 후 14일 안에 주문 내역에서 반품을 요청할 수 있습니다.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    </Example>
+  )
+}
+
+function AccordionRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Accordion className="mx-auto max-w-lg">
+          <AccordionItem value="item-1">
+            <AccordionTrigger>هل يدعم إمكانية الوصول؟</AccordionTrigger>
+            <AccordionContent>
+              نعم. يتبع أنماط WAI-ARIA للتصميم.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="item-2">
+            <AccordionTrigger>هل يمكن فتح أكثر من عنصر؟</AccordionTrigger>
+            <AccordionContent>
+              نعم. يمكن تفعيل الوضع المتعدد عند الحاجة.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </DirectionProvider>
     </Example>
   )
 }

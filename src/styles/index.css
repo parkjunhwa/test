@@ -132,6 +132,15 @@
     }
 }
 
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
 .sidebar-preview {
   position: relative;
   isolation: isolate;

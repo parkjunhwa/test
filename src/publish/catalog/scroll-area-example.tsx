@@ -5,6 +5,7 @@ import {
   Example,
   ExampleWrapper,
 } from "@/publish/catalog/example"
+import { DirectionProvider } from "@/components/ui/direction"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Separator } from "@/components/ui/separator"
 
@@ -34,6 +35,7 @@ export default function ScrollAreaExample() {
       <ScrollAreaHorizontal />
       <ScrollAreaBoth />
       <ScrollAreaChat />
+      <ScrollAreaRtl />
     </ExampleWrapper>
   )
 }
@@ -121,6 +123,26 @@ function ScrollAreaChat() {
           ))}
         </div>
       </ScrollArea>
+    </Example>
+  )
+}
+
+function ScrollAreaRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <ScrollArea className="mx-auto h-56 w-full max-w-72 rounded-md border">
+          <div className="p-4">
+            <h4 className="mb-4 text-sm leading-none font-medium">الوسوم</h4>
+            {tags.slice(0, 20).map((tag) => (
+              <React.Fragment key={tag}>
+                <div className="text-sm">{tag}</div>
+                <Separator className="my-2" />
+              </React.Fragment>
+            ))}
+          </div>
+        </ScrollArea>
+      </DirectionProvider>
     </Example>
   )
 }

@@ -7,8 +7,19 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+const DialogModalContext = React.createContext<
+  NonNullable<DialogPrimitive.Root.Props["modal"]>
+>(true)
+
+function Dialog({
+  modal = true,
+  ...props
+}: DialogPrimitive.Root.Props) {
+  return (
+    <DialogModalContext.Provider value={modal}>
+      <DialogPrimitive.Root data-slot="dialog" modal={modal} {...props} />
+    </DialogModalContext.Provider>
+  )
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
@@ -47,9 +58,11 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
 }) {
+  const modal = React.useContext(DialogModalContext)
+
   return (
     <DialogPortal>
-      <DialogOverlay />
+      {modal === true && <DialogOverlay />}
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(

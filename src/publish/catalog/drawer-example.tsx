@@ -5,6 +5,7 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Drawer,
   DrawerClose,
@@ -42,6 +43,7 @@ export default function DrawerExample() {
       <DrawerSnapPoints />
       <DrawerNested />
       <DrawerNonModal />
+      <DrawerRtl />
     </ExampleWrapper>
   )
 }
@@ -504,6 +506,33 @@ function DrawerNonModal() {
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
+    </Example>
+  )
+}
+
+function DrawerRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Drawer>
+          <DrawerTrigger render={<Button variant="outline" />}>
+            فتح الدرج
+          </DrawerTrigger>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>تعديل الملف الشخصي</DrawerTitle>
+              <DrawerDescription>
+                عدّل بياناتك هنا ثم احفظ التغييرات.
+              </DrawerDescription>
+            </DrawerHeader>
+            <DrawerFooter>
+              <DrawerClose render={<Button variant="outline" />}>
+                إغلاق
+              </DrawerClose>
+            </DrawerFooter>
+          </DrawerContent>
+        </Drawer>
+      </DirectionProvider>
     </Example>
   )
 }

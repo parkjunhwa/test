@@ -3,6 +3,7 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Dialog,
   DialogContent,
@@ -58,6 +59,7 @@ export default function SelectExample() {
       <SelectInline />
       <SelectDisabled />
       <SelectInDialog />
+      <SelectRtl />
     </ExampleWrapper>
   )
 }
@@ -665,6 +667,36 @@ function SelectMultiple() {
           </SelectGroup>
         </SelectContent>
       </Select>
+    </Example>
+  )
+}
+
+function SelectRtl() {
+  const items = [
+    { label: "اختر فاكهة", value: null },
+    { label: "تفاح", value: "apple" },
+    { label: "موز", value: "banana" },
+    { label: "عنب", value: "grapes" },
+  ]
+
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Select items={items}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              {items.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </DirectionProvider>
     </Example>
   )
 }

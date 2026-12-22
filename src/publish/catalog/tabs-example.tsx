@@ -3,6 +3,7 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,6 +36,7 @@ export default function TabsExample() {
       <TabsWithDropdown />
       <TabsVertical />
       <TabsWithInputAndButton />
+      <TabsRtl />
     </ExampleWrapper>
   )
 }
@@ -321,6 +323,23 @@ function TabsWithInputAndButton() {
           </TabsContent>
         </div>
       </Tabs>
+    </Example>
+  )
+}
+
+function TabsRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Tabs defaultValue="home">
+          <TabsList>
+            <TabsTrigger value="home">الرئيسية</TabsTrigger>
+            <TabsTrigger value="settings">الإعدادات</TabsTrigger>
+          </TabsList>
+          <TabsContent value="home">راجع مؤشرات لوحة التحكم.</TabsContent>
+          <TabsContent value="settings">غيّر تفضيلات الحساب.</TabsContent>
+        </Tabs>
+      </DirectionProvider>
     </Example>
   )
 }

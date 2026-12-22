@@ -15,6 +15,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Dialog,
   DialogContent,
@@ -35,6 +36,7 @@ export default function AlertDialogExample() {
       <AlertDialogSmallWithMedia />
       <AlertDialogDestructive />
       <AlertDialogInDialog />
+      <AlertDialogRtl />
     </ExampleWrapper>
   )
 }
@@ -205,6 +207,32 @@ function AlertDialogInDialog() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+    </Example>
+  )
+}
+
+function AlertDialogRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <AlertDialog>
+          <AlertDialogTrigger
+            render={<Button variant="outline">فتح التنبيه</Button>}
+          />
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>هل تريد المتابعة؟</AlertDialogTitle>
+              <AlertDialogDescription>
+                لا يمكن التراجع عن هذا الإجراء. سيتم حذف الحساب نهائياً.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>إلغاء</AlertDialogCancel>
+              <AlertDialogAction>متابعة</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </DirectionProvider>
     </Example>
   )
 }

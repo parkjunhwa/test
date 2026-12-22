@@ -4,6 +4,7 @@ import {
   Example,
   ExampleWrapper,
 } from "@/publish/catalog/example"
+import { DirectionProvider } from "@/components/ui/direction"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 
@@ -16,6 +17,7 @@ export default function SliderExample() {
       <SliderVertical />
       <SliderControlled />
       <SliderDisabled />
+      <SliderRtl />
     </ExampleWrapper>
   )
 }
@@ -96,6 +98,16 @@ function SliderDisabled() {
   return (
     <Example title="비활성">
       <Slider defaultValue={[50]} max={100} step={1} disabled />
+    </Example>
+  )
+}
+
+function SliderRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Slider defaultValue={[35]} max={100} step={1} />
+      </DirectionProvider>
     </Example>
   )
 }

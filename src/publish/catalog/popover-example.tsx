@@ -3,6 +3,7 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Dialog,
   DialogContent,
@@ -30,6 +31,8 @@ export default function PopoverExample() {
       <PopoverWithForm />
       <PopoverAlignments />
       <PopoverInDialog />
+      <PopoverNested />
+      <PopoverRtl />
     </ExampleWrapper>
   )
 }
@@ -184,6 +187,39 @@ function PopoverAlignments() {
   )
 }
 
+function PopoverNested() {
+  return (
+    <Example title="중첩">
+      <Popover>
+        <PopoverTrigger render={<Button variant="outline" className="w-fit" />}>
+          팝오버 열기
+        </PopoverTrigger>
+        <PopoverContent align="start" className="w-64">
+          <PopoverHeader>
+            <PopoverTitle>레이어</PopoverTitle>
+            <PopoverDescription>
+              아래에서 세부 팝오버를 열 수 있습니다.
+            </PopoverDescription>
+          </PopoverHeader>
+          <Popover>
+            <PopoverTrigger render={<Button size="sm" />}>
+              세부 설정
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-56">
+              <PopoverHeader>
+                <PopoverTitle>세부 설정</PopoverTitle>
+                <PopoverDescription>
+                  중첩된 팝오버입니다.
+                </PopoverDescription>
+              </PopoverHeader>
+            </PopoverContent>
+          </Popover>
+        </PopoverContent>
+      </Popover>
+    </Example>
+  )
+}
+
 function PopoverInDialog() {
   return (
     <Example title="대화상자 안">
@@ -215,6 +251,28 @@ function PopoverInDialog() {
           </Popover>
         </DialogContent>
       </Dialog>
+    </Example>
+  )
+}
+
+function PopoverRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Popover>
+          <PopoverTrigger render={<Button variant="outline" className="w-fit" />}>
+            فتح الطبقة
+          </PopoverTrigger>
+          <PopoverContent align="start">
+            <PopoverHeader>
+              <PopoverTitle>الحجم</PopoverTitle>
+              <PopoverDescription>
+                اضبط أبعاد الطبقة.
+              </PopoverDescription>
+            </PopoverHeader>
+          </PopoverContent>
+        </Popover>
+      </DirectionProvider>
     </Example>
   )
 }

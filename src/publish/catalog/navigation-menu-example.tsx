@@ -7,6 +7,7 @@ import {
   Example,
   ExampleWrapper,
 } from "@/publish/catalog/example"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -61,6 +62,7 @@ export default function NavigationMenuExample() {
     <ExampleWrapper className="lg:grid-cols-1">
       <NavigationMenuLinks />
       <NavigationMenuBasic />
+      <NavigationMenuRtl />
     </ExampleWrapper>
   )
 }
@@ -96,6 +98,40 @@ function NavigationMenuLinks() {
           </NavigationMenuItem>
         </NavigationMenuList>
       </NavigationMenu>
+    </Example>
+  )
+}
+
+function NavigationMenuRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <NavigationMenu>
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                render={<Link href="#navigation-menu" />}
+                className={navigationMenuTriggerStyle()}
+              >
+                الرئيسية
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>المكوّنات</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-72 gap-1">
+                  <ListItem href="#dialog" title="مربع الحوار">
+                    نافذة تظهر فوق المحتوى الحالي.
+                  </ListItem>
+                  <ListItem href="#tooltip" title="تلميح">
+                    معلومات إضافية عند التركيز أو التحويم.
+                  </ListItem>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </DirectionProvider>
     </Example>
   )
 }

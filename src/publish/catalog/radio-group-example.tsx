@@ -1,7 +1,12 @@
+"use client"
+
+import * as React from "react"
+
 import {
   Example,
   ExampleWrapper,
 } from "@/publish/catalog/example"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Field,
   FieldContent,
@@ -21,6 +26,8 @@ export default function RadioGroupExample() {
       <RadioGroupGrid />
       <RadioGroupDisabled />
       <RadioGroupInvalid />
+      <RadioGroupControlled />
+      <RadioGroupRtl />
     </ExampleWrapper>
   )
 }
@@ -214,6 +221,67 @@ function RadioGroupInvalid() {
           </Field>
         </RadioGroup>
       </FieldSet>
+    </Example>
+  )
+}
+
+function RadioGroupControlled() {
+  const [value, setValue] = React.useState("comfortable")
+
+  return (
+    <Example title="제어됨">
+      <div className="flex flex-col gap-3">
+        <p className="text-sm text-muted-foreground">선택: {value}</p>
+        <RadioGroup value={value} onValueChange={setValue}>
+          <Field orientation="horizontal">
+            <RadioGroupItem value="default" id="controlled-default" />
+            <FieldLabel htmlFor="controlled-default" className="font-normal">
+              기본
+            </FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <RadioGroupItem value="comfortable" id="controlled-comfortable" />
+            <FieldLabel htmlFor="controlled-comfortable" className="font-normal">
+              편안하게
+            </FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <RadioGroupItem value="compact" id="controlled-compact" />
+            <FieldLabel htmlFor="controlled-compact" className="font-normal">
+              컴팩트
+            </FieldLabel>
+          </Field>
+        </RadioGroup>
+      </div>
+    </Example>
+  )
+}
+
+function RadioGroupRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <RadioGroup defaultValue="comfortable">
+          <Field orientation="horizontal">
+            <RadioGroupItem value="default" id="rtl-default" />
+            <FieldLabel htmlFor="rtl-default" className="font-normal">
+              افتراضي
+            </FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <RadioGroupItem value="comfortable" id="rtl-comfortable" />
+            <FieldLabel htmlFor="rtl-comfortable" className="font-normal">
+              مريح
+            </FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <RadioGroupItem value="compact" id="rtl-compact" />
+            <FieldLabel htmlFor="rtl-compact" className="font-normal">
+              مضغوط
+            </FieldLabel>
+          </Field>
+        </RadioGroup>
+      </DirectionProvider>
     </Example>
   )
 }

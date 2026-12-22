@@ -5,6 +5,7 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import { Checkbox } from "@/components/ui/checkbox"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Field,
   FieldContent,
@@ -26,12 +27,14 @@ export default function CheckboxExample() {
   return (
     <ExampleWrapper>
       <CheckboxBasic />
+      <CheckboxIndeterminate />
       <CheckboxWithDescription />
       <CheckboxInvalid />
       <CheckboxDisabled />
       <CheckboxWithTitle />
       <CheckboxInTable />
       <CheckboxGroup />
+      <CheckboxRtl />
     </ExampleWrapper>
   )
 }
@@ -42,6 +45,17 @@ function CheckboxBasic() {
       <Field orientation="horizontal">
         <Checkbox id="terms" />
         <FieldLabel htmlFor="terms">약관에 동의합니다</FieldLabel>
+      </Field>
+    </Example>
+  )
+}
+
+function CheckboxIndeterminate() {
+  return (
+    <Example title="일부 선택">
+      <Field orientation="horizontal">
+        <Checkbox id="terms-partial" indeterminate />
+        <FieldLabel htmlFor="terms-partial">일부 항목만 선택됨</FieldLabel>
       </Field>
     </Example>
   )
@@ -253,6 +267,19 @@ function CheckboxGroup() {
           </FieldLabel>
         </Field>
       </Field>
+    </Example>
+  )
+}
+
+function CheckboxRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Field orientation="horizontal">
+          <Checkbox id="terms-rtl" defaultChecked />
+          <FieldLabel htmlFor="terms-rtl">أوافق على الشروط</FieldLabel>
+        </Field>
+      </DirectionProvider>
     </Example>
   )
 }

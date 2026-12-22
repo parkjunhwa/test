@@ -16,6 +16,7 @@ import {
   AutocompleteList,
   AutocompleteStatus,
 } from "@/components/ui/autocomplete"
+import { DirectionProvider } from "@/components/ui/direction"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 
@@ -71,6 +72,7 @@ export default function AutocompleteExample() {
       <AutocompleteFreeText />
       <AutocompleteAsync />
       <AutocompleteCities />
+      <AutocompleteRtl />
     </ExampleWrapper>
   )
 }
@@ -312,6 +314,33 @@ function AutocompleteCities() {
           </AutocompleteContent>
         </Autocomplete>
       </Field>
+    </Example>
+  )
+}
+
+function AutocompleteRtl() {
+  const arabicCities = ["القاهرة", "دبي", "الرياض", "بيروت", "عمّان"]
+
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Field>
+          <FieldLabel htmlFor="autocomplete-rtl">مدينة العمل</FieldLabel>
+          <Autocomplete items={arabicCities} autoHighlight>
+            <AutocompleteInput id="autocomplete-rtl" placeholder="اختر مدينة" />
+            <AutocompleteContent>
+              <AutocompleteEmpty>لا توجد مدن مطابقة.</AutocompleteEmpty>
+              <AutocompleteList>
+                {(city: string) => (
+                  <AutocompleteItem key={city} value={city}>
+                    {city}
+                  </AutocompleteItem>
+                )}
+              </AutocompleteList>
+            </AutocompleteContent>
+          </Autocomplete>
+        </Field>
+      </DirectionProvider>
     </Example>
   )
 }

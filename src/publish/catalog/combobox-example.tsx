@@ -6,6 +6,7 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@/components/ui/direction"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import {
   Combobox,
@@ -86,6 +87,7 @@ export default function ComboboxExample() {
       <ComboboxInDialog />
       <ComboboxWithOtherInputs />
       <ComboboxDisabledItems />
+      <ComboboxRtl />
     </ExampleWrapper>
   )
 }
@@ -1299,6 +1301,30 @@ function ComboboxWithOtherInputs() {
           />
         </InputGroupAddon>
       </InputGroup>
+    </Example>
+  )
+}
+
+function ComboboxRtl() {
+  const items = ["القاهرة", "دبي", "الرياض", "بيروت", "عمّان"]
+
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Combobox items={items}>
+          <ComboboxInput placeholder="اختر مدينة" />
+          <ComboboxContent>
+            <ComboboxEmpty>لا توجد عناصر.</ComboboxEmpty>
+            <ComboboxList>
+              {(item) => (
+                <ComboboxItem key={item} value={item}>
+                  {item}
+                </ComboboxItem>
+              )}
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </DirectionProvider>
     </Example>
   )
 }

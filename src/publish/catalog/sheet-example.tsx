@@ -3,6 +3,7 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import { Button } from "@/components/ui/button"
+import { DirectionProvider } from "@/components/ui/direction"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import {
@@ -23,6 +24,8 @@ export default function SheetExample() {
       <SheetNoCloseButton />
       <SheetWithSides />
       <SheetSimple />
+      <SheetNested />
+      <SheetRtl />
     </ExampleWrapper>
   )
 }
@@ -77,6 +80,61 @@ function SheetNoCloseButton() {
           </SheetHeader>
         </SheetContent>
       </Sheet>
+    </Example>
+  )
+}
+
+function SheetNested() {
+  return (
+    <Example title="중첩">
+      <Sheet>
+        <SheetTrigger render={<Button variant="outline" />}>
+          시트 열기
+        </SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>필터</SheetTitle>
+            <SheetDescription>
+              아래에서 세부 필터 시트를 열 수 있습니다.
+            </SheetDescription>
+          </SheetHeader>
+          <div className="px-4">
+            <Sheet>
+              <SheetTrigger render={<Button />}>세부 필터 열기</SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>세부 필터</SheetTitle>
+                  <SheetDescription>
+                    중첩된 시트입니다. 부모 시트는 뒤에 그대로 있습니다.
+                  </SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </Example>
+  )
+}
+
+function SheetRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Sheet>
+          <SheetTrigger render={<Button variant="outline" />}>
+            فتح اللوحة
+          </SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>تعديل الملف الشخصي</SheetTitle>
+              <SheetDescription>
+                عدّل بياناتك هنا ثم احفظ التغييرات.
+              </SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+      </DirectionProvider>
     </Example>
   )
 }

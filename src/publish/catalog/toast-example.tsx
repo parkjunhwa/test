@@ -15,6 +15,7 @@ export default function ToastExample() {
       <ToastPromise />
       <ToastSuccess />
       <ToastError />
+      <ToastStacked />
     </ExampleWrapper>
   )
 }
@@ -102,6 +103,34 @@ function ToastSuccess() {
         }
       >
         성공 토스트
+      </Button>
+    </Example>
+  )
+}
+
+function ToastStacked() {
+  return (
+    <Example title="여러 개" className="items-center justify-center">
+      <Button
+        variant="outline"
+        className="w-fit"
+        onClick={() => {
+          toast.add({
+            title: "초안이 저장되었습니다",
+            description: "방금 전",
+          })
+          toast.add({
+            type: "success",
+            title: "검토 요청을 보냈습니다",
+            description: "담당자에게 알림이 전달됩니다.",
+          })
+          toast.add({
+            title: "댓글이 추가되었습니다",
+            description: "디자인 검토 스레드",
+          })
+        }}
+      >
+        여러 토스트 보기
       </Button>
     </Example>
   )

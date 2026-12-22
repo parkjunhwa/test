@@ -8,6 +8,7 @@ import {
 } from "@/publish/catalog/example"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Dialog,
   DialogClose,
@@ -66,12 +67,126 @@ import { InfoIcon } from "lucide-react"
 export default function DialogExample() {
   return (
     <ExampleWrapper>
+      <DialogBasic />
       <DialogWithForm />
       <DialogScrollableContent />
       <DialogWithStickyFooter />
       <DialogNoCloseButton />
+      <DialogNested />
+      <DialogNonModal />
+      <DialogRtl />
       <DialogChatSettings />
     </ExampleWrapper>
+  )
+}
+
+function DialogBasic() {
+  return (
+    <Example title="기본" className="items-center justify-center">
+      <Dialog>
+        <DialogTrigger render={<Button variant="outline" />}>
+          대화상자 열기
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>변경 내용을 저장할까요?</DialogTitle>
+            <DialogDescription>
+              저장하지 않은 내용은 이 창을 닫으면 사라집니다.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" />}>
+              취소
+            </DialogClose>
+            <Button>저장</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </Example>
+  )
+}
+
+function DialogNested() {
+  return (
+    <Example title="중첩" className="items-center justify-center">
+      <Dialog>
+        <DialogTrigger render={<Button variant="outline" />}>
+          대화상자 열기
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>알림 설정</DialogTitle>
+            <DialogDescription>
+              아래에서 세부 설정을 열 수 있습니다. 안쪽 창을 닫아도 이 창은 남습니다.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Dialog>
+              <DialogTrigger render={<Button />}>세부 설정 열기</DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>세부 설정</DialogTitle>
+                  <DialogDescription>
+                    중첩된 대화상자입니다. 부모 창은 뒤에 그대로 있습니다.
+                  </DialogDescription>
+                </DialogHeader>
+                <DialogFooter showCloseButton>
+                  <Button>적용</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </Example>
+  )
+}
+
+function DialogNonModal() {
+  return (
+    <Example title="비모달" className="items-center justify-center">
+      <Dialog modal={false} disablePointerDismissal>
+        <DialogTrigger render={<Button variant="outline" />}>
+          비모달 열기
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>비모달 대화상자</DialogTitle>
+            <DialogDescription>
+              이 창이 열려 있어도 뒤쪽 화면을 계속 조작할 수 있습니다.
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </Example>
+  )
+}
+
+function DialogRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Dialog>
+          <DialogTrigger render={<Button variant="outline" />}>
+            فتح الحوار
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>هل تريد حفظ التغييرات؟</DialogTitle>
+              <DialogDescription>
+                إذا أغلقت هذه النافذة دون حفظ، ستفقد التعديلات.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <DialogClose render={<Button variant="outline" />}>
+                إلغاء
+              </DialogClose>
+              <Button>حفظ</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </DirectionProvider>
+    </Example>
   )
 }
 

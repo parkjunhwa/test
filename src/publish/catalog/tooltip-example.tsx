@@ -24,6 +24,7 @@ export default function TooltipExample() {
       <TooltipWithKeyboard />
       <TooltipOnLink />
       <TooltipFormatted />
+      <TooltipDelayed />
     </ExampleWrapper>
   )
 }
@@ -155,6 +156,24 @@ function TooltipOnLink() {
         </TooltipTrigger>
         <TooltipContent>
           <p>문서를 보려면 클릭하세요</p>
+        </TooltipContent>
+      </Tooltip>
+    </Example>
+  )
+}
+
+function TooltipDelayed() {
+  return (
+    <Example title="지연">
+      <Tooltip>
+        <TooltipTrigger
+          delay={700}
+          render={<Button variant="outline" className="w-fit" />}
+        >
+          잠시 올려 보세요
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>0.7초 뒤에 나타납니다</p>
         </TooltipContent>
       </Tooltip>
     </Example>

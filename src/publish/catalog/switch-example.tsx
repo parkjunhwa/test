@@ -1,7 +1,12 @@
+"use client"
+
+import * as React from "react"
+
 import {
   Example,
   ExampleWrapper,
 } from "@/publish/catalog/example"
+import { DirectionProvider } from "@/components/ui/direction"
 import {
   Field,
   FieldContent,
@@ -20,6 +25,9 @@ export default function SwitchExample() {
       <SwitchWithLabel />
       <SwitchDisabled />
       <SwitchSizes />
+      <SwitchControlled />
+      <SwitchInvalid />
+      <SwitchRtl />
     </ExampleWrapper>
   )
 }
@@ -96,6 +104,49 @@ function SwitchSizes() {
           <Label htmlFor="switch-size-default">기본</Label>
         </div>
       </div>
+    </Example>
+  )
+}
+
+function SwitchControlled() {
+  const [checked, setChecked] = React.useState(false)
+
+  return (
+    <Example title="제어됨">
+      <Field orientation="horizontal">
+        <Switch
+          id="switch-controlled"
+          checked={checked}
+          onCheckedChange={setChecked}
+        />
+        <FieldLabel htmlFor="switch-controlled">
+          {checked ? "알림 켜짐" : "알림 꺼짐"}
+        </FieldLabel>
+      </Field>
+    </Example>
+  )
+}
+
+function SwitchInvalid() {
+  return (
+    <Example title="잘못됨">
+      <Field orientation="horizontal" data-invalid>
+        <Switch id="switch-invalid" aria-invalid />
+        <FieldLabel htmlFor="switch-invalid">필수 설정을 켜 주세요</FieldLabel>
+      </Field>
+    </Example>
+  )
+}
+
+function SwitchRtl() {
+  return (
+    <Example title="من اليمين إلى اليسار" dir="rtl" lang="ar">
+      <DirectionProvider direction="rtl">
+        <Field orientation="horizontal">
+          <Switch id="switch-rtl" defaultChecked />
+          <FieldLabel htmlFor="switch-rtl">وضع الطيران</FieldLabel>
+        </Field>
+      </DirectionProvider>
     </Example>
   )
 }
