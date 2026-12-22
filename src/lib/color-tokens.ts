@@ -61,11 +61,7 @@ function palette(
 const blue = palette(262, { l: 0.55, c: 0.24 }, { l: 0.72, c: 0.18 })
 const violet = palette(293, { l: 0.54, c: 0.27 }, { l: 0.72, c: 0.2 })
 const green = palette(149, { l: 0.6, c: 0.19 }, { l: 0.8, c: 0.19 })
-const orange = palette(
-  48,
-  { l: 0.68, c: 0.2, foreground: "oklch(0.28 0.07 48)" },
-  { l: 0.8, c: 0.17, foreground: "oklch(0.28 0.07 48)" }
-)
+const orange = palette(48, { l: 0.58, c: 0.2 }, { l: 0.8, c: 0.17 })
 const rose = palette(16, { l: 0.59, c: 0.24 }, { l: 0.74, c: 0.19 })
 
 export const colorTokens: ColorToken[] = [
