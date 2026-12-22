@@ -146,12 +146,12 @@ function DragHandle({ id }: { id: number }) {
   )
 }
 
-function SortHeader({
+function SortHeader<TValue>({
   column,
   children,
   align = "left",
 }: {
-  column: Column<typeof features, z.infer<typeof schema>>
+  column: Column<typeof features, z.infer<typeof schema>, TValue>
   children: React.ReactNode
   align?: "left" | "right"
 }) {
