@@ -421,10 +421,6 @@ export function DataTable({
     useSensor(TouchSensor, {}),
     useSensor(KeyboardSensor, {})
   )
-  const dataIds = React.useMemo<UniqueIdentifier[]>(
-    () => data?.map(({ id }) => id) || [],
-    [data]
-  )
   const table = useTable({
     features,
     data,
@@ -444,13 +440,19 @@ export function DataTable({
     onColumnVisibilityChange: setColumnVisibility,
     onPaginationChange: setPagination,
   })
+  const sortableIds = table
+    .getRowModel()
+    .rows.map((row) => row.original.id as UniqueIdentifier)
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event
     if (active && over && active.id !== over.id) {
-      setData((data) => {
-        const oldIndex = dataIds.indexOf(active.id)
-        const newIndex = dataIds.indexOf(over.id)
-        return arrayMove(data, oldIndex, newIndex)
+      setData((current) => {
+        const oldIndex = current.findIndex((item) => item.id === active.id)
+        const newIndex = current.findIndex((item) => item.id === over.id)
+        if (oldIndex < 0 || newIndex < 0) {
+          return current
+        }
+        return arrayMove(current, oldIndex, newIndex)
       })
     }
   }
@@ -575,7 +577,7 @@ export function DataTable({
               <TableBody className="**:data-[slot=table-cell]:first:w-8">
                 {table.getRowModel().rows?.length ? (
                   <SortableContext
-                    items={dataIds}
+                    items={sortableIds}
                     strategy={verticalListSortingStrategy}
                   >
                     {table.getRowModel().rows.map((row) => (
