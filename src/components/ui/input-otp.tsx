@@ -3,6 +3,21 @@ import { cn } from "cn"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { MinusIcon } from "lucide-react"
 
+/**
+ * 인증번호 입력. 한 글자씩 칸에 넣습니다.
+ *
+ * InputOTP
+ * - `maxLength`: 자릿수. 필수입니다.
+ * - `value` / `onChange`: 입력 값.
+ * - `pattern`: 허용 문자 정규식. 예: 숫자만.
+ * - `disabled`.
+ * - `containerClassName`: 바깥 상자 스타일.
+ * - `onComplete`: 모든 칸이 채워지면 호출됩니다.
+ *
+ * InputOTPGroup / InputOTPSlot / InputOTPSeparator
+ * - Group은 칸 묶음, Slot은 한 칸입니다. Slot의 `index`는 0부터 시작합니다.
+ */
+
 function InputOTP({
   className,
   containerClassName,

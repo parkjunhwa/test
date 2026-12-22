@@ -2,6 +2,18 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+/**
+ * 알림 배너. 페이지 안에 상태나 경고를 보여 줍니다.
+ *
+ * Alert
+ * - `variant`: `default`(기본) 또는 `destructive`(오류·삭제 안내).
+ * - `className`: 추가 스타일.
+ *
+ * AlertTitle / AlertDescription / AlertAction
+ * - Title은 제목, Description은 본문, Action은 오른쪽 위 버튼 영역입니다.
+ * - 모두 `className`과 일반 div 속성을 받습니다.
+ */
+
 const alertVariants = cva(
   "group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
   {

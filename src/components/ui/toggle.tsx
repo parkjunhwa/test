@@ -4,6 +4,17 @@ import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+/**
+ * 토글. 눌림 상태를 유지하는 버튼입니다.
+ *
+ * - `pressed` / `defaultPressed`: 눌림 상태. 제어하려면 `pressed`와 `onPressedChange`를 함께 씁니다.
+ * - `onPressedChange`: 상태가 바뀔 때 호출됩니다.
+ * - `variant`: `default` 또는 `outline`.
+ * - `size`: `default` | `sm` | `lg`.
+ * - `disabled`.
+ * - `aria-label`: 아이콘만 있을 때 이름을 줍니다.
+ */
+
 const toggleVariants = cva(
   "group/toggle inline-flex items-center justify-center gap-1 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 aria-pressed:bg-muted data-[state=on]:bg-muted dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {

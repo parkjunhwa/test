@@ -6,6 +6,27 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 
+/**
+ * 첨부 파일 카드. 업로드 상태와 파일 정보를 보여 줍니다.
+ *
+ * Attachment
+ * - `state`: `idle` | `uploading` | `processing` | `error` | `done`. 기본값 `done`.
+ * - `size`: `default` | `sm` | `xs`.
+ * - `orientation`: `horizontal`(가로) 또는 `vertical`(세로).
+ *
+ * AttachmentMedia
+ * - `variant`: `icon`(아이콘) 또는 `image`(미리보기 이미지).
+ *
+ * AttachmentAction
+ * - Button과 같은 prop을 받습니다. 기본 `variant`는 `ghost`, 기본 `size`는 `icon-xs`입니다.
+ *
+ * AttachmentTrigger
+ * - 카드 전체를 누르는 투명 버튼입니다. `render`로 링크 등으로 바꿀 수 있습니다.
+ *
+ * AttachmentGroup
+ * - 여러 첨부를 가로로 스크롤합니다. 포커스 링이 잘리지 않도록 안쪽 여백이 있습니다.
+ */
+
 const attachmentVariants = cva(
   "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {

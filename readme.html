@@ -141,41 +141,699 @@
         font-size: 0.9rem;
         background: #fff;
       }
+
+      footer {
+        color: var(--muted);
+        text-align: right;
+        padding: 8px 4px 0;
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
         <h1>샘플데쉬보드</h1>
-        <p class="lead">
-          처음 이 저장소를 받은 개발자가 폴더 구조, 화면 구성, 기능을 파악할 수
-          있도록 정리한 안내입니다. 이 파일은 React 없이, 서버 없이 브라우저에서
-          바로 열 수 있습니다.
-        </p>
-        <p class="note">
-          로컬에서는 이 <code>readme.html</code> 파일을 더블클릭하면 됩니다.
-          사이트가 실행 중이면 <code>/readme.html</code> 주소로도 볼 수 있습니다.
-        </p>
+        <p class="lead">이 문서는 저장소를 처음 받은 개발자가 프로젝트를 확인하고, 로컬에서 실행한 뒤, 화면과 컴포넌트를 찾아가며 작업을 시작할 수 있도록 정리한 매뉴얼입니다.</p>
+        <p class="note">같은 내용을 브라우저에서 보려면 <code>readme.html</code>을 엽니다. 이 파일은 개발 서버 없이 로컬에서 열 수 있고, 사이트가 실행 중이면 <code>/readme.html</code>로도 볼 수 있습니다. 사이드바의 README 메뉴를 누르면 새 창으로 열립니다.</p>
+        <p>이 프로젝트는 퍼블리셔와 개발자가 함께 쓰기 위한 <strong>샘플 대시보드</strong>입니다. 화면과 데이터는 확인용이며, 로그인은 브라우저 세션으로 동작합니다.</p>
         <nav>
-          <a href="#stack">기술 구성</a>
-          <a href="#layers">React, shadcn, Base UI</a>
+          <a href="#start">처음 확인할 순서</a>
           <a href="#run">실행 방법</a>
           <a href="#login">로그인</a>
+          <a href="#where">어디를 보면 되나</a>
+          <a href="#props">컴포넌트 prop은 파일 주석을 보면 됩니다</a>
+          <a href="#stack">기술 구성</a>
           <a href="#folders">폴더 구조</a>
           <a href="#site">사이트 구조</a>
           <a href="#features">주요 기능</a>
-          <a href="#rules">작업 규칙</a>
+          <a href="#rules">작업할 때 지킬 점</a>
+          <a href="#dev">실제 개발을 시작할 때</a>
         </nav>
       </header>
 
-      <section>
-        <p>
-          이 프로젝트는 실제 서비스가 아니라, 퍼블리셔와 개발자가 함께 쓰기 위한
-          <strong>샘플 대시보드</strong>입니다. 화면과 데이터는 확인용이며,
-          로그인도 브라우저 세션으로만 동작합니다.
-        </p>
+      <section id="start">
+        <h2>처음 확인할 순서</h2>
+        <ol>
+          <li>아래 <a href="#run">실행 방법</a>대로 개발 서버를 켭니다.</li>
+          <li><a href="#login">로그인</a> 계정으로 들어갑니다.</li>
+          <li>대시보드와 왼쪽 메뉴 화면을 둘러봅니다.</li>
+          <li><code>/components</code>에서 컴포넌트 예시를 봅니다.</li>
+          <li>쓰고 싶은 컴포넌트는 <code>src/components/ui/</code> 파일 상단의 한글 주석에서 prop을 확인합니다.</li>
+          <li>샘플 화면은 <code>src/publish/</code>, 실제 개발은 <code>src/app/</code>에서 작업합니다.</li>
+        </ol>
       </section>
+      <section id="run">
+        <h2>실행 방법</h2>
+        <p>Node.js와 npm이 필요합니다.</p>
+        <pre><code class="language-bash">npm install
+npm run dev</code></pre>
+        <p>브라우저에서 개발 서버 주소를 엽니다. 기본 주소는 <code>http://localhost:5173/</code>입니다.</p>
+        <p>기타 명령:</p>
+        <pre><code class="language-bash">npm run typecheck
+npm run lint
+npm run format
+npm run build
+npm run preview</code></pre>
+        <table>
+          <thead>
+            <tr>
+              <th>명령</th>
+              <th>하는 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>npm run dev</code></td>
+              <td>개발 서버 실행</td>
+            </tr>
+            <tr>
+              <td><code>npm run typecheck</code></td>
+              <td>TypeScript 검사</td>
+            </tr>
+            <tr>
+              <td><code>npm run lint</code></td>
+              <td>ESLint 검사</td>
+            </tr>
+            <tr>
+              <td><code>npm run format</code></td>
+              <td>Prettier로 코드 정리</td>
+            </tr>
+            <tr>
+              <td><code>npm run build</code></td>
+              <td>타입 검사 후 배포용 빌드</td>
+            </tr>
+            <tr>
+              <td><code>npm run preview</code></td>
+              <td>빌드 결과 미리보기</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="login">
+        <h2>로그인</h2>
+        <p>처음 접속하면 <code>/login</code>으로 이동합니다.</p>
+        <p>공개 샘플 계정:</p>
+        <ul>
+          <li>아이디: <code>admin@comeprima.co.kr</code></li>
+          <li>비밀번호: <code>sample</code></li>
+        </ul>
+        <p>로그인 상태는 <code>sessionStorage</code>의 <code>sample-dashboard-session</code>에 저장됩니다. 계정 정보는 <code>src/lib/session.ts</code>에 있습니다. 헤더와 사이드바의 계정 메뉴에서 로그아웃하면 다시 로그인 화면으로 이동합니다. 로그인하지 않은 상태로 다른 주소에 들어가면 로그인 화면으로 돌아갑니다.</p>
+      </section>
+      <section id="where">
+        <h2>어디를 보면 되나</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>알고 싶은 것</th>
+              <th>볼 곳</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>화면이 어떻게 보이는지</td>
+              <td>실행 중인 사이트, <code>/components</code></td>
+            </tr>
+            <tr>
+              <td>컴포넌트 prop과 기본값</td>
+              <td><code>src/components/ui/*.tsx</code> 상단 한글 주석</td>
+            </tr>
+            <tr>
+              <td>컴포넌트 사용 예시</td>
+              <td><code>src/publish/catalog/*-example.tsx</code>, <code>/components#버튼이름</code></td>
+            </tr>
+            <tr>
+              <td>페이지 주소</td>
+              <td><code>src/lib/app-routes.ts</code></td>
+            </tr>
+            <tr>
+              <td>로그인 처리</td>
+              <td><code>src/lib/session.ts</code>, <code>src/publish/pages/login-page.tsx</code></td>
+            </tr>
+            <tr>
+              <td>화면 뼈대</td>
+              <td><code>src/App.tsx</code>, <code>src/components/layout/</code></td>
+            </tr>
+            <tr>
+              <td>색과 테마</td>
+              <td><code>src/styles/index.css</code>, <code>src/lib/color-tokens.ts</code></td>
+            </tr>
+            <tr>
+              <td>경로 별칭</td>
+              <td><code>@/</code>는 <code>src/</code>를 가리킵니다. 설정은 <code>vite.config.ts</code>, <code>tsconfig.app.json</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <pre><code class="language-tsx">import { Button } from &quot;@/components/ui/button&quot;</code></pre>
+      </section>
+      <section id="props">
+        <h2>컴포넌트 prop은 파일 주석을 보면 됩니다</h2>
+        <p><code>src/components/ui/</code>의 각 파일은 import 바로 아래에 한글 주석이 있습니다. 그 컴포넌트가 하는 일, 주요 prop, 기본값, 하위 컴포넌트 사용법이 적혀 있습니다. 화면에서 모양을 확인한 뒤에는 해당 파일 주석을 보고 prop을 넣으면 됩니다.</p>
+        <p>찾는 방법:</p>
+        <ol>
+          <li><code>/components</code>에서 예시를 확인합니다. 주소는 <code>/components#button</code>처럼 컴포넌트 이름을 붙입니다.</li>
+          <li>같은 이름의 파일을 엽니다. 예: 버튼은 <code>src/components/ui/button.tsx</code></li>
+          <li>파일 맨 위 주석에서 prop 이름과 기본값을 확인합니다.</li>
+          <li>예시 코드는 <code>src/publish/catalog/button-example.tsx</code>처럼 <code>*-example.tsx</code>를 참고합니다.</li>
+        </ol>
+        <h3>예: 버튼</h3>
+        <p>파일: <code>src/components/ui/button.tsx</code></p>
+        <pre><code class="language-tsx">/**
+ * 버튼.
+ *
+ * - `variant`: `default` | `outline` | `secondary` | `ghost` | `destructive` | `link`. 기본값 `default`.
+ * - `size`: `default` | `xs` | `sm` | `lg` | `icon` | `icon-xs` | `icon-sm` | `icon-lg`. 기본값 `default`.
+ * - `disabled`: true이면 클릭과 포커스를 막습니다.
+ * - `render`: 다른 요소로 바꿉니다. 예: `render={&lt;a href=&quot;/&quot; /&gt;}`.
+ * - `nativeButton`: `render`가 버튼이 아닐 때 false로 둡니다.
+ * - `className`: 추가 스타일.
+ * - `type`: 폼 안에서는 `button` 또는 `submit`을 지정합니다.
+ */</code></pre>
+        <p>주석에 나온 값을 그대로 씁니다.</p>
+        <pre><code class="language-tsx">import { Button } from &quot;@/components/ui/button&quot;
 
+&lt;Button variant=&quot;outline&quot; size=&quot;sm&quot;&gt;저장&lt;/Button&gt;
+&lt;Button variant=&quot;ghost&quot; size=&quot;icon&quot; aria-label=&quot;검색&quot; /&gt;</code></pre>
+        <p>화면 예시는 <code>/components#button</code>에서 볼 수 있습니다.</p>
+        <h3>예: 대화상자</h3>
+        <p>파일: <code>src/components/ui/dialog.tsx</code></p>
+        <pre><code class="language-tsx">/**
+ * 대화상자. 현재 화면 위에 내용을 띄웁니다.
+ *
+ * Dialog
+ * - `open` / `defaultOpen`: 열림 상태. 제어하려면 `open`과 `onOpenChange`를 함께 씁니다.
+ * - `onOpenChange`: 열림 상태가 바뀔 때 호출됩니다.
+ * - `modal`: `true`(기본)이면 뒤를 막고, `false`이면 비모달, `&#x27;trap-focus&#x27;`이면 포커스만 가둡니다.
+ * - `disablePointerDismissal`: true이면 바깥을 눌러도 닫히지 않습니다.
+ *
+ * DialogTrigger / DialogClose
+ * - 열기·닫기 요소입니다. 버튼을 쓰려면 `render={&lt;Button /&gt;}`를 지정합니다.
+ *
+ * DialogContent
+ * - `showCloseButton`: 오른쪽 위 닫기 버튼. 기본값 true.
+ * - 모달이 아니면 배경 오버레이를 그리지 않습니다.
+ *
+ * DialogFooter
+ * - `showCloseButton`: 바닥글에 닫기 버튼을 넣을지. 기본값 false.
+ *
+ * DialogTitle / DialogDescription
+ * - 접근성을 위해 제목은 넣는 것이 좋습니다.
+ */</code></pre>
+        <p>주석을 보고 아래처럼 조합합니다.</p>
+        <pre><code class="language-tsx">import { Button } from &quot;@/components/ui/button&quot;
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from &quot;@/components/ui/dialog&quot;
+
+&lt;Dialog&gt;
+  &lt;DialogTrigger render={&lt;Button variant=&quot;outline&quot; /&gt;}&gt;열기&lt;/DialogTrigger&gt;
+  &lt;DialogContent&gt;
+    &lt;DialogHeader&gt;
+      &lt;DialogTitle&gt;저장할까요?&lt;/DialogTitle&gt;
+      &lt;DialogDescription&gt;변경 내용을 저장합니다.&lt;/DialogDescription&gt;
+    &lt;/DialogHeader&gt;
+    &lt;DialogFooter showCloseButton&gt;닫기&lt;/DialogFooter&gt;
+  &lt;/DialogContent&gt;
+&lt;/Dialog&gt;</code></pre>
+        <p>화면 예시는 <code>/components#dialog</code>에서 볼 수 있습니다.</p>
+        <h3>예: 선택</h3>
+        <p>파일: <code>src/components/ui/select.tsx</code></p>
+        <pre><code class="language-tsx">/**
+ * 선택. 목록에서 값을 고릅니다.
+ *
+ * Select
+ * - `items`: `{ label, value }` 목록. placeholder 항목은 `value: null`을 씁니다.
+ * - `value` / `defaultValue` / `onValueChange`.
+ * - `multiple`: 여러 값을 고릅니다.
+ * - `disabled` / `required` / `name`.
+ *
+ * SelectTrigger
+ * - `size`: `default` 또는 `sm`.
+ * - children으로 SelectValue를 넣습니다.
+ *
+ * SelectValue
+ * - 선택된 값의 글자를 보여 줍니다. `placeholder`를 받을 수 있습니다.
+ *
+ * SelectContent
+ * - `side`: 기본값 `bottom`.
+ * - `align`: 기본값 `center`.
+ * - `alignItemWithTrigger`: 선택 항목을 트리거에 맞춥니다. 기본값 true.
+ *
+ * SelectItem
+ * - `value`: 항목 값. `disabled`로 선택을 막을 수 있습니다.
+ *
+ * SelectGroup / SelectLabel / SelectSeparator
+ * - 그룹, 그룹 이름, 구분선입니다.
+ */</code></pre>
+        <pre><code class="language-tsx">import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from &quot;@/components/ui/select&quot;
+
+&lt;Select
+  items={[
+    { label: &quot;선택하세요&quot;, value: null },
+    { label: &quot;서울&quot;, value: &quot;seoul&quot; },
+    { label: &quot;부산&quot;, value: &quot;busan&quot; },
+  ]}
+  defaultValue=&quot;seoul&quot;
+&gt;
+  &lt;SelectTrigger size=&quot;sm&quot;&gt;
+    &lt;SelectValue placeholder=&quot;지역&quot; /&gt;
+  &lt;/SelectTrigger&gt;
+  &lt;SelectContent&gt;
+    &lt;SelectItem value=&quot;seoul&quot;&gt;서울&lt;/SelectItem&gt;
+    &lt;SelectItem value=&quot;busan&quot;&gt;부산&lt;/SelectItem&gt;
+  &lt;/SelectContent&gt;
+&lt;/Select&gt;</code></pre>
+        <p>화면 예시는 <code>/components#select</code>에서 볼 수 있습니다.</p>
+        <h3>예: 사이드바</h3>
+        <p>파일: <code>src/components/ui/sidebar.tsx</code></p>
+        <pre><code class="language-tsx">/**
+ * 사이드바. 앱 옆 탐색 메뉴입니다. SidebarProvider 안에서 사용합니다.
+ *
+ * SidebarProvider
+ * - `defaultOpen`: 처음 펼침 여부. 기본값 true.
+ * - `open` / `onOpenChange`: 펼침 상태를 바깥에서 제어합니다.
+ *
+ * Sidebar
+ * - `side`: `left`(기본) 또는 `right`.
+ * - `variant`: `sidebar` | `floating` | `inset`.
+ * - `collapsible`: `offcanvas` | `icon` | `none`. 기본값 `offcanvas`.
+ *
+ * SidebarTrigger / SidebarRail
+ * - 열고 닫는 버튼과 가장자리 레일입니다.
+ *
+ * SidebarMenuButton
+ * - `isActive`: 현재 메뉴.
+ * - `tooltip`: 아이콘만 보일 때 툴팁. 문자열 또는 TooltipContent prop.
+ * - `variant`: `default` | `outline`.
+ * - `size`: `default` | `sm` | `lg`.
+ * - `render`: 링크로 바꿉니다.
+ *
+ * SidebarMenuAction
+ * - `showOnHover`: 마우스를 올렸을 때만 보여 줍니다.
+ *
+ * SidebarMenuSubButton
+ * - `size`: `sm` | `md`. `isActive`.
+ *
+ * useSidebar
+ * - `state`, `open`, `toggleSidebar`, `isMobile`을 읽습니다.
+ */</code></pre>
+        <p>이 앱의 실제 사이드바는 <code>src/components/layout/app-sidebar.tsx</code>에서 <code>variant=&quot;inset&quot;</code>으로 씁니다.</p>
+        <pre><code class="language-tsx">import {
+  Sidebar,
+  SidebarContent,
+  SidebarProvider,
+  SidebarTrigger,
+} from &quot;@/components/ui/sidebar&quot;
+
+&lt;SidebarProvider defaultOpen&gt;
+  &lt;Sidebar variant=&quot;floating&quot; collapsible=&quot;icon&quot;&gt;
+    &lt;SidebarContent&gt;{/* 메뉴 */}&lt;/SidebarContent&gt;
+  &lt;/Sidebar&gt;
+  &lt;SidebarTrigger /&gt;
+&lt;/SidebarProvider&gt;</code></pre>
+        <p>화면 예시는 <code>/components#sidebar</code>, <code>/components#sidebar-floating</code>에서 볼 수 있습니다.</p>
+        <h3>컴포넌트 파일 목록</h3>
+        <p>아래 파일도 같은 방식으로 상단 주석을 보면 됩니다. 예시 주소의 <code>#</code> 뒤 이름은 파일 이름과 같습니다.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>컴포넌트</th>
+              <th>파일</th>
+              <th>예시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>아코디언</td>
+              <td><code>src/components/ui/accordion.tsx</code></td>
+              <td><code>/components#accordion</code></td>
+            </tr>
+            <tr>
+              <td>알림</td>
+              <td><code>src/components/ui/alert.tsx</code></td>
+              <td><code>/components#alert</code></td>
+            </tr>
+            <tr>
+              <td>알림 대화상자</td>
+              <td><code>src/components/ui/alert-dialog.tsx</code></td>
+              <td><code>/components#alert-dialog</code></td>
+            </tr>
+            <tr>
+              <td>화면 비율</td>
+              <td><code>src/components/ui/aspect-ratio.tsx</code></td>
+              <td><code>/components#aspect-ratio</code></td>
+            </tr>
+            <tr>
+              <td>첨부</td>
+              <td><code>src/components/ui/attachment.tsx</code></td>
+              <td><code>/components#attachment</code></td>
+            </tr>
+            <tr>
+              <td>자동완성</td>
+              <td><code>src/components/ui/autocomplete.tsx</code></td>
+              <td><code>/components#autocomplete</code></td>
+            </tr>
+            <tr>
+              <td>아바타</td>
+              <td><code>src/components/ui/avatar.tsx</code></td>
+              <td><code>/components#avatar</code></td>
+            </tr>
+            <tr>
+              <td>배지</td>
+              <td><code>src/components/ui/badge.tsx</code></td>
+              <td><code>/components#badge</code></td>
+            </tr>
+            <tr>
+              <td>경로</td>
+              <td><code>src/components/ui/breadcrumb.tsx</code></td>
+              <td><code>/components#breadcrumb</code></td>
+            </tr>
+            <tr>
+              <td>말풍선</td>
+              <td><code>src/components/ui/bubble.tsx</code></td>
+              <td><code>/components#bubble</code></td>
+            </tr>
+            <tr>
+              <td>버튼</td>
+              <td><code>src/components/ui/button.tsx</code></td>
+              <td><code>/components#button</code></td>
+            </tr>
+            <tr>
+              <td>버튼 그룹</td>
+              <td><code>src/components/ui/button-group.tsx</code></td>
+              <td><code>/components#button-group</code></td>
+            </tr>
+            <tr>
+              <td>달력</td>
+              <td><code>src/components/ui/calendar.tsx</code></td>
+              <td><code>/components#calendar</code></td>
+            </tr>
+            <tr>
+              <td>카드</td>
+              <td><code>src/components/ui/card.tsx</code></td>
+              <td><code>/components#card</code></td>
+            </tr>
+            <tr>
+              <td>캐러셀</td>
+              <td><code>src/components/ui/carousel.tsx</code></td>
+              <td><code>/components#carousel</code></td>
+            </tr>
+            <tr>
+              <td>차트</td>
+              <td><code>src/components/ui/chart.tsx</code></td>
+              <td><code>/components#chart</code></td>
+            </tr>
+            <tr>
+              <td>체크박스</td>
+              <td><code>src/components/ui/checkbox.tsx</code></td>
+              <td><code>/components#checkbox</code></td>
+            </tr>
+            <tr>
+              <td>체크박스 그룹</td>
+              <td><code>src/components/ui/checkbox-group.tsx</code></td>
+              <td><code>/components#checkbox-group</code></td>
+            </tr>
+            <tr>
+              <td>코드 블록</td>
+              <td><code>src/components/ui/code-block.tsx</code></td>
+              <td><code>/components#code-block</code></td>
+            </tr>
+            <tr>
+              <td>접기</td>
+              <td><code>src/components/ui/collapsible.tsx</code></td>
+              <td><code>/components#collapsible</code></td>
+            </tr>
+            <tr>
+              <td>콤보박스</td>
+              <td><code>src/components/ui/combobox.tsx</code></td>
+              <td><code>/components#combobox</code></td>
+            </tr>
+            <tr>
+              <td>명령</td>
+              <td><code>src/components/ui/command.tsx</code></td>
+              <td><code>/components#command</code></td>
+            </tr>
+            <tr>
+              <td>컨텍스트 메뉴</td>
+              <td><code>src/components/ui/context-menu.tsx</code></td>
+              <td><code>/components#context-menu</code></td>
+            </tr>
+            <tr>
+              <td>대화상자</td>
+              <td><code>src/components/ui/dialog.tsx</code></td>
+              <td><code>/components#dialog</code></td>
+            </tr>
+            <tr>
+              <td>방향</td>
+              <td><code>src/components/ui/direction.tsx</code></td>
+              <td><code>/components#direction</code></td>
+            </tr>
+            <tr>
+              <td>서랍</td>
+              <td><code>src/components/ui/drawer.tsx</code></td>
+              <td><code>/components#drawer</code></td>
+            </tr>
+            <tr>
+              <td>드롭다운 메뉴</td>
+              <td><code>src/components/ui/dropdown-menu.tsx</code></td>
+              <td><code>/components#dropdown-menu</code></td>
+            </tr>
+            <tr>
+              <td>빈 상태</td>
+              <td><code>src/components/ui/empty.tsx</code></td>
+              <td><code>/components#empty</code></td>
+            </tr>
+            <tr>
+              <td>필드</td>
+              <td><code>src/components/ui/field.tsx</code></td>
+              <td><code>/components#field</code></td>
+            </tr>
+            <tr>
+              <td>필드셋</td>
+              <td><code>src/components/ui/fieldset.tsx</code></td>
+              <td><code>/components#fieldset</code></td>
+            </tr>
+            <tr>
+              <td>폼</td>
+              <td><code>src/components/ui/form.tsx</code></td>
+              <td><code>/components#form</code></td>
+            </tr>
+            <tr>
+              <td>호버 카드</td>
+              <td><code>src/components/ui/hover-card.tsx</code></td>
+              <td><code>/components#hover-card</code></td>
+            </tr>
+            <tr>
+              <td>입력</td>
+              <td><code>src/components/ui/input.tsx</code></td>
+              <td><code>/components#input</code></td>
+            </tr>
+            <tr>
+              <td>입력 그룹</td>
+              <td><code>src/components/ui/input-group.tsx</code></td>
+              <td><code>/components#input-group</code></td>
+            </tr>
+            <tr>
+              <td>인증번호 입력</td>
+              <td><code>src/components/ui/input-otp.tsx</code></td>
+              <td><code>/components#input-otp</code></td>
+            </tr>
+            <tr>
+              <td>항목</td>
+              <td><code>src/components/ui/item.tsx</code></td>
+              <td><code>/components#item</code></td>
+            </tr>
+            <tr>
+              <td>키보드</td>
+              <td><code>src/components/ui/kbd.tsx</code></td>
+              <td><code>/components#kbd</code></td>
+            </tr>
+            <tr>
+              <td>레이블</td>
+              <td><code>src/components/ui/label.tsx</code></td>
+              <td><code>/components#label</code></td>
+            </tr>
+            <tr>
+              <td>마커</td>
+              <td><code>src/components/ui/marker.tsx</code></td>
+              <td><code>/components#marker</code></td>
+            </tr>
+            <tr>
+              <td>메뉴바</td>
+              <td><code>src/components/ui/menubar.tsx</code></td>
+              <td><code>/components#menubar</code></td>
+            </tr>
+            <tr>
+              <td>메시지</td>
+              <td><code>src/components/ui/message.tsx</code></td>
+              <td><code>/components#message</code></td>
+            </tr>
+            <tr>
+              <td>메시지 스크롤</td>
+              <td><code>src/components/ui/message-scroller.tsx</code></td>
+              <td><code>/components#message-scroller</code></td>
+            </tr>
+            <tr>
+              <td>미터</td>
+              <td><code>src/components/ui/meter.tsx</code></td>
+              <td><code>/components#meter</code></td>
+            </tr>
+            <tr>
+              <td>기본 선택</td>
+              <td><code>src/components/ui/native-select.tsx</code></td>
+              <td><code>/components#native-select</code></td>
+            </tr>
+            <tr>
+              <td>내비게이션 메뉴</td>
+              <td><code>src/components/ui/navigation-menu.tsx</code></td>
+              <td><code>/components#navigation-menu</code></td>
+            </tr>
+            <tr>
+              <td>숫자 입력</td>
+              <td><code>src/components/ui/number-field.tsx</code></td>
+              <td><code>/components#number-field</code></td>
+            </tr>
+            <tr>
+              <td>페이지네이션</td>
+              <td><code>src/components/ui/pagination.tsx</code></td>
+              <td><code>/components#pagination</code></td>
+            </tr>
+            <tr>
+              <td>팝오버</td>
+              <td><code>src/components/ui/popover.tsx</code></td>
+              <td><code>/components#popover</code></td>
+            </tr>
+            <tr>
+              <td>진행률</td>
+              <td><code>src/components/ui/progress.tsx</code></td>
+              <td><code>/components#progress</code></td>
+            </tr>
+            <tr>
+              <td>설문</td>
+              <td><code>src/components/ui/questionnaire.tsx</code></td>
+              <td><code>/components#questionnaire</code></td>
+            </tr>
+            <tr>
+              <td>라디오 그룹</td>
+              <td><code>src/components/ui/radio-group.tsx</code></td>
+              <td><code>/components#radio-group</code></td>
+            </tr>
+            <tr>
+              <td>크기 조절</td>
+              <td><code>src/components/ui/resizable.tsx</code></td>
+              <td><code>/components#resizable</code></td>
+            </tr>
+            <tr>
+              <td>스크롤 영역</td>
+              <td><code>src/components/ui/scroll-area.tsx</code></td>
+              <td><code>/components#scroll-area</code></td>
+            </tr>
+            <tr>
+              <td>선택</td>
+              <td><code>src/components/ui/select.tsx</code></td>
+              <td><code>/components#select</code></td>
+            </tr>
+            <tr>
+              <td>구분선</td>
+              <td><code>src/components/ui/separator.tsx</code></td>
+              <td><code>/components#separator</code></td>
+            </tr>
+            <tr>
+              <td>시트</td>
+              <td><code>src/components/ui/sheet.tsx</code></td>
+              <td><code>/components#sheet</code></td>
+            </tr>
+            <tr>
+              <td>사이드바</td>
+              <td><code>src/components/ui/sidebar.tsx</code></td>
+              <td><code>/components#sidebar</code></td>
+            </tr>
+            <tr>
+              <td>스켈레톤</td>
+              <td><code>src/components/ui/skeleton.tsx</code></td>
+              <td><code>/components#skeleton</code></td>
+            </tr>
+            <tr>
+              <td>슬라이더</td>
+              <td><code>src/components/ui/slider.tsx</code></td>
+              <td><code>/components#slider</code></td>
+            </tr>
+            <tr>
+              <td>소너</td>
+              <td><code>src/components/ui/sonner.tsx</code></td>
+              <td><code>/components#sonner</code></td>
+            </tr>
+            <tr>
+              <td>스피너</td>
+              <td><code>src/components/ui/spinner.tsx</code></td>
+              <td><code>/components#spinner</code></td>
+            </tr>
+            <tr>
+              <td>스위치</td>
+              <td><code>src/components/ui/switch.tsx</code></td>
+              <td><code>/components#switch</code></td>
+            </tr>
+            <tr>
+              <td>표</td>
+              <td><code>src/components/ui/table.tsx</code></td>
+              <td><code>/components#table</code></td>
+            </tr>
+            <tr>
+              <td>탭</td>
+              <td><code>src/components/ui/tabs.tsx</code></td>
+              <td><code>/components#tabs</code></td>
+            </tr>
+            <tr>
+              <td>텍스트 영역</td>
+              <td><code>src/components/ui/textarea.tsx</code></td>
+              <td><code>/components#textarea</code></td>
+            </tr>
+            <tr>
+              <td>토스트</td>
+              <td><code>src/components/ui/toast.tsx</code></td>
+              <td><code>/components#toast</code></td>
+            </tr>
+            <tr>
+              <td>토글</td>
+              <td><code>src/components/ui/toggle.tsx</code></td>
+              <td><code>/components#toggle</code></td>
+            </tr>
+            <tr>
+              <td>토글 그룹</td>
+              <td><code>src/components/ui/toggle-group.tsx</code></td>
+              <td><code>/components#toggle-group</code></td>
+            </tr>
+            <tr>
+              <td>툴바</td>
+              <td><code>src/components/ui/toolbar.tsx</code></td>
+              <td><code>/components#toolbar</code></td>
+            </tr>
+            <tr>
+              <td>툴팁</td>
+              <td><code>src/components/ui/tooltip.tsx</code></td>
+              <td><code>/components#tooltip</code></td>
+            </tr>
+            <tr>
+              <td>트레이스</td>
+              <td><code>src/components/ui/trace.tsx</code></td>
+              <td><code>/components#trace</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>예시를 만들 때는 원본 파일을 복사하지 말고, 원본에 prop을 바꿔 씁니다. 새 UI 부품이 필요하면 아래처럼 추가합니다. 파일은 <code>src/components/ui/</code>에 생깁니다.</p>
+        <pre><code class="language-bash">npx shadcn@latest add button</code></pre>
+      </section>
       <section id="stack">
         <h2>기술 구성</h2>
         <ul>
@@ -183,17 +841,10 @@
           <li>Tailwind CSS v4</li>
           <li>shadcn/ui, Base UI (<code>@base-ui/react</code>)</li>
           <li>아이콘: Lucide</li>
+          <li>스타일 설정: <code>components.json</code>의 <code>&quot;style&quot;: &quot;base-nova&quot;</code></li>
         </ul>
-        <p>경로 별칭 <code>@/</code>는 <code>src/</code>를 가리킵니다.</p>
-        <pre><code>import { Button } from "@/components/ui/button"</code></pre>
-      </section>
-
-      <section id="layers">
-        <h2>React, shadcn, Base UI의 관계</h2>
-        <p>
-          React가 화면을 그리는 기반이고, Base UI가 동작과 접근성을 맡고,
-          shadcn이 그 위에 이 프로젝트용 스타일과 조합을 입힌 구조입니다.
-        </p>
+        <h3>React, shadcn, Base UI의 관계</h3>
+        <p>React가 화면을 그리는 기반이고, Base UI가 동작과 접근성을 맡고, shadcn이 그 위에 이 프로젝트용 스타일과 조합을 입힌 구조입니다.</p>
         <table>
           <thead>
             <tr>
@@ -220,139 +871,13 @@
             </tr>
           </tbody>
         </table>
-        <p>
-          화면 코드는 shadcn이 만들어 둔
-          <code>@/components/ui/...</code>를 씁니다.
-        </p>
-
-        <h3>React</h3>
-        <p>
-          React는 UI를 컴포넌트로 나누고, 상태가 바뀌면 화면을 다시 그리는
-          라이브러리입니다. 로그인, 사이드바, 카탈로그 예제가 모두 React
-          컴포넌트입니다.
-        </p>
-        <p>
-          React만으로는 대화상자의 포커스 가두기, 키보드 이동,
-          <code>aria-*</code> 같은 복잡한 동작을 매번 직접 만들어야 합니다. 그
-          부분을 Base UI가 담당합니다.
-        </p>
-
-        <h3>Base UI</h3>
-        <p>
-          Base UI(<code>@base-ui/react</code>)는 헤드리스 React 컴포넌트입니다.
-          열기/닫기, 키보드, 포커스, 접근성 속성은 제공하고, 색·간격·둥근
-          모서리 같은 모양은 거의 주지 않습니다.
-        </p>
-        <p>예를 들어 대화상자의 실제 엔진은 여기입니다.</p>
-        <pre><code>import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return &lt;DialogPrimitive.Root data-slot="dialog" {...props} /&gt;
-}</code></pre>
-        <p>
-          예전 shadcn은 이 자리에 Radix UI를 많이 썼습니다. 이 프로젝트는
-          <code>components.json</code>의 <code>"style": "base-nova"</code>처럼
-          Base UI 기반 shadcn입니다.
-        </p>
-
-        <h3>shadcn/ui</h3>
-        <p>
-          shadcn은 CLI로 컴포넌트 소스 코드를 프로젝트 안에 복사해 두고, 그
-          파일을 고쳐 쓰는 방식입니다.
-        </p>
-        <p>
-          그래서 버튼 파일은 Base UI 버튼에 Tailwind 스타일을 입힌 래퍼입니다.
-        </p>
-        <pre><code>import { Button as ButtonPrimitive } from "@base-ui/react/button"
-
-function Button({ className, variant = "default", size = "default", ...props }) {
-  return (
-    &lt;ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    /&gt;
-  )
-}</code></pre>
-        <p>카탈로그 예제는 이 래퍼를 가져옵니다.</p>
-        <pre><code>import {
-  Dialog,
-  DialogContent,
-  DialogTrigger,
-} from "@/components/ui/dialog"</code></pre>
-        <p>
-          정리하면, 예제 화면 → shadcn 컴포넌트(<code>src/components/ui</code>)
-          → Base UI 프리미티브 → React 순으로 호출됩니다.
-        </p>
-
-        <h3>이 프로젝트에서의 실제 흐름</h3>
-        <ol>
-          <li>
-            <code>npx shadcn add dialog</code>처럼 추가하면
-            <code>src/components/ui/dialog.tsx</code>가 생깁니다.
-          </li>
-          <li>
-            그 파일은 <code>@base-ui/react/dialog</code>를 가져와 스타일과
-            <code>DialogHeader</code>, <code>DialogFooter</code> 같은 조합을
-            붙입니다.
-          </li>
-          <li>
-            퍼블리싱 예제와 페이지는 <code>@/components/ui/dialog</code>만
-            import합니다.
-          </li>
-          <li>
-            모양을 바꾸고 싶으면 프로젝트 안의 shadcn 파일을 수정합니다.
-          </li>
-        </ol>
-        <p>
-          캐러셀은 <code>embla-carousel-react</code>, 달력은
-          <code>react-day-picker</code>, 차트는 <code>recharts</code>를 씁니다.
-          Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.
-        </p>
-        <p>
-          퍼블리셔가 샘플 화면을 만들 때는 <code>@/components/ui</code>의
-          props와 조합만 조정하면 되고, 개발자가 실제 기능을 붙일 때도 같은
-          원본 컴포넌트를 재사용하면 됩니다.
-        </p>
+        <p>화면 코드는 <code>@/components/ui/...</code>를 씁니다. 호출 순서는 예제 화면 → shadcn 컴포넌트 → Base UI 프리미티브 → React입니다.</p>
+        <p>캐러셀은 <code>embla-carousel-react</code>, 달력은 <code>react-day-picker</code>, 차트는 <code>recharts</code>를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.</p>
       </section>
-
-      <section id="run">
-        <h2>실행 방법</h2>
-        <pre><code>npm install
-npm run dev</code></pre>
-        <p>
-          브라우저에서 개발 서버 주소를 엽니다. 기본 확인 주소는
-          <code>http://127.0.0.1:5174/</code>입니다.
-        </p>
-        <p>기타 명령:</p>
-        <pre><code>npm run typecheck
-npm run lint
-npm run build</code></pre>
-      </section>
-
-      <section id="login">
-        <h2>로그인</h2>
-        <p>처음 접속하면 <code>/login</code>으로 이동합니다.</p>
-        <p>공개 샘플 계정:</p>
-        <ul>
-          <li>아이디: <code>admin@comeprima.co.kr</code></li>
-          <li>비밀번호: <code>sample</code></li>
-        </ul>
-        <p>
-          로그인 상태는 <code>sessionStorage</code>의
-          <code>sample-dashboard-session</code>에 저장됩니다. 헤더 계정 메뉴와
-          사이드바 계정 메뉴의 로그아웃을 누르면 다시 로그인 화면으로
-          이동합니다. 로그인하지 않은 상태로 다른 주소에 들어가면 로그인
-          화면으로 돌아갑니다.
-        </p>
-      </section>
-
       <section id="folders">
         <h2>폴더 구조</h2>
-        <p>
-          역할이 섞이지 않도록 공통 UI, 퍼블리싱, 실제 개발 공간을 나눴습니다.
-        </p>
-        <pre><code>src/
+        <p>역할이 섞이지 않도록 공통 UI, 퍼블리싱, 실제 개발 공간을 나눴습니다.</p>
+        <pre><code class="language-text">src/
   components/
     ui/                 공통 원본 컴포넌트. 버튼, 입력, 아코디언 등
     layout/             사이드바, 헤더, 테마처럼 화면 뼈대
@@ -368,66 +893,60 @@ npm run build</code></pre>
   lib/                  라우팅, 세션, 공통 유틸
   styles/               전역 스타일과 색 토큰
   App.tsx               로그인 여부와 주소에 따라 화면을 고름
-  main.tsx              앱 시작점</code></pre>
-
+  main.tsx              앱 시작점. 테마, 툴팁, 토스트를 감쌈</code></pre>
+        <p>루트에서 함께 보면 좋은 파일:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>파일</th>
+              <th>내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>package.json</code></td>
+              <td>의존성과 실행 명령</td>
+            </tr>
+            <tr>
+              <td><code>vite.config.ts</code></td>
+              <td><code>@/</code> 별칭, Tailwind, 아이콘 목록</td>
+            </tr>
+            <tr>
+              <td><code>components.json</code></td>
+              <td>shadcn 스타일과 경로</td>
+            </tr>
+            <tr>
+              <td><code>index.html</code></td>
+              <td>앱 HTML</td>
+            </tr>
+            <tr>
+              <td><code>readme.html</code></td>
+              <td>이 매뉴얼의 브라우저용 파일</td>
+            </tr>
+            <tr>
+              <td><code>public/</code></td>
+              <td>로그인 배경, README, 정적 파일</td>
+            </tr>
+          </tbody>
+        </table>
         <h3>공통 원본 컴포넌트</h3>
-        <p>
-          <code>src/components/ui/</code>에 있습니다. 퍼블리셔와 개발자가 같이
-          씁니다.
-        </p>
-        <p>
-          예시를 만들 때는 원본을 복사하지 말고, 원본에 prop을 바꿔 씁니다.
-        </p>
-        <pre><code>&lt;Button variant="outline" size="sm"&gt;저장&lt;/Button&gt;</code></pre>
-        <p>
-          새 UI 부품이 필요하면 아래처럼 추가합니다. 파일은
-          <code>src/components/ui/</code>에 생깁니다.
-        </p>
-        <pre><code>npx shadcn@latest add button</code></pre>
-
+        <p><code>src/components/ui/</code>에 있습니다. 퍼블리셔와 개발자가 같이 씁니다. prop 설명은 각 파일 상단 주석에 있습니다.</p>
         <h3>퍼블리셔 공간</h3>
-        <p>
-          <code>src/publish/</code>는 화면을 확인하고 샘플을 만드는 공간입니다.
-        </p>
+        <p><code>src/publish/</code>는 화면을 확인하고 샘플을 만드는 공간입니다.</p>
         <ul>
-          <li>
-            <code>catalog/</code>: <code>/components</code> 페이지에 보이는
-            예시입니다. 각 예시는 원본 컴포넌트를 가져와 모양과 상태를 보여
-            줍니다.
-          </li>
-          <li>
-            <code>pages/</code>: 로그인, 대시보드, 메뉴 화면입니다. 지금
-            사이트에서 보이는 화면이 여기에 있습니다.
-          </li>
+          <li><code>catalog/</code>: <code>/components</code> 페이지에 보이는 예시입니다. 각 예시는 원본 컴포넌트를 가져와 모양과 상태를 보여 줍니다.</li>
+          <li><code>pages/</code>: 로그인, 대시보드, 메뉴 화면입니다. 지금 사이트에서 보이는 화면이 여기에 있습니다.</li>
           <li><code>mocks/</code>: 대시보드 표에 쓰는 샘플 JSON입니다.</li>
         </ul>
-        <p>
-          퍼블리싱 화면에는 서버 요청을 넣지 않습니다. 배치, 문구, 샘플
-          데이터만 다룹니다.
-        </p>
-
+        <p>퍼블리싱 화면에는 서버 요청을 넣지 않습니다. 배치, 문구, 샘플 데이터만 다룹니다.</p>
         <h3>개발자 공간</h3>
-        <p>
-          <code>src/app/</code>는 실제 개발이 시작되면 쓰는 공간입니다. 지금은
-          비어 있습니다.
-        </p>
-        <p>
-          개발이 진행되면 실제 화면은 <code>src/app/pages/</code>에 따로
-          저장합니다. 퍼블리싱 화면은 “이렇게 보여야 한다”는 기준으로 남기고,
-          실제 화면에는 API, 권한, 로딩, 오류 처리를 붙입니다.
-        </p>
-        <p>
-          실제 화면에서도 버튼이나 입력은 <code>src/components/ui/</code>의
-          원본을 그대로 사용합니다.
-        </p>
+        <p><code>src/app/</code>는 실제 개발이 시작되면 쓰는 공간입니다. 지금은 비어 있습니다.</p>
+        <p>개발이 진행되면 실제 화면은 <code>src/app/pages/</code>에 따로 저장합니다. 퍼블리싱 화면은 “이렇게 보여야 한다”는 기준으로 남기고, 실제 화면에는 API, 권한, 로딩, 오류 처리를 붙입니다.</p>
+        <p>실제 화면에서도 버튼이나 입력은 <code>src/components/ui/</code>의 원본을 그대로 사용합니다.</p>
       </section>
-
       <section id="site">
         <h2>사이트 구조</h2>
-        <p>
-          주소는 <code>src/lib/app-routes.ts</code>에서 관리합니다. 왼쪽
-          사이드바 메뉴와 연결됩니다.
-        </p>
+        <p>주소는 <code>src/lib/app-routes.ts</code>에서 관리합니다. 왼쪽 사이드바 메뉴와 연결됩니다.</p>
         <table>
           <thead>
             <tr>
@@ -509,36 +1028,23 @@ npm run build</code></pre>
             </tr>
           </tbody>
         </table>
-        <p>
-          <code>/components</code>만 한 페이지에서 스크롤하며 보고, 각 예시는
-          <code>#button</code>처럼 주소 뒤 앵커로 이동합니다. 나머지 메뉴는 각각
-          독립된 페이지입니다.
-        </p>
-        <p>
-          예전 주소 <code>/#lifecycle</code>, <code>/#button</code>으로 들어오면
-          새 주소로 바뀝니다.
-        </p>
+        <p><code>/components</code>만 한 페이지에서 스크롤하며 보고, 각 예시는 <code>#button</code>처럼 주소 뒤 앵커로 이동합니다. 나머지 메뉴는 각각 독립된 페이지입니다.</p>
+        <p>예전 주소 <code>/#lifecycle</code>, <code>/#button</code>으로 들어오면 새 주소로 바뀝니다.</p>
         <p>화면 뼈대는 다음과 같습니다.</p>
         <ol>
           <li>로그인하지 않았으면 로그인 화면만 보여 줍니다.</li>
           <li>로그인하면 사이드바, 헤더, 본문이 있는 대시보드 틀이 열립니다.</li>
-          <li>
-            <code>src/App.tsx</code>가 현재 주소를 보고 해당 페이지를 본문에
-            넣습니다.
-          </li>
+          <li><code>src/App.tsx</code>가 현재 주소를 보고 해당 페이지를 본문에 넣습니다.</li>
         </ol>
       </section>
-
       <section id="features">
         <h2>주요 기능</h2>
-
         <h3>로그인 화면</h3>
         <ul>
           <li>서울 야경 항공 사진 배경 위에 로그인 카드가 있습니다.</li>
           <li>로고와 <code>샘플데쉬보드</code> 제목은 세로로 가운데 정렬됩니다.</li>
           <li>카드 아래에 공개 샘플 아이디와 비밀번호가 적혀 있습니다.</li>
         </ul>
-
         <h3>대시보드</h3>
         <ul>
           <li>요약 카드, 기간별 차트, 문서 표가 있습니다.</li>
@@ -546,7 +1052,6 @@ npm run build</code></pre>
           <li>날짜는 <code>yyyy.MM.dd</code> 형식입니다.</li>
           <li>표는 정렬, 필터, 페이지 이동, 행 순서 변경을 보여 줍니다.</li>
         </ul>
-
         <h3>메뉴 페이지</h3>
         <p>각 메뉴는 샘플 내용으로 채워져 있습니다.</p>
         <ul>
@@ -561,7 +1066,6 @@ npm run build</code></pre>
           <li>도움말: 자주 묻는 질문</li>
           <li>검색: 메뉴 이름과 설명 검색</li>
         </ul>
-
         <h3>컴포넌트 가이드</h3>
         <p><code>/components</code>에서 Base UI 컴포넌트 예시를 볼 수 있습니다.</p>
         <ul>
@@ -570,12 +1074,11 @@ npm run build</code></pre>
           <li>아코디언, 버튼, 달력 등 개별 컴포넌트 예시</li>
           <li>예시는 화면 너비에 따라 1, 2, 3, 4, 6단으로 배열됩니다.</li>
         </ul>
-        <p>달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다.</p>
-
+        <p>달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다. 기본 로케일과 시작 요일은 <code>src/components/ui/calendar.tsx</code> 주석과 구현을 보면 됩니다.</p>
         <h3>공통 화면 기능</h3>
         <ul>
           <li>라이트, 다크, 자동 테마</li>
-          <li>컬러 토큰 변경</li>
+          <li>컬러 토큰 변경. 뉴트럴, 블루, 바이올렛, 그린, 오렌지, 로즈</li>
           <li>사이드바 접기</li>
           <li>헤더와 사이드바의 계정 메뉴</li>
           <li>프로필 수정 대화상자</li>
@@ -583,35 +1086,29 @@ npm run build</code></pre>
           <li>사이드바 README 메뉴는 이 안내 문서를 새 창으로 엽니다.</li>
         </ul>
       </section>
-
       <section id="rules">
         <h2>작업할 때 지킬 점</h2>
         <ul>
           <li>공통 모양을 바꿀 때는 <code>src/components/ui/</code>를 수정합니다.</li>
+          <li>컴포넌트 prop을 확인할 때는 해당 파일 상단 한글 주석을 봅니다.</li>
           <li>샘플 화면을 바꿀 때는 <code>src/publish/</code>를 수정합니다.</li>
           <li>실제 서비스 화면과 서버 연동은 <code>src/app/</code>에 추가합니다.</li>
           <li>퍼블리싱 화면을 실제 기능 파일로 덮어쓰지 않습니다.</li>
           <li>금액, 날짜, 달력 시작 요일처럼 이미 맞춘 표시 규칙은 유지합니다.</li>
         </ul>
-
-        <h3>실제 개발을 시작할 때</h3>
+      </section>
+      <section id="dev">
+        <h2>실제 개발을 시작할 때</h2>
         <ol>
           <li>퍼블리셔가 <code>src/publish/pages/</code>에서 화면을 확정합니다.</li>
           <li>개발자가 같은 UI를 <code>src/app/pages/</code>에 새로 저장합니다.</li>
-          <li>
-            <code>src/App.tsx</code>의 해당 주소가 <code>src/app/pages/</code>
-            화면을 보도록 바꿉니다.
-          </li>
-          <li>
-            서버 연동은 <code>src/app/api/</code>, 기능 로직은
-            <code>src/app/features/</code>에 둡니다.
-          </li>
+          <li><code>src/App.tsx</code>의 해당 주소가 <code>src/app/pages/</code> 화면을 보도록 바꿉니다.</li>
+          <li>서버 연동은 <code>src/app/api/</code>, 기능 로직은 <code>src/app/features/</code>에 둡니다.</li>
+          <li>버튼, 입력, 대화상자 같은 UI는 계속 <code>src/components/ui/</code>를 사용하고, prop은 각 파일 주석을 참고합니다.</li>
         </ol>
-        <p>
-          이렇게 나누면 디자인 확인용 화면과 실제 운영 화면이 한 파일에 섞이지
-          않습니다.
-        </p>
+        <p>이렇게 나누면 디자인 확인용 화면과 실제 운영 화면이 한 파일에 섞이지 않습니다.</p>
       </section>
+      <footer>작성 및 수정 : 박준화 (2026.12.22)</footer>
     </div>
   </body>
 </html>

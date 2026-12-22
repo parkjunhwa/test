@@ -4,6 +4,23 @@ import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
+/**
+ * 경로. 현재 페이지의 위치를 보여 줍니다.
+ *
+ * Breadcrumb
+ * - `nav` 요소입니다. `aria-label` 기본 용도로 씁니다.
+ *
+ * BreadcrumbLink
+ * - `href`: 이동할 주소.
+ * - `render`: Next 링크 등으로 바꿉니다. 예: `render={<Link href="/" />}`.
+ *
+ * BreadcrumbPage
+ * - 현재 페이지 이름입니다. 링크로 쓰지 않습니다.
+ *
+ * BreadcrumbSeparator / BreadcrumbEllipsis
+ * - 구분자와 생략 표시입니다. Separator의 children으로 아이콘을 바꿀 수 있습니다.
+ */
+
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav

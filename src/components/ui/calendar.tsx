@@ -11,6 +11,21 @@ import { ko } from "react-day-picker/locale"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
+/**
+ * 달력. 날짜를 고릅니다. 기본 로케일은 한국어입니다.
+ *
+ * - `mode`: `single` | `multiple` | `range`. 선택 방식입니다.
+ * - `selected` / `onSelect`: 선택된 날짜와 변경 핸들러.
+ * - `defaultMonth`: 처음 보여 줄 달.
+ * - `disabled`: 고를 수 없는 날짜. 함수나 날짜 조건을 넘깁니다.
+ * - `showOutsideDays`: 이전·다음 달 날짜를 보여 줄지. 기본값 true.
+ * - `captionLayout`: `label` | `dropdown` | `dropdown-months` | `dropdown-years`.
+ * - `buttonVariant`: 이전·다음 버튼 스타일. Button의 `variant`와 같습니다. 기본값 `ghost`.
+ * - `locale`: 날짜 로케일. 기본값은 한국어입니다.
+ * - `weekStartsOn`: 주의 시작 요일. 0이 일요일입니다.
+ * - `numberOfMonths`: 한 번에 보여 줄 달 수.
+ */
+
 const koCalendar: Locale = {
   ...ko,
   options: {

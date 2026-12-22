@@ -1,6 +1,24 @@
 import { cn } from "cn"
 import * as ResizablePrimitive from "react-resizable-panels"
 
+/**
+ * 크기 조절. 패널 사이 경계를 끌어 너비나 높이를 바꿉니다.
+ *
+ * ResizablePanelGroup
+ * - `orientation`: `horizontal` 또는 `vertical`.
+ * - `onLayoutChange`: 드래그 중 레이아웃이 바뀔 때 호출됩니다.
+ * - `onLayoutChanged`: 크기 조절이 끝났을 때 호출됩니다.
+ *
+ * ResizablePanel
+ * - `defaultSize`: 처음 크기. 숫자는 픽셀, 단위 없는 문자열은 퍼센트입니다. 예: `50`, `"50"`.
+ * - `minSize` / `maxSize`: 최소·최대 크기. 단위 규칙은 `defaultSize`와 같습니다.
+ * - `collapsible`: 접을 수 있게 합니다.
+ *
+ * ResizableHandle
+ * - `withHandle`: 가운데 손잡이를 보여 줍니다.
+ * - `disabled`: 끌기를 막습니다.
+ */
+
 function ResizablePanelGroup({
   className,
   ...props

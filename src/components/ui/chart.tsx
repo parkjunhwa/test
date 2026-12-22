@@ -5,6 +5,26 @@ import { cn } from "cn"
 import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
 
+/**
+ * 차트. Recharts를 테마에 맞게 감쌉니다.
+ *
+ * ChartContainer
+ * - `config`: 시리즈별 `label`, `icon`, `color` 또는 `theme`을 지정합니다. 필수입니다.
+ * - `id`: 차트 스타일 구분용 선택 값. 없으면 자동 생성합니다.
+ * - `initialDimension`: 첫 렌더 크기. 기본값 `{ width: 320, height: 200 }`.
+ * - children: `BarChart`, `LineChart` 같은 Recharts 차트입니다.
+ *
+ * ChartTooltipContent
+ * - `indicator`: `dot` | `line` | `dashed`.
+ * - `hideLabel` / `hideIndicator`: 라벨이나 표시를 숨깁니다.
+ * - `nameKey` / `labelKey`: payload에서 이름·라벨을 읽을 키.
+ *
+ * ChartLegendContent
+ * - `hideIcon`: 범례 아이콘을 숨깁니다.
+ * - `nameKey`: 항목 이름 키.
+ * - `verticalAlign`: 범례 위치.
+ */
+
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 

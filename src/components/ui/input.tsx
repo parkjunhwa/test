@@ -2,6 +2,18 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "cn"
 
+/**
+ * 입력.
+ *
+ * - `type`: `text` | `email` | `password` | `file` 등. 기본은 텍스트입니다.
+ * - `value` / `defaultValue` / `onChange`: 값과 변경 핸들러.
+ * - `placeholder`: 안내 문구.
+ * - `disabled` / `readOnly` / `required`.
+ * - `aria-invalid`: 오류 스타일.
+ * - `id`: Label의 `htmlFor`와 연결합니다.
+ * - `className`: 추가 스타일.
+ */
+
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <InputPrimitive

@@ -6,6 +6,24 @@ import { cn } from "cn"
 
 import { toggleVariants } from "@/components/ui/toggle"
 
+/**
+ * 토글 그룹. 여러 토글 중 하나 또는 여러 개를 고릅니다.
+ *
+ * ToggleGroup
+ * - `value` / `defaultValue`: 선택된 값. 다중이면 배열입니다.
+ * - `onValueChange`: 선택이 바뀔 때 호출됩니다.
+ * - `multiple`: 여러 항목을 고릅니다.
+ * - `variant`: `default` 또는 `outline`.
+ * - `size`: `default` | `sm` | `lg`.
+ * - `spacing`: 항목 간격. 기본값 2. 0이면 버튼이 붙습니다.
+ * - `orientation`: `horizontal`(기본) 또는 `vertical`.
+ * - `disabled`.
+ *
+ * ToggleGroupItem
+ * - `value`: 항목 값. 필수입니다.
+ * - 그룹의 `variant`, `size`를 따릅니다.
+ */
+
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number

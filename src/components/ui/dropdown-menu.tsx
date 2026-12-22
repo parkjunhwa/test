@@ -5,6 +5,31 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon, CheckIcon } from "lucide-react"
 
+/**
+ * 드롭다운 메뉴. 버튼을 누르면 메뉴가 열립니다.
+ *
+ * DropdownMenu
+ * - `open` / `defaultOpen` / `onOpenChange`: 열림 상태.
+ * - `modal`: 메뉴가 열린 동안 바깥 조작을 막을지.
+ *
+ * DropdownMenuTrigger
+ * - 메뉴를 여는 요소입니다. `render={<Button />}`를 자주 씁니다.
+ *
+ * DropdownMenuContent
+ * - `side`: `top` | `bottom` | `left` | `right` | `inline-start` | `inline-end`. 기본값 `bottom`.
+ * - `align`: `start` | `center` | `end`. 기본값 `start`.
+ * - `sideOffset` / `alignOffset`: 트리거와의 간격.
+ *
+ * DropdownMenuItem
+ * - `inset`: 들여쓰기. `variant`: `default` | `destructive`. `disabled`.
+ *
+ * DropdownMenuCheckboxItem / DropdownMenuRadioItem
+ * - 체크·라디오 항목입니다. `checked`, `value`를 씁니다.
+ *
+ * DropdownMenuSub
+ * - 하위 메뉴입니다.
+ */
+
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }

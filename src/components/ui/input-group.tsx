@@ -6,6 +6,24 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 
+/**
+ * 입력 그룹. 입력 앞뒤에 아이콘이나 버튼을 붙입니다.
+ *
+ * InputGroup
+ * - 입력과 Addon을 감싸는 상자입니다.
+ *
+ * InputGroupAddon
+ * - `align`: `inline-start` | `inline-end` | `block-start` | `block-end`. 기본값 `inline-start`.
+ *
+ * InputGroupButton
+ * - `size`: `xs` | `sm` | `icon-xs` | `icon-sm`. 기본값 `xs`.
+ * - `variant`: Button과 같습니다. 기본값 `ghost`.
+ * - `type`: `button` | `submit` | `reset`. 기본값 `button`.
+ *
+ * InputGroupInput / InputGroupTextarea / InputGroupText
+ * - 그룹 안의 입력, 여러 줄 입력, 읽기 전용 텍스트입니다.
+ */
+
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

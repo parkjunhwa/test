@@ -23,6 +23,38 @@ import {
 } from "@/components/ui/tooltip"
 import { PanelLeftIcon } from "lucide-react"
 
+/**
+ * 사이드바. 앱 옆 탐색 메뉴입니다. SidebarProvider 안에서 사용합니다.
+ *
+ * SidebarProvider
+ * - `defaultOpen`: 처음 펼침 여부. 기본값 true.
+ * - `open` / `onOpenChange`: 펼침 상태를 바깥에서 제어합니다.
+ *
+ * Sidebar
+ * - `side`: `left`(기본) 또는 `right`.
+ * - `variant`: `sidebar` | `floating` | `inset`.
+ * - `collapsible`: `offcanvas` | `icon` | `none`. 기본값 `offcanvas`.
+ *
+ * SidebarTrigger / SidebarRail
+ * - 열고 닫는 버튼과 가장자리 레일입니다.
+ *
+ * SidebarMenuButton
+ * - `isActive`: 현재 메뉴.
+ * - `tooltip`: 아이콘만 보일 때 툴팁. 문자열 또는 TooltipContent prop.
+ * - `variant`: `default` | `outline`.
+ * - `size`: `default` | `sm` | `lg`.
+ * - `render`: 링크로 바꿉니다.
+ *
+ * SidebarMenuAction
+ * - `showOnHover`: 마우스를 올렸을 때만 보여 줍니다.
+ *
+ * SidebarMenuSubButton
+ * - `size`: `sm` | `md`. `isActive`.
+ *
+ * useSidebar
+ * - `state`, `open`, `toggleSidebar`, `isMobile`을 읽습니다.
+ */
+
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "16rem"

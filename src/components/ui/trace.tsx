@@ -8,6 +8,22 @@ import {
 } from "@/components/ui/collapsible"
 import { ChevronRightIcon } from "lucide-react"
 
+/**
+ * 트레이스. 작업 단계나 로그 줄을 보여 줍니다.
+ *
+ * Trace
+ * - 여러 TraceLine을 세로로 쌓습니다.
+ *
+ * TraceLine
+ * - `status`: `running` | `error` | `pending`. 없으면 기본 상태입니다.
+ *
+ * TraceCollapsible
+ * - `open` / `onOpenChange`: 제어할 때 둘 다 넘깁니다. 비제어이면 `open`을 생략합니다.
+ *
+ * TraceTitle / TraceContent / TraceIcon
+ * - 한 줄의 제목, 펼친 내용, 아이콘입니다.
+ */
+
 function Trace({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

@@ -3,6 +3,18 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cn } from "cn"
 
+/**
+ * 스위치. 켜짐/꺼짐을 바꿉니다.
+ *
+ * - `checked` / `defaultChecked`: 켜짐 상태. 제어하려면 `checked`와 `onCheckedChange`를 함께 씁니다.
+ * - `onCheckedChange`: 상태가 바뀔 때 호출됩니다. 첫 인자는 boolean입니다.
+ * - `size`: `default` 또는 `sm`.
+ * - `disabled` / `readOnly` / `required`.
+ * - `name` / `value`: 폼 제출 값.
+ * - `id`: Label의 `htmlFor`와 연결합니다.
+ * - `aria-invalid`: 오류 스타일.
+ */
+
 function Switch({
   className,
   size = "default",

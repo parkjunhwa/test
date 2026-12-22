@@ -5,6 +5,29 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
+/**
+ * 코드 블록. 코드를 보여 주고 복사합니다.
+ *
+ * CodeBlock
+ * - `variant`: `default` 또는 `destructive`.
+ * - `size`: `default` 또는 `sm`.
+ *
+ * CodeBlockContent
+ * - `wrap`: true이면 긴 줄을 바꿉니다.
+ * - `lineNumbers`: 줄 번호를 보여 줍니다.
+ * - `startLine`: 줄 번호 시작 값. 기본값 1.
+ *
+ * CodeBlockCopyButton
+ * - `value`: 복사할 문자열. 필수입니다.
+ * - Button과 같은 `variant`, `size`를 받습니다. 기본값은 `ghost`, `icon-xs`입니다.
+ *
+ * CodeBlockLine
+ * - `variant`: `default` | `added` | `removed` | `highlighted`.
+ *
+ * CodeBlockHeader / CodeBlockTitle / CodeBlockActions / CodeBlockFooter
+ * - 제목, 복사 버튼 자리, 바닥글입니다.
+ */
+
 const codeBlockVariants = cva(
   "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
   {

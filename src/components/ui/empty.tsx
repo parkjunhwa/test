@@ -1,6 +1,19 @@
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+/**
+ * 빈 상태. 데이터가 없을 때 안내를 보여 줍니다.
+ *
+ * Empty
+ * - 가운데 정렬 상자입니다. `className`으로 높이를 줄 수 있습니다.
+ *
+ * EmptyMedia
+ * - `variant`: `default` 또는 `icon`. `icon`은 작은 아이콘 배경을 그립니다.
+ *
+ * EmptyHeader / EmptyTitle / EmptyDescription / EmptyContent
+ * - 제목, 설명, 아래 버튼 영역입니다.
+ */
+
 function Empty({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

@@ -2,6 +2,19 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { cn } from "cn"
 import { CheckIcon, MinusIcon } from "lucide-react"
 
+/**
+ * 체크박스.
+ *
+ * - `checked` / `defaultChecked`: 선택 상태. 제어하려면 `checked`와 `onCheckedChange`를 함께 씁니다.
+ * - `onCheckedChange`: 선택 상태가 바뀔 때 호출됩니다. 첫 인자는 boolean입니다.
+ * - `indeterminate`: 일부만 선택된 상태로 보여 줍니다.
+ * - `disabled`: 선택을 막습니다.
+ * - `required`: 폼에서 필수입니다.
+ * - `name` / `value`: 폼 제출 값.
+ * - `id`: Label의 `htmlFor`와 연결합니다.
+ * - `aria-invalid`: 오류 스타일을 켭니다.
+ */
+
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root

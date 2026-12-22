@@ -22,6 +22,28 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { CheckIcon } from "lucide-react"
 
+/**
+ * 메뉴바. 화면 위쪽의 가로 메뉴입니다.
+ *
+ * Menubar
+ * - 메뉴들을 가로로 배치합니다.
+ *
+ * MenubarMenu
+ * - 하나의 메뉴입니다. Trigger와 Content를 넣습니다.
+ *
+ * MenubarTrigger
+ * - 메뉴 이름 버튼입니다.
+ *
+ * MenubarContent
+ * - 펼쳐지는 메뉴 상자입니다. DropdownMenuContent와 비슷한 위치 prop을 받습니다.
+ *
+ * MenubarItem
+ * - `inset`: 들여쓰기. `disabled`: 선택 막기.
+ *
+ * MenubarCheckboxItem / MenubarRadioItem / MenubarSub
+ * - 체크, 라디오, 하위 메뉴입니다.
+ */
+
 function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   return (
     <MenubarPrimitive

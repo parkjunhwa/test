@@ -2,6 +2,23 @@ import * as React from "react"
 import { cn } from "cn"
 import { ChevronDownIcon } from "lucide-react"
 
+/**
+ * 기본 선택. 브라우저 기본 select를 스타일링합니다.
+ *
+ * NativeSelect
+ * - `size`: `default` 또는 `sm`.
+ * - `value` / `defaultValue` / `onChange`.
+ * - `disabled` / `required` / `name`.
+ * - `aria-invalid`: 오류 스타일.
+ * - HTML `size` 속성은 쓰지 않습니다. 높이 조절은 이 컴포넌트의 `size`를 씁니다.
+ *
+ * NativeSelectOption
+ * - `value`, `disabled`. children이 보이는 글자입니다.
+ *
+ * NativeSelectOptGroup
+ * - `label`: 그룹 이름.
+ */
+
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
   size?: "sm" | "default"
 }

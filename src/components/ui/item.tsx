@@ -6,6 +6,21 @@ import { cn } from "cn"
 
 import { Separator } from "@/components/ui/separator"
 
+/**
+ * 항목. 목록의 한 줄을 아이콘, 제목, 설명, 작업과 함께 보여 줍니다.
+ *
+ * Item
+ * - `variant`: `default` | `outline` | `muted`.
+ * - `size`: `default` | `sm` | `xs`.
+ * - `render`: 링크 등으로 바꿉니다. 예: `render={<a href="/" />}`.
+ *
+ * ItemMedia
+ * - `variant`: `default` | `icon` | `image`.
+ *
+ * ItemGroup / ItemSeparator / ItemContent / ItemTitle / ItemDescription / ItemActions / ItemHeader / ItemFooter
+ * - 목록 묶음과 항목 안의 영역입니다.
+ */
+
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

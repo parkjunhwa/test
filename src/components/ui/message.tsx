@@ -1,6 +1,19 @@
 import * as React from "react"
 import { cn } from "cn"
 
+/**
+ * 메시지. 대화 한 줄을 아바타와 말풍선으로 배치합니다.
+ *
+ * Message
+ * - `align`: `start`(받은 메시지) 또는 `end`(보낸 메시지). 기본값 `start`.
+ *
+ * MessageGroup
+ * - 여러 메시지를 세로로 묶습니다.
+ *
+ * MessageAvatar / MessageContent / MessageHeader / MessageFooter
+ * - 아바타, 본문, 이름·시간, 아래 상태 영역입니다.
+ */
+
 function MessageGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

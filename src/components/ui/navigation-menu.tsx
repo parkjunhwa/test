@@ -3,6 +3,27 @@ import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import { ChevronDownIcon } from "lucide-react"
 
+/**
+ * 내비게이션 메뉴. 사이트 상단 메뉴와 펼침 패널입니다.
+ *
+ * NavigationMenu
+ * - `align`: 패널 정렬. `start` | `center` | `end`. 기본값 `start`.
+ * - `value` / `defaultValue` / `onValueChange`: 열린 항목.
+ *
+ * NavigationMenuList / NavigationMenuItem
+ * - 메뉴 목록과 한 항목입니다.
+ *
+ * NavigationMenuTrigger
+ * - 패널을 여는 버튼입니다.
+ *
+ * NavigationMenuContent
+ * - 펼쳐지는 패널입니다.
+ *
+ * NavigationMenuLink
+ * - 링크 항목입니다. `render={<Link href="/" />}`로 라우터 링크를 연결합니다.
+ * - `active`: 현재 페이지 표시.
+ */
+
 function NavigationMenu({
   align = "start",
   className,

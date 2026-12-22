@@ -3,6 +3,14 @@
 import * as React from "react"
 import { cn } from "cn"
 
+/**
+ * 레이블. 입력과 연결되는 이름표입니다.
+ *
+ * - `htmlFor`: 연결할 입력의 `id`.
+ * - `className`: 추가 스타일.
+ * - 비활성 입력 옆에 두면 흐리게 보입니다. `peer-disabled` 스타일이 적용됩니다.
+ */
+
 function Label({ className, ...props }: React.ComponentProps<"label">) {
   return (
     <label

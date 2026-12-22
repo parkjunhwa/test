@@ -1,6 +1,24 @@
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 import { cn } from "cn"
 
+/**
+ * 호버 카드. 마우스를 올리면 미리보기를 보여 줍니다. Base UI Preview Card입니다.
+ *
+ * HoverCard
+ * - `open` / `defaultOpen` / `onOpenChange`: 열림 상태.
+ *
+ * HoverCardTrigger
+ * - `delay`: 열리기까지 대기 시간(ms).
+ * - `closeDelay`: 닫히기까지 대기 시간(ms).
+ * - `render`: 트리거 요소를 바꿉니다.
+ *
+ * HoverCardContent
+ * - `side`: 기본값 `bottom`.
+ * - `align`: 기본값 `center`.
+ * - `sideOffset`: 기본값 4.
+ * - `alignOffset`: 기본값 4.
+ */
+
 function HoverCard({ ...props }: PreviewCardPrimitive.Root.Props) {
   return <PreviewCardPrimitive.Root data-slot="hover-card" {...props} />
 }

@@ -3,6 +3,21 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "cn"
 
+/**
+ * 진행률. 작업이 얼마나 진행됐는지 막대로 보여 줍니다.
+ *
+ * Progress
+ * - `value`: 현재 값. `null`이면 진행 중(indeterminate) 애니메이션이 나옵니다.
+ * - `min` / `max`: 범위. 기본값은 보통 0과 100입니다.
+ * - children으로 ProgressLabel, ProgressValue를 넣을 수 있습니다.
+ *
+ * ProgressLabel / ProgressValue
+ * - 이름과 숫자 표시입니다.
+ *
+ * ProgressTrack / ProgressIndicator
+ * - 기본 Progress가 이미 트랙과 표시줄을 그립니다. 직접 조합할 때만 씁니다.
+ */
+
 function Progress({
   className,
   children,

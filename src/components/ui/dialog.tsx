@@ -7,6 +7,29 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
+/**
+ * 대화상자. 현재 화면 위에 내용을 띄웁니다.
+ *
+ * Dialog
+ * - `open` / `defaultOpen`: 열림 상태. 제어하려면 `open`과 `onOpenChange`를 함께 씁니다.
+ * - `onOpenChange`: 열림 상태가 바뀔 때 호출됩니다.
+ * - `modal`: `true`(기본)이면 뒤를 막고, `false`이면 비모달, `'trap-focus'`이면 포커스만 가둡니다.
+ * - `disablePointerDismissal`: true이면 바깥을 눌러도 닫히지 않습니다.
+ *
+ * DialogTrigger / DialogClose
+ * - 열기·닫기 요소입니다. 버튼을 쓰려면 `render={<Button />}`를 지정합니다.
+ *
+ * DialogContent
+ * - `showCloseButton`: 오른쪽 위 닫기 버튼. 기본값 true.
+ * - 모달이 아니면 배경 오버레이를 그리지 않습니다.
+ *
+ * DialogFooter
+ * - `showCloseButton`: 바닥글에 닫기 버튼을 넣을지. 기본값 false.
+ *
+ * DialogTitle / DialogDescription
+ * - 접근성을 위해 제목은 넣는 것이 좋습니다.
+ */
+
 const DialogModalContext = React.createContext<
   NonNullable<DialogPrimitive.Root.Props["modal"]>
 >(true)

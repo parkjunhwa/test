@@ -9,6 +9,25 @@ import useEmblaCarousel, {
 import { Button } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
+/**
+ * 캐러셀. 여러 장을 넘겨 봅니다.
+ *
+ * Carousel
+ * - `orientation`: `horizontal`(기본) 또는 `vertical`.
+ * - `opts`: Embla 옵션. 예: `{ loop: true, align: "start" }`.
+ * - `plugins`: Embla 플러그인 배열.
+ * - `setApi`: 캐러셀 API를 받아 바깥에서 제어할 때 씁니다.
+ *
+ * CarouselContent / CarouselItem
+ * - Content는 트랙, Item은 한 장입니다.
+ *
+ * CarouselPrevious / CarouselNext
+ * - 이전·다음 버튼입니다. Button prop을 받습니다.
+ *
+ * useCarousel
+ * - Carousel 안에서 `scrollPrev`, `scrollNext`, `canScrollPrev`, `canScrollNext`를 꺼냅니다.
+ */
+
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
 type CarouselOptions = UseCarouselParameters[0]

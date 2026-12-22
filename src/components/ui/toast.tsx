@@ -5,6 +5,22 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
+/**
+ * 토스트. Base UI 토스트로 짧은 알림을 띄웁니다.
+ *
+ * Toaster
+ * - 앱에 한 번 넣습니다.
+ * - `toastManager`: 다른 매니저를 쓸 때 지정합니다. 기본값은 파일의 `toast`입니다.
+ * - `timeout`: 자동으로 닫히기까지 시간(ms). 기본값 5000. `0`이면 자동으로 닫히지 않습니다.
+ * - `limit`: 동시에 보여 줄 최대 개수. 기본값 3. 넘치면 오래된 항목에 `data-limited`가 붙습니다.
+ *
+ * toast.add
+ * - `title`, `description`, `type`(`success` | `error` 등), `actionProps`를 넘깁니다.
+ *
+ * ToastProvider / ToastViewport / Toast / ToastTitle / ToastDescription / ToastAction / ToastClose
+ * - 직접 토스트 UI를 그릴 때 씁니다. 보통은 Toaster와 toast.add만 사용합니다.
+ */
+
 const toast = ToastPrimitive.createToastManager()
 
 function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {

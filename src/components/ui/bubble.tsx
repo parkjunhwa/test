@@ -4,6 +4,21 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+/**
+ * 말풍선. 대화 메시지를 보여 줍니다.
+ *
+ * Bubble
+ * - `variant`: `default` | `secondary` | `muted` | `tinted` | `outline` | `ghost` | `destructive`.
+ * - `align`: `start`(받은 메시지) 또는 `end`(보낸 메시지).
+ *
+ * BubbleReactions
+ * - `side`: `top` 또는 `bottom`.
+ * - `align`: `start` 또는 `end`.
+ *
+ * BubbleGroup
+ * - 여러 말풍선을 세로로 묶습니다.
+ */
+
 function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

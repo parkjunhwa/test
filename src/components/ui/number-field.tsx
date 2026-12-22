@@ -2,6 +2,25 @@ import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field
 import { cn } from "cn"
 import { MinusIcon, PlusIcon } from "lucide-react"
 
+/**
+ * 숫자 입력. 더하기·빼기와 함께 숫자를 다룹니다.
+ *
+ * NumberField
+ * - `value` / `defaultValue` / `onValueChange`.
+ * - `min` / `max` / `step`.
+ * - `disabled` / `readOnly` / `required`.
+ * - `format`: `Intl.NumberFormat` 옵션. 예: `{ style: "currency", currency: "KRW" }`.
+ *
+ * NumberFieldInput
+ * - 실제 입력창입니다.
+ *
+ * NumberFieldIncrement / NumberFieldDecrement
+ * - 증가·감소 버튼입니다.
+ *
+ * NumberFieldScrubArea
+ * - 레이블을 끌어 값을 바꿉니다. `direction`, `pixelSensitivity`를 받을 수 있습니다.
+ */
+
 function NumberField({ className, ...props }: NumberFieldPrimitive.Root.Props) {
   return (
     <NumberFieldPrimitive.Root

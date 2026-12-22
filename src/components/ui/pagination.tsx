@@ -4,6 +4,24 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
+/**
+ * 페이지네이션. 목록의 페이지를 이동합니다.
+ *
+ * Pagination
+ * - `nav` 요소입니다.
+ *
+ * PaginationLink
+ * - `href`: 이동할 주소.
+ * - `isActive`: 현재 페이지이면 true. outline 스타일이 적용됩니다.
+ * - `size`: Button 크기. 기본값 `icon`.
+ *
+ * PaginationPrevious / PaginationNext
+ * - `text`: 버튼 글자. 기본값은 이전·다음입니다.
+ *
+ * PaginationEllipsis
+ * - 생략된 페이지 표시입니다.
+ */
+
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav

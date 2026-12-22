@@ -1,6 +1,25 @@
 import * as React from "react"
 import { cn } from "cn"
 
+/**
+ * 표.
+ *
+ * Table
+ * - 가로로 넘치면 바깥 상자가 스크롤됩니다.
+ *
+ * TableHeader / TableBody / TableFooter
+ * - thead, tbody, tfoot입니다.
+ *
+ * TableRow
+ * - 한 줄입니다. `data-state="selected"`로 선택 줄을 표시할 수 있습니다.
+ *
+ * TableHead / TableCell
+ * - 머리 칸과 본문 칸입니다.
+ *
+ * TableCaption
+ * - 표 설명입니다.
+ */
+
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div

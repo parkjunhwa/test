@@ -2,6 +2,23 @@ import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { Form as FormPrimitive } from "@base-ui/react/form"
 import { cn } from "cn"
 
+/**
+ * 폼. Base UI Form과 Field로 검증과 제출을 다룹니다.
+ *
+ * Form
+ * - `onSubmit`: 제출 핸들러.
+ * - `errors`: 서버 오류를 필드 이름별로 넘깁니다.
+ *
+ * FormField
+ * - `name`: 필드 이름. 필수에 가깝습니다.
+ * - `disabled`: 필드를 비활성화합니다.
+ * - `validate`: 사용자 검증 함수.
+ * - `validationMode`: `onSubmit` | `onBlur` | `onChange`.
+ *
+ * FormFieldLabel / FormFieldControl / FormFieldDescription / FormFieldError
+ * - 레이블, 입력, 설명, 오류 메시지입니다. Control은 실제 입력 요소를 감쌉니다.
+ */
+
 function Form({ className, ...props }: FormPrimitive.Props) {
   return (
     <FormPrimitive

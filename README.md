@@ -1,117 +1,49 @@
 # 샘플데쉬보드
 
-처음 이 저장소를 받은 개발자가 폴더 구조, 화면 구성, 기능을 파악할 수 있도록 정리한 안내입니다.
+이 문서는 저장소를 처음 받은 개발자가 프로젝트를 확인하고, 로컬에서 실행한 뒤, 화면과 컴포넌트를 찾아가며 작업을 시작할 수 있도록 정리한 매뉴얼입니다.
 
-같은 내용을 브라우저에서 바로 보려면 `readme.html`을 엽니다. 이 파일은 React나 개발 서버 없이 로컬에서 열 수 있고, 사이트가 실행 중이면 `/readme.html` 주소로도 볼 수 있습니다. 사이드바의 README 메뉴를 누르면 새 창으로 열립니다.
+같은 내용을 브라우저에서 보려면 `readme.html`을 엽니다. 이 파일은 개발 서버 없이 로컬에서 열 수 있고, 사이트가 실행 중이면 `/readme.html`로도 볼 수 있습니다. 사이드바의 README 메뉴를 누르면 새 창으로 열립니다.
 
-이 프로젝트는 실제 서비스가 아니라, 퍼블리셔와 개발자가 함께 쓰기 위한 **샘플 대시보드**입니다. 화면과 데이터는 확인용이며, 로그인도 브라우저 세션으로만 동작합니다.
+이 프로젝트는 퍼블리셔와 개발자가 함께 쓰기 위한 **샘플 대시보드**입니다. 화면과 데이터는 확인용이며, 로그인은 브라우저 세션으로 동작합니다.
 
-## 기술 구성
+## 처음 확인할 순서
 
-- Vite + React 19 + TypeScript
-- Tailwind CSS v4
-- shadcn/ui, Base UI (`@base-ui/react`)
-- 아이콘: Lucide
-
-경로 별칭 `@/`는 `src/`를 가리킵니다.
-
-```tsx
-import { Button } from "@/components/ui/button"
-```
-
-## React, shadcn, Base UI의 관계
-
-React가 화면을 그리는 기반이고, Base UI가 동작과 접근성을 맡고, shadcn이 그 위에 이 프로젝트용 스타일과 조합을 입힌 구조입니다.
-
-| 층 | 역할 | 이 프로젝트에서 |
-| --- | --- | --- |
-| **React** | 컴포넌트, 상태, 렌더링 | `react` 19 |
-| **Base UI** | 버튼, 대화상자, 선택 같은 동작 | `@base-ui/react` |
-| **shadcn/ui** | Base UI를 감싼 디자인된 컴포넌트 소스 | `src/components/ui` |
-
-화면 코드는 shadcn이 만들어 둔 `@/components/ui/...`를 씁니다.
-
-### React
-
-React는 UI를 컴포넌트로 나누고, 상태가 바뀌면 화면을 다시 그리는 라이브러리입니다. 로그인, 사이드바, 카탈로그 예제가 모두 React 컴포넌트입니다.
-
-React만으로는 대화상자의 포커스 가두기, 키보드 이동, `aria-*` 같은 복잡한 동작을 매번 직접 만들어야 합니다. 그 부분을 Base UI가 담당합니다.
-
-### Base UI
-
-Base UI(`@base-ui/react`)는 헤드리스 React 컴포넌트입니다. 열기/닫기, 키보드, 포커스, 접근성 속성은 제공하고, 색·간격·둥근 모서리 같은 모양은 거의 주지 않습니다.
-
-예를 들어 대화상자의 실제 엔진은 여기입니다.
-
-```tsx
-import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
-}
-```
-
-예전 shadcn은 이 자리에 Radix UI를 많이 썼습니다. 이 프로젝트는 `components.json`의 `"style": "base-nova"`처럼 Base UI 기반 shadcn입니다.
-
-### shadcn/ui
-
-shadcn은 CLI로 컴포넌트 소스 코드를 프로젝트 안에 복사해 두고, 그 파일을 고쳐 쓰는 방식입니다.
-
-그래서 버튼 파일은 Base UI 버튼에 Tailwind 스타일을 입힌 래퍼입니다.
-
-```tsx
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
-
-function Button({ className, variant = "default", size = "default", ...props }) {
-  return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  )
-}
-```
-
-카탈로그 예제는 이 래퍼를 가져옵니다.
-
-```tsx
-import {
-  Dialog,
-  DialogContent,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-```
-
-정리하면, 예제 화면 → shadcn 컴포넌트(`src/components/ui`) → Base UI 프리미티브 → React 순으로 호출됩니다.
-
-### 이 프로젝트에서의 실제 흐름
-
-1. `npx shadcn add dialog`처럼 추가하면 `src/components/ui/dialog.tsx`가 생깁니다.
-2. 그 파일은 `@base-ui/react/dialog`를 가져와 스타일과 `DialogHeader`, `DialogFooter` 같은 조합을 붙입니다.
-3. 퍼블리싱 예제와 페이지는 `@/components/ui/dialog`만 import합니다.
-4. 모양을 바꾸고 싶으면 프로젝트 안의 shadcn 파일을 수정합니다.
-
-캐러셀은 `embla-carousel-react`, 달력은 `react-day-picker`, 차트는 `recharts`를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.
-
-퍼블리셔가 샘플 화면을 만들 때는 `@/components/ui`의 props와 조합만 조정하면 되고, 개발자가 실제 기능을 붙일 때도 같은 원본 컴포넌트를 재사용하면 됩니다.
+1. 아래 [실행 방법](#실행 방법)대로 개발 서버를 켭니다.
+2. [로그인](#로그인) 계정으로 들어갑니다.
+3. 대시보드와 왼쪽 메뉴 화면을 둘러봅니다.
+4. `/components`에서 컴포넌트 예시를 봅니다.
+5. 쓰고 싶은 컴포넌트는 `src/components/ui/` 파일 상단의 한글 주석에서 prop을 확인합니다.
+6. 샘플 화면은 `src/publish/`, 실제 개발은 `src/app/`에서 작업합니다.
 
 ## 실행 방법
+
+Node.js와 npm이 필요합니다.
 
 ```bash
 npm install
 npm run dev
 ```
 
-브라우저에서 개발 서버 주소를 엽니다. 기본 확인 주소는 `http://127.0.0.1:5174/`입니다.
+브라우저에서 개발 서버 주소를 엽니다. 기본 주소는 `http://localhost:5173/`입니다.
 
 기타 명령:
 
 ```bash
 npm run typecheck
 npm run lint
+npm run format
 npm run build
+npm run preview
 ```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run typecheck` | TypeScript 검사 |
+| `npm run lint` | ESLint 검사 |
+| `npm run format` | Prettier로 코드 정리 |
+| `npm run build` | 타입 검사 후 배포용 빌드 |
+| `npm run preview` | 빌드 결과 미리보기 |
 
 ## 로그인
 
@@ -122,7 +54,348 @@ npm run build
 - 아이디: `admin@comeprima.co.kr`
 - 비밀번호: `sample`
 
-로그인 상태는 `sessionStorage`의 `sample-dashboard-session`에 저장됩니다. 헤더 계정 메뉴와 사이드바 계정 메뉴의 로그아웃을 누르면 다시 로그인 화면으로 이동합니다. 로그인하지 않은 상태로 다른 주소에 들어가면 로그인 화면으로 돌아갑니다.
+로그인 상태는 `sessionStorage`의 `sample-dashboard-session`에 저장됩니다. 계정 정보는 `src/lib/session.ts`에 있습니다. 헤더와 사이드바의 계정 메뉴에서 로그아웃하면 다시 로그인 화면으로 이동합니다. 로그인하지 않은 상태로 다른 주소에 들어가면 로그인 화면으로 돌아갑니다.
+
+## 어디를 보면 되나
+
+| 알고 싶은 것 | 볼 곳 |
+| --- | --- |
+| 화면이 어떻게 보이는지 | 실행 중인 사이트, `/components` |
+| 컴포넌트 prop과 기본값 | `src/components/ui/*.tsx` 상단 한글 주석 |
+| 컴포넌트 사용 예시 | `src/publish/catalog/*-example.tsx`, `/components#버튼이름` |
+| 페이지 주소 | `src/lib/app-routes.ts` |
+| 로그인 처리 | `src/lib/session.ts`, `src/publish/pages/login-page.tsx` |
+| 화면 뼈대 | `src/App.tsx`, `src/components/layout/` |
+| 색과 테마 | `src/styles/index.css`, `src/lib/color-tokens.ts` |
+| 경로 별칭 | `@/`는 `src/`를 가리킵니다. 설정은 `vite.config.ts`, `tsconfig.app.json` |
+
+```tsx
+import { Button } from "@/components/ui/button"
+```
+
+## 컴포넌트 prop은 파일 주석을 보면 됩니다
+
+`src/components/ui/`의 각 파일은 import 바로 아래에 한글 주석이 있습니다. 그 컴포넌트가 하는 일, 주요 prop, 기본값, 하위 컴포넌트 사용법이 적혀 있습니다. 화면에서 모양을 확인한 뒤에는 해당 파일 주석을 보고 prop을 넣으면 됩니다.
+
+찾는 방법:
+
+1. `/components`에서 예시를 확인합니다. 주소는 `/components#button`처럼 컴포넌트 이름을 붙입니다.
+2. 같은 이름의 파일을 엽니다. 예: 버튼은 `src/components/ui/button.tsx`
+3. 파일 맨 위 주석에서 prop 이름과 기본값을 확인합니다.
+4. 예시 코드는 `src/publish/catalog/button-example.tsx`처럼 `*-example.tsx`를 참고합니다.
+
+### 예: 버튼
+
+파일: `src/components/ui/button.tsx`
+
+```tsx
+/**
+ * 버튼.
+ *
+ * - `variant`: `default` | `outline` | `secondary` | `ghost` | `destructive` | `link`. 기본값 `default`.
+ * - `size`: `default` | `xs` | `sm` | `lg` | `icon` | `icon-xs` | `icon-sm` | `icon-lg`. 기본값 `default`.
+ * - `disabled`: true이면 클릭과 포커스를 막습니다.
+ * - `render`: 다른 요소로 바꿉니다. 예: `render={<a href="/" />}`.
+ * - `nativeButton`: `render`가 버튼이 아닐 때 false로 둡니다.
+ * - `className`: 추가 스타일.
+ * - `type`: 폼 안에서는 `button` 또는 `submit`을 지정합니다.
+ */
+```
+
+주석에 나온 값을 그대로 씁니다.
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+<Button variant="outline" size="sm">저장</Button>
+<Button variant="ghost" size="icon" aria-label="검색" />
+```
+
+화면 예시는 `/components#button`에서 볼 수 있습니다.
+
+### 예: 대화상자
+
+파일: `src/components/ui/dialog.tsx`
+
+```tsx
+/**
+ * 대화상자. 현재 화면 위에 내용을 띄웁니다.
+ *
+ * Dialog
+ * - `open` / `defaultOpen`: 열림 상태. 제어하려면 `open`과 `onOpenChange`를 함께 씁니다.
+ * - `onOpenChange`: 열림 상태가 바뀔 때 호출됩니다.
+ * - `modal`: `true`(기본)이면 뒤를 막고, `false`이면 비모달, `'trap-focus'`이면 포커스만 가둡니다.
+ * - `disablePointerDismissal`: true이면 바깥을 눌러도 닫히지 않습니다.
+ *
+ * DialogTrigger / DialogClose
+ * - 열기·닫기 요소입니다. 버튼을 쓰려면 `render={<Button />}`를 지정합니다.
+ *
+ * DialogContent
+ * - `showCloseButton`: 오른쪽 위 닫기 버튼. 기본값 true.
+ * - 모달이 아니면 배경 오버레이를 그리지 않습니다.
+ *
+ * DialogFooter
+ * - `showCloseButton`: 바닥글에 닫기 버튼을 넣을지. 기본값 false.
+ *
+ * DialogTitle / DialogDescription
+ * - 접근성을 위해 제목은 넣는 것이 좋습니다.
+ */
+```
+
+주석을 보고 아래처럼 조합합니다.
+
+```tsx
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+
+<Dialog>
+  <DialogTrigger render={<Button variant="outline" />}>열기</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>저장할까요?</DialogTitle>
+      <DialogDescription>변경 내용을 저장합니다.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter showCloseButton>닫기</DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+화면 예시는 `/components#dialog`에서 볼 수 있습니다.
+
+### 예: 선택
+
+파일: `src/components/ui/select.tsx`
+
+```tsx
+/**
+ * 선택. 목록에서 값을 고릅니다.
+ *
+ * Select
+ * - `items`: `{ label, value }` 목록. placeholder 항목은 `value: null`을 씁니다.
+ * - `value` / `defaultValue` / `onValueChange`.
+ * - `multiple`: 여러 값을 고릅니다.
+ * - `disabled` / `required` / `name`.
+ *
+ * SelectTrigger
+ * - `size`: `default` 또는 `sm`.
+ * - children으로 SelectValue를 넣습니다.
+ *
+ * SelectValue
+ * - 선택된 값의 글자를 보여 줍니다. `placeholder`를 받을 수 있습니다.
+ *
+ * SelectContent
+ * - `side`: 기본값 `bottom`.
+ * - `align`: 기본값 `center`.
+ * - `alignItemWithTrigger`: 선택 항목을 트리거에 맞춥니다. 기본값 true.
+ *
+ * SelectItem
+ * - `value`: 항목 값. `disabled`로 선택을 막을 수 있습니다.
+ *
+ * SelectGroup / SelectLabel / SelectSeparator
+ * - 그룹, 그룹 이름, 구분선입니다.
+ */
+```
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+<Select
+  items={[
+    { label: "선택하세요", value: null },
+    { label: "서울", value: "seoul" },
+    { label: "부산", value: "busan" },
+  ]}
+  defaultValue="seoul"
+>
+  <SelectTrigger size="sm">
+    <SelectValue placeholder="지역" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="seoul">서울</SelectItem>
+    <SelectItem value="busan">부산</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+화면 예시는 `/components#select`에서 볼 수 있습니다.
+
+### 예: 사이드바
+
+파일: `src/components/ui/sidebar.tsx`
+
+```tsx
+/**
+ * 사이드바. 앱 옆 탐색 메뉴입니다. SidebarProvider 안에서 사용합니다.
+ *
+ * SidebarProvider
+ * - `defaultOpen`: 처음 펼침 여부. 기본값 true.
+ * - `open` / `onOpenChange`: 펼침 상태를 바깥에서 제어합니다.
+ *
+ * Sidebar
+ * - `side`: `left`(기본) 또는 `right`.
+ * - `variant`: `sidebar` | `floating` | `inset`.
+ * - `collapsible`: `offcanvas` | `icon` | `none`. 기본값 `offcanvas`.
+ *
+ * SidebarTrigger / SidebarRail
+ * - 열고 닫는 버튼과 가장자리 레일입니다.
+ *
+ * SidebarMenuButton
+ * - `isActive`: 현재 메뉴.
+ * - `tooltip`: 아이콘만 보일 때 툴팁. 문자열 또는 TooltipContent prop.
+ * - `variant`: `default` | `outline`.
+ * - `size`: `default` | `sm` | `lg`.
+ * - `render`: 링크로 바꿉니다.
+ *
+ * SidebarMenuAction
+ * - `showOnHover`: 마우스를 올렸을 때만 보여 줍니다.
+ *
+ * SidebarMenuSubButton
+ * - `size`: `sm` | `md`. `isActive`.
+ *
+ * useSidebar
+ * - `state`, `open`, `toggleSidebar`, `isMobile`을 읽습니다.
+ */
+```
+
+이 앱의 실제 사이드바는 `src/components/layout/app-sidebar.tsx`에서 `variant="inset"`으로 씁니다.
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+
+<SidebarProvider defaultOpen>
+  <Sidebar variant="floating" collapsible="icon">
+    <SidebarContent>{/* 메뉴 */}</SidebarContent>
+  </Sidebar>
+  <SidebarTrigger />
+</SidebarProvider>
+```
+
+화면 예시는 `/components#sidebar`, `/components#sidebar-floating`에서 볼 수 있습니다.
+
+### 컴포넌트 파일 목록
+
+아래 파일도 같은 방식으로 상단 주석을 보면 됩니다. 예시 주소의 `#` 뒤 이름은 파일 이름과 같습니다.
+
+| 컴포넌트 | 파일 | 예시 |
+| --- | --- | --- |
+| 아코디언 | `src/components/ui/accordion.tsx` | `/components#accordion` |
+| 알림 | `src/components/ui/alert.tsx` | `/components#alert` |
+| 알림 대화상자 | `src/components/ui/alert-dialog.tsx` | `/components#alert-dialog` |
+| 화면 비율 | `src/components/ui/aspect-ratio.tsx` | `/components#aspect-ratio` |
+| 첨부 | `src/components/ui/attachment.tsx` | `/components#attachment` |
+| 자동완성 | `src/components/ui/autocomplete.tsx` | `/components#autocomplete` |
+| 아바타 | `src/components/ui/avatar.tsx` | `/components#avatar` |
+| 배지 | `src/components/ui/badge.tsx` | `/components#badge` |
+| 경로 | `src/components/ui/breadcrumb.tsx` | `/components#breadcrumb` |
+| 말풍선 | `src/components/ui/bubble.tsx` | `/components#bubble` |
+| 버튼 | `src/components/ui/button.tsx` | `/components#button` |
+| 버튼 그룹 | `src/components/ui/button-group.tsx` | `/components#button-group` |
+| 달력 | `src/components/ui/calendar.tsx` | `/components#calendar` |
+| 카드 | `src/components/ui/card.tsx` | `/components#card` |
+| 캐러셀 | `src/components/ui/carousel.tsx` | `/components#carousel` |
+| 차트 | `src/components/ui/chart.tsx` | `/components#chart` |
+| 체크박스 | `src/components/ui/checkbox.tsx` | `/components#checkbox` |
+| 체크박스 그룹 | `src/components/ui/checkbox-group.tsx` | `/components#checkbox-group` |
+| 코드 블록 | `src/components/ui/code-block.tsx` | `/components#code-block` |
+| 접기 | `src/components/ui/collapsible.tsx` | `/components#collapsible` |
+| 콤보박스 | `src/components/ui/combobox.tsx` | `/components#combobox` |
+| 명령 | `src/components/ui/command.tsx` | `/components#command` |
+| 컨텍스트 메뉴 | `src/components/ui/context-menu.tsx` | `/components#context-menu` |
+| 대화상자 | `src/components/ui/dialog.tsx` | `/components#dialog` |
+| 방향 | `src/components/ui/direction.tsx` | `/components#direction` |
+| 서랍 | `src/components/ui/drawer.tsx` | `/components#drawer` |
+| 드롭다운 메뉴 | `src/components/ui/dropdown-menu.tsx` | `/components#dropdown-menu` |
+| 빈 상태 | `src/components/ui/empty.tsx` | `/components#empty` |
+| 필드 | `src/components/ui/field.tsx` | `/components#field` |
+| 필드셋 | `src/components/ui/fieldset.tsx` | `/components#fieldset` |
+| 폼 | `src/components/ui/form.tsx` | `/components#form` |
+| 호버 카드 | `src/components/ui/hover-card.tsx` | `/components#hover-card` |
+| 입력 | `src/components/ui/input.tsx` | `/components#input` |
+| 입력 그룹 | `src/components/ui/input-group.tsx` | `/components#input-group` |
+| 인증번호 입력 | `src/components/ui/input-otp.tsx` | `/components#input-otp` |
+| 항목 | `src/components/ui/item.tsx` | `/components#item` |
+| 키보드 | `src/components/ui/kbd.tsx` | `/components#kbd` |
+| 레이블 | `src/components/ui/label.tsx` | `/components#label` |
+| 마커 | `src/components/ui/marker.tsx` | `/components#marker` |
+| 메뉴바 | `src/components/ui/menubar.tsx` | `/components#menubar` |
+| 메시지 | `src/components/ui/message.tsx` | `/components#message` |
+| 메시지 스크롤 | `src/components/ui/message-scroller.tsx` | `/components#message-scroller` |
+| 미터 | `src/components/ui/meter.tsx` | `/components#meter` |
+| 기본 선택 | `src/components/ui/native-select.tsx` | `/components#native-select` |
+| 내비게이션 메뉴 | `src/components/ui/navigation-menu.tsx` | `/components#navigation-menu` |
+| 숫자 입력 | `src/components/ui/number-field.tsx` | `/components#number-field` |
+| 페이지네이션 | `src/components/ui/pagination.tsx` | `/components#pagination` |
+| 팝오버 | `src/components/ui/popover.tsx` | `/components#popover` |
+| 진행률 | `src/components/ui/progress.tsx` | `/components#progress` |
+| 설문 | `src/components/ui/questionnaire.tsx` | `/components#questionnaire` |
+| 라디오 그룹 | `src/components/ui/radio-group.tsx` | `/components#radio-group` |
+| 크기 조절 | `src/components/ui/resizable.tsx` | `/components#resizable` |
+| 스크롤 영역 | `src/components/ui/scroll-area.tsx` | `/components#scroll-area` |
+| 선택 | `src/components/ui/select.tsx` | `/components#select` |
+| 구분선 | `src/components/ui/separator.tsx` | `/components#separator` |
+| 시트 | `src/components/ui/sheet.tsx` | `/components#sheet` |
+| 사이드바 | `src/components/ui/sidebar.tsx` | `/components#sidebar` |
+| 스켈레톤 | `src/components/ui/skeleton.tsx` | `/components#skeleton` |
+| 슬라이더 | `src/components/ui/slider.tsx` | `/components#slider` |
+| 소너 | `src/components/ui/sonner.tsx` | `/components#sonner` |
+| 스피너 | `src/components/ui/spinner.tsx` | `/components#spinner` |
+| 스위치 | `src/components/ui/switch.tsx` | `/components#switch` |
+| 표 | `src/components/ui/table.tsx` | `/components#table` |
+| 탭 | `src/components/ui/tabs.tsx` | `/components#tabs` |
+| 텍스트 영역 | `src/components/ui/textarea.tsx` | `/components#textarea` |
+| 토스트 | `src/components/ui/toast.tsx` | `/components#toast` |
+| 토글 | `src/components/ui/toggle.tsx` | `/components#toggle` |
+| 토글 그룹 | `src/components/ui/toggle-group.tsx` | `/components#toggle-group` |
+| 툴바 | `src/components/ui/toolbar.tsx` | `/components#toolbar` |
+| 툴팁 | `src/components/ui/tooltip.tsx` | `/components#tooltip` |
+| 트레이스 | `src/components/ui/trace.tsx` | `/components#trace` |
+
+예시를 만들 때는 원본 파일을 복사하지 말고, 원본에 prop을 바꿔 씁니다. 새 UI 부품이 필요하면 아래처럼 추가합니다. 파일은 `src/components/ui/`에 생깁니다.
+
+```bash
+npx shadcn@latest add button
+```
+
+## 기술 구성
+
+- Vite + React 19 + TypeScript
+- Tailwind CSS v4
+- shadcn/ui, Base UI (`@base-ui/react`)
+- 아이콘: Lucide
+- 스타일 설정: `components.json`의 `"style": "base-nova"`
+
+### React, shadcn, Base UI의 관계
+
+React가 화면을 그리는 기반이고, Base UI가 동작과 접근성을 맡고, shadcn이 그 위에 이 프로젝트용 스타일과 조합을 입힌 구조입니다.
+
+| 층 | 역할 | 이 프로젝트에서 |
+| --- | --- | --- |
+| **React** | 컴포넌트, 상태, 렌더링 | `react` 19 |
+| **Base UI** | 버튼, 대화상자, 선택 같은 동작 | `@base-ui/react` |
+| **shadcn/ui** | Base UI를 감싼 디자인된 컴포넌트 소스 | `src/components/ui` |
+
+화면 코드는 `@/components/ui/...`를 씁니다. 호출 순서는 예제 화면 → shadcn 컴포넌트 → Base UI 프리미티브 → React입니다.
+
+캐러셀은 `embla-carousel-react`, 달력은 `react-day-picker`, 차트는 `recharts`를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.
 
 ## 폴더 구조
 
@@ -145,24 +418,23 @@ src/
   lib/                  라우팅, 세션, 공통 유틸
   styles/               전역 스타일과 색 토큰
   App.tsx               로그인 여부와 주소에 따라 화면을 고름
-  main.tsx              앱 시작점
+  main.tsx              앱 시작점. 테마, 툴팁, 토스트를 감쌈
 ```
+
+루트에서 함께 보면 좋은 파일:
+
+| 파일 | 내용 |
+| --- | --- |
+| `package.json` | 의존성과 실행 명령 |
+| `vite.config.ts` | `@/` 별칭, Tailwind, 아이콘 목록 |
+| `components.json` | shadcn 스타일과 경로 |
+| `index.html` | 앱 HTML |
+| `readme.html` | 이 매뉴얼의 브라우저용 파일 |
+| `public/` | 로그인 배경, README, 정적 파일 |
 
 ### 공통 원본 컴포넌트
 
-`src/components/ui/`에 있습니다. 퍼블리셔와 개발자가 같이 씁니다.
-
-예시를 만들 때는 원본을 복사하지 말고, 원본에 prop을 바꿔 씁니다.
-
-```tsx
-<Button variant="outline" size="sm">저장</Button>
-```
-
-새 UI 부품이 필요하면 아래처럼 추가합니다. 파일은 `src/components/ui/`에 생깁니다.
-
-```bash
-npx shadcn@latest add button
-```
+`src/components/ui/`에 있습니다. 퍼블리셔와 개발자가 같이 씁니다. prop 설명은 각 파일 상단 주석에 있습니다.
 
 ### 퍼블리셔 공간
 
@@ -252,12 +524,12 @@ npx shadcn@latest add button
 - 아코디언, 버튼, 달력 등 개별 컴포넌트 예시
 - 예시는 화면 너비에 따라 1, 2, 3, 4, 6단으로 배열됩니다.
 
-달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다.
+달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다. 기본 로케일과 시작 요일은 `src/components/ui/calendar.tsx` 주석과 구현을 보면 됩니다.
 
 ### 공통 화면 기능
 
 - 라이트, 다크, 자동 테마
-- 컬러 토큰 변경
+- 컬러 토큰 변경. 뉴트럴, 블루, 바이올렛, 그린, 오렌지, 로즈
 - 사이드바 접기
 - 헤더와 사이드바의 계정 메뉴
 - 프로필 수정 대화상자
@@ -267,6 +539,7 @@ npx shadcn@latest add button
 ## 작업할 때 지킬 점
 
 - 공통 모양을 바꿀 때는 `src/components/ui/`를 수정합니다.
+- 컴포넌트 prop을 확인할 때는 해당 파일 상단 한글 주석을 봅니다.
 - 샘플 화면을 바꿀 때는 `src/publish/`를 수정합니다.
 - 실제 서비스 화면과 서버 연동은 `src/app/`에 추가합니다.
 - 퍼블리싱 화면을 실제 기능 파일로 덮어쓰지 않습니다.
@@ -278,5 +551,10 @@ npx shadcn@latest add button
 2. 개발자가 같은 UI를 `src/app/pages/`에 새로 저장합니다.
 3. `src/App.tsx`의 해당 주소가 `src/app/pages/` 화면을 보도록 바꿉니다.
 4. 서버 연동은 `src/app/api/`, 기능 로직은 `src/app/features/`에 둡니다.
+5. 버튼, 입력, 대화상자 같은 UI는 계속 `src/components/ui/`를 사용하고, prop은 각 파일 주석을 참고합니다.
 
 이렇게 나누면 디자인 확인용 화면과 실제 운영 화면이 한 파일에 섞이지 않습니다.
+
+---
+
+작성 및 수정 : 박준화 (2026.12.22)

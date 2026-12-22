@@ -1,6 +1,31 @@
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete"
 import { cn } from "cn"
 
+/**
+ * 자동완성. 입력하면서 목록에서 값을 고릅니다.
+ *
+ * Autocomplete
+ * - `items`: 후보 목록입니다.
+ * - `value` / `defaultValue`: 선택된 값. 제어하려면 `onValueChange`와 함께 씁니다.
+ * - `inputValue` / `defaultInputValue`: 입력창 글자. `onInputValueChange`로 받습니다.
+ * - `itemToStringValue`: 객체를 입력창 문자열로 바꿉니다.
+ * - `autoHighlight`: 첫 항목을 자동으로 강조합니다.
+ * - `disabled`: 입력을 막습니다.
+ *
+ * AutocompleteInput
+ * - `placeholder`, `disabled`, `id` 등 입력 속성을 받습니다.
+ *
+ * AutocompleteContent
+ * - `side`: 목록이 열리는 쪽. 기본값 `bottom`.
+ * - `align`: 정렬. 기본값 `start`.
+ * - `sideOffset`: 트리거와의 세로 간격. 기본값 6.
+ * - `alignOffset`: 정렬 방향 간격. 기본값 0.
+ *
+ * AutocompleteItem
+ * - `value`: 항목 값. 필수입니다.
+ * - `disabled`: 해당 항목을 고를 수 없게 합니다.
+ */
+
 const Autocomplete = AutocompletePrimitive.Root
 
 function AutocompleteValue({ ...props }: AutocompletePrimitive.Value.Props) {

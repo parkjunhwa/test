@@ -2,6 +2,24 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
 
+/**
+ * 서랍. 화면 가장자리에서 패널을 끌어 올립니다.
+ *
+ * Drawer
+ * - `open` / `defaultOpen` / `onOpenChange`: 열림 상태.
+ * - `modal`: 기본값 true. false이면 뒤를 조작할 수 있습니다.
+ * - `swipeDirection`: `up` | `down` | `left` | `right`. 기본값 `down`.
+ * - `snapPoints`: 멈출 높이 목록. 예: `[0.4, 1]`.
+ * - `showSwipeHandle`: 손잡이를 보여 줍니다. 기본값 false.
+ * - `disablePointerDismissal`: 바깥을 눌러도 닫히지 않게 합니다.
+ *
+ * DrawerTrigger / DrawerClose
+ * - 열기·닫기 요소입니다. `render={<Button />}`를 쓸 수 있습니다.
+ *
+ * DrawerContent
+ * - 서랍 본문입니다. Header, Title, Description, Footer와 함께 씁니다.
+ */
+
 type DrawerContextProps = {
   hasSnapPoints: boolean
   modal: DrawerPrimitive.Root.Props["modal"]

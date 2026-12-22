@@ -4,6 +4,25 @@ import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+/**
+ * 탭. 같은 영역에서 내용을 바꿉니다.
+ *
+ * Tabs
+ * - `value` / `defaultValue`: 선택된 탭 값.
+ * - `onValueChange`: 탭이 바뀔 때 호출됩니다.
+ * - `orientation`: `horizontal`(기본) 또는 `vertical`.
+ *
+ * TabsList
+ * - `variant`: `default`(배경 있는 탭) 또는 `line`(밑줄 탭).
+ *
+ * TabsTrigger
+ * - `value`: 이 탭의 값. 필수입니다.
+ * - `disabled`: 선택을 막습니다.
+ *
+ * TabsContent
+ * - `value`: 대응하는 탭 값. 선택된 탭의 내용만 보입니다.
+ */
+
 function Tabs({
   className,
   orientation = "horizontal",

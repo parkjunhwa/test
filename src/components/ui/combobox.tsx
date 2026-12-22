@@ -11,6 +11,33 @@ import {
 } from "@/components/ui/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 
+/**
+ * 콤보박스. 검색해서 하나 또는 여러 값을 고릅니다.
+ *
+ * Combobox
+ * - `items`: 후보 목록.
+ * - `value` / `defaultValue`: 선택 값. 다중 선택이면 배열입니다.
+ * - `onValueChange`: 선택이 바뀔 때 호출됩니다.
+ * - `multiple`: 여러 값을 고릅니다.
+ * - `disabled`: 입력을 막습니다.
+ *
+ * ComboboxInput
+ * - `placeholder`, `disabled`.
+ * - `showTrigger`: 펼침 버튼을 보여 줍니다. 기본값 true.
+ * - `showClear`: 지우기 버튼을 보여 줍니다. 기본값 false.
+ *
+ * ComboboxContent
+ * - `side`: 기본값 `bottom`. `align`: 기본값 `start`.
+ * - `sideOffset`: 기본값 6. `alignOffset`: 정렬 방향 간격.
+ * - `anchor`: 목록을 붙일 기준 요소.
+ *
+ * ComboboxChip
+ * - `showRemove`: 삭제 버튼을 보여 줍니다. 기본값 true.
+ *
+ * ComboboxItem
+ * - `value`: 항목 값. `disabled`로 선택을 막을 수 있습니다.
+ */
+
 const Combobox = ComboboxPrimitive.Root
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {

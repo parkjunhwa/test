@@ -1,6 +1,17 @@
 import * as React from "react"
 import { cn } from "cn"
 
+/**
+ * 텍스트 영역. 여러 줄 입력입니다.
+ *
+ * - `value` / `defaultValue` / `onChange`.
+ * - `placeholder`, `rows`.
+ * - `disabled` / `readOnly` / `required`.
+ * - `aria-invalid`: 오류 스타일.
+ * - `id`: Label의 `htmlFor`와 연결합니다.
+ * - 내용에 맞춰 높이가 늘어납니다.
+ */
+
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
     <textarea

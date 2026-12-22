@@ -1,6 +1,19 @@
 import * as React from "react"
 import { cn } from "cn"
 
+/**
+ * 카드. 관련 내용을 한 상자에 담습니다.
+ *
+ * Card
+ * - `size`: `default` 또는 `sm`. `sm`은 안쪽 여백이 더 작습니다.
+ *
+ * CardHeader / CardTitle / CardDescription / CardAction / CardContent / CardFooter
+ * - Header에 Title, Description, Action을 넣습니다.
+ * - Action은 헤더 오른쪽 버튼 영역입니다.
+ * - Footer는 아래쪽 작업 영역입니다.
+ * - 모두 `className`과 일반 div 속성을 받습니다.
+ */
+
 function Card({
   className,
   size = "default",

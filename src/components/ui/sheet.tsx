@@ -5,6 +5,24 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
+/**
+ * 시트. 화면 가장자리에서 패널이 나옵니다.
+ *
+ * Sheet
+ * - `open` / `defaultOpen` / `onOpenChange`: 열림 상태.
+ * - `modal`: 기본값 true.
+ *
+ * SheetTrigger / SheetClose
+ * - 열기·닫기 요소입니다. `render={<Button />}`를 쓸 수 있습니다.
+ *
+ * SheetContent
+ * - `side`: `top` | `right` | `bottom` | `left`. 기본값 `right`.
+ * - `showCloseButton`: 닫기 버튼. 기본값 true.
+ *
+ * SheetHeader / SheetFooter / SheetTitle / SheetDescription
+ * - 제목, 설명, 아래 작업 영역입니다.
+ */
+
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }

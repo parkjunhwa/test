@@ -17,6 +17,30 @@ import {
 } from "@/components/ui/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 
+/**
+ * 명령 팔레트. 검색해서 명령을 실행합니다.
+ *
+ * Command
+ * - `value` / `onValueChange`: 강조된 항목.
+ * - `shouldFilter`: 입력에 따라 목록을 거를지.
+ *
+ * CommandDialog
+ * - `open` / `onOpenChange`: Dialog와 같습니다.
+ * - `title` / `description`: 스크린 리더용 제목과 설명.
+ * - `showCloseButton`: 닫기 버튼. 기본값 false.
+ *
+ * CommandInput
+ * - `placeholder`, `value`, `onValueChange`.
+ *
+ * CommandItem
+ * - `value`: 검색·선택 값.
+ * - `disabled`: 선택을 막습니다.
+ * - `onSelect`: 항목을 고르면 호출됩니다.
+ *
+ * CommandEmpty / CommandGroup / CommandSeparator / CommandShortcut
+ * - 빈 결과, 그룹, 구분선, 단축키 표시입니다.
+ */
+
 function Command({
   className,
   ...props

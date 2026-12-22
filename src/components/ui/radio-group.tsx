@@ -4,6 +4,21 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "cn"
 
+/**
+ * 라디오 그룹. 여러 선택지 중 하나만 고릅니다.
+ *
+ * RadioGroup
+ * - `value` / `defaultValue`: 선택된 값.
+ * - `onValueChange`: 선택이 바뀔 때 호출됩니다. 첫 인자는 선택된 값입니다.
+ * - `disabled`: 그룹 전체를 비활성화합니다.
+ * - `required` / `name`: 폼 제출에 씁니다.
+ *
+ * RadioGroupItem
+ * - `value`: 이 선택지의 값. 필수입니다.
+ * - `disabled`: 이 항목만 막습니다.
+ * - `id`: Label의 `htmlFor`와 연결합니다.
+ */
+
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
     <RadioGroupPrimitive

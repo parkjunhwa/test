@@ -1,6 +1,27 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "cn"
 
+/**
+ * 툴팁. 마우스를 올리거나 포커스하면 짧은 설명을 보여 줍니다.
+ *
+ * TooltipProvider
+ * - `delay`: 열리기까지 대기 시간(ms). 기본값 0.
+ * - 여러 툴팁이 이 값을 공유합니다.
+ *
+ * Tooltip
+ * - `open` / `defaultOpen` / `onOpenChange`.
+ *
+ * TooltipTrigger
+ * - `delay`: 이 트리거만의 대기 시간(ms).
+ * - `render`: 트리거 요소를 바꿉니다.
+ *
+ * TooltipContent
+ * - `side`: 기본값 `top`.
+ * - `align`: 기본값 `center`.
+ * - `sideOffset`: 기본값 4.
+ * - `alignOffset`: 기본값 0.
+ */
+
 function TooltipProvider({
   delay = 0,
   ...props

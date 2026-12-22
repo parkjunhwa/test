@@ -2,6 +2,26 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "cn"
 
+/**
+ * 팝오버. 버튼을 누르면 작은 패널이 열립니다.
+ *
+ * Popover
+ * - `open` / `defaultOpen` / `onOpenChange`: 열림 상태.
+ * - `modal`: 뒤를 막을지.
+ *
+ * PopoverTrigger
+ * - 여는 요소입니다. `render={<Button />}`를 자주 씁니다.
+ *
+ * PopoverContent
+ * - `side`: 기본값 `bottom`.
+ * - `align`: 기본값 `center`.
+ * - `sideOffset`: 기본값 4.
+ * - `alignOffset`: 기본값 0.
+ *
+ * PopoverHeader / PopoverTitle / PopoverDescription
+ * - 패널 안의 제목과 설명입니다.
+ */
+
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }

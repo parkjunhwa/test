@@ -10,6 +10,29 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { ArrowDownIcon } from "lucide-react"
 
+/**
+ * 메시지 스크롤. 대화 목록을 스크롤하고 맨 아래로 이동합니다.
+ *
+ * MessageScrollerProvider
+ * - 스크롤 상태를 제공합니다. 목록을 감쌉니다.
+ *
+ * MessageScroller
+ * - 스크롤 영역 루트입니다.
+ *
+ * MessageScrollerViewport / MessageScrollerContent
+ * - 보이는 영역과 내용입니다.
+ *
+ * MessageScrollerItem
+ * - 한 메시지입니다. `scrollAnchor`: true이면 이 항목을 스크롤 기준으로 씁니다. 기본값 false.
+ *
+ * MessageScrollerButton
+ * - `direction`: `end`(맨 아래, 기본) 또는 `start`(맨 위).
+ * - `variant` / `size`: Button과 같습니다. 기본값 `secondary`, `icon-sm`.
+ *
+ * useMessageScroller / useMessageScrollerScrollable / useMessageScrollerVisibility
+ * - 스크롤 제어, 스크롤 가능 여부, 항목 가시성을 읽습니다.
+ */
+
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
 ) {

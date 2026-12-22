@@ -1,6 +1,23 @@
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { cn } from "cn"
 
+/**
+ * 툴바. 서식 버튼처럼 관련 조작을 한 줄에 모읍니다.
+ *
+ * Toolbar
+ * - `orientation`: `horizontal` 또는 `vertical`.
+ * - `disabled`: 안의 조작을 막습니다.
+ *
+ * ToolbarGroup
+ * - 관련 버튼을 묶습니다.
+ *
+ * ToolbarButton / ToolbarLink / ToolbarInput
+ * - 버튼, 링크, 입력입니다. `disabled`를 받을 수 있습니다.
+ *
+ * ToolbarSeparator
+ * - 그룹 사이 구분선입니다.
+ */
+
 function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props) {
   return (
     <ToolbarPrimitive.Root

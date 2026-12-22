@@ -7,6 +7,29 @@ import { cn } from "cn"
 import { buttonVariants, type Button } from "@/components/ui/button"
 import { CheckIcon } from "lucide-react"
 
+/**
+ * 설문. 여러 질문을 순서대로 보여 줍니다.
+ *
+ * Questionnaire
+ * - 질문 루트입니다. Item들을 children으로 넣습니다.
+ *
+ * QuestionnaireProgress
+ * - 현재 번호와 전체 개수를 보여 줍니다. `render`로 문구를 바꿀 수 있습니다.
+ *
+ * QuestionnaireItem
+ * - 한 질문입니다. Title, Description, Choices를 넣습니다.
+ *
+ * QuestionnaireChoice
+ * - 선택지입니다. `value`, `disabled`를 받습니다.
+ *
+ * QuestionnaireInput
+ * - 주관식 입력입니다.
+ *
+ * QuestionnairePrevious / QuestionnaireSkip / QuestionnaireNext / QuestionnaireSubmit
+ * - 이전, 건너뛰기, 다음, 제출 버튼입니다.
+ * - `size` / `variant`: Button과 같습니다. Previous·Skip 기본 `variant`는 `outline`, Next·Submit은 `default`입니다.
+ */
+
 function Questionnaire({
   className,
   ...props

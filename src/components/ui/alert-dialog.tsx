@@ -6,6 +6,27 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 
+/**
+ * 알림 대화상자. 확인이 필요한 작업을 물을 때 씁니다. 바깥을 눌러도 닫히지 않습니다.
+ *
+ * AlertDialog
+ * - `open` / `defaultOpen`: 열림 상태. 제어하려면 `open`과 `onOpenChange`를 함께 씁니다.
+ * - `onOpenChange`: 열림 상태가 바뀔 때 호출됩니다.
+ *
+ * AlertDialogTrigger
+ * - 대화상자를 여는 요소입니다. 버튼을 쓰려면 `render={<Button />}`처럼 지정합니다.
+ *
+ * AlertDialogContent
+ * - `size`: `default` 또는 `sm`. `sm`은 더 작은 확인 창입니다.
+ *
+ * AlertDialogAction / AlertDialogCancel
+ * - Action은 확인 버튼입니다. Button과 같은 prop을 받습니다.
+ * - Cancel은 취소 버튼입니다. `variant` 기본값 `outline`, `size` 기본값 `default`.
+ *
+ * AlertDialogMedia
+ * - 제목 옆이나 위에 아이콘을 넣을 때 씁니다.
+ */
+
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }

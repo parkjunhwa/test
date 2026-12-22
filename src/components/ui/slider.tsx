@@ -1,6 +1,18 @@
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { cn } from "cn"
 
+/**
+ * 슬라이더. 값을 끌어 조절합니다.
+ *
+ * - `value` / `defaultValue`: 숫자 또는 숫자 배열. 배열이면 손잡이가 여러 개입니다.
+ * - `onValueChange`: 값이 바뀔 때 호출됩니다.
+ * - `min` / `max`: 기본값 0과 100.
+ * - `step`: 이동 간격.
+ * - `orientation`: `horizontal` 또는 `vertical`. 세로는 `className`에 높이를 줍니다.
+ * - `disabled`.
+ * - `name`: 폼 제출 이름.
+ */
+
 function Slider({
   className,
   defaultValue,

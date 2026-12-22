@@ -5,6 +5,29 @@ import { cn } from "cn"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
+/**
+ * 필드. 레이블, 입력, 설명, 오류를 한 묶음으로 배치합니다.
+ *
+ * Field
+ * - `orientation`: `vertical` | `horizontal` | `responsive`. 기본값 `vertical`.
+ * - `data-invalid`: 오류 스타일. 예: `<Field data-invalid>`.
+ *
+ * FieldLabel
+ * - `htmlFor`로 입력과 연결합니다.
+ *
+ * FieldLegend
+ * - `variant`: `legend`(기본) 또는 `label`.
+ *
+ * FieldError
+ * - `errors`: `{ message?: string }` 배열. children이 있으면 children을 우선합니다.
+ *
+ * FieldSeparator
+ * - children이 있으면 구분선 가운데에 글자를 넣습니다.
+ *
+ * FieldSet / FieldGroup / FieldContent / FieldTitle / FieldDescription
+ * - 필드셋, 여러 필드 묶음, 설명 영역입니다.
+ */
+
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <fieldset

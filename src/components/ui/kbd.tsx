@@ -1,5 +1,16 @@
 import { cn } from "cn"
 
+/**
+ * 키보드 키 표시.
+ *
+ * Kbd
+ * - 단축키 한 개를 보여 줍니다. 예: `<Kbd>⌘</Kbd>`.
+ * - `className`: 추가 스타일.
+ *
+ * KbdGroup
+ * - 여러 키를 나란히 보여 줍니다. 예: `<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>`.
+ */
+
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd

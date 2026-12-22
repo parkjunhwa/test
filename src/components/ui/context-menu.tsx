@@ -3,6 +3,30 @@ import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu
 import { cn } from "cn"
 import { ChevronRightIcon, CheckIcon } from "lucide-react"
 
+/**
+ * 컨텍스트 메뉴. 오른쪽 클릭으로 메뉴를 엽니다.
+ *
+ * ContextMenu
+ * - `open` / `defaultOpen` / `onOpenChange`: 열림 상태.
+ *
+ * ContextMenuTrigger
+ * - 오른쪽 클릭을 받을 영역입니다.
+ *
+ * ContextMenuContent
+ * - 메뉴 상자입니다. 위치는 포인터를 따릅니다.
+ *
+ * ContextMenuItem
+ * - `inset`: 아이콘 자리만큼 들여씁니다.
+ * - `variant`: `default` 또는 `destructive`.
+ * - `disabled`: 선택을 막습니다.
+ *
+ * ContextMenuCheckboxItem / ContextMenuRadioItem
+ * - `checked` / `onCheckedChange`, 라디오는 `value`를 씁니다.
+ *
+ * ContextMenuSub / ContextMenuSubTrigger / ContextMenuSubContent
+ * - 하위 메뉴입니다.
+ */
+
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
 }

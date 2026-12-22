@@ -3,6 +3,34 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
+/**
+ * 선택. 목록에서 값을 고릅니다.
+ *
+ * Select
+ * - `items`: `{ label, value }` 목록. placeholder 항목은 `value: null`을 씁니다.
+ * - `value` / `defaultValue` / `onValueChange`.
+ * - `multiple`: 여러 값을 고릅니다.
+ * - `disabled` / `required` / `name`.
+ *
+ * SelectTrigger
+ * - `size`: `default` 또는 `sm`.
+ * - children으로 SelectValue를 넣습니다.
+ *
+ * SelectValue
+ * - 선택된 값의 글자를 보여 줍니다. `placeholder`를 받을 수 있습니다.
+ *
+ * SelectContent
+ * - `side`: 기본값 `bottom`.
+ * - `align`: 기본값 `center`.
+ * - `alignItemWithTrigger`: 선택 항목을 트리거에 맞춥니다. 기본값 true.
+ *
+ * SelectItem
+ * - `value`: 항목 값. `disabled`로 선택을 막을 수 있습니다.
+ *
+ * SelectGroup / SelectLabel / SelectSeparator
+ * - 그룹, 그룹 이름, 구분선입니다.
+ */
+
 const Select = SelectPrimitive.Root
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {

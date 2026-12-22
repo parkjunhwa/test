@@ -5,6 +5,20 @@ import { cn } from "cn"
 
 import { Separator } from "@/components/ui/separator"
 
+/**
+ * 버튼 그룹. 여러 버튼을 한 덩어리로 붙입니다.
+ *
+ * ButtonGroup
+ * - `orientation`: `horizontal`(가로, 기본) 또는 `vertical`(세로).
+ *
+ * ButtonGroupSeparator
+ * - 그룹 안 구분선입니다. `orientation`을 그룹과 맞춥니다.
+ *
+ * ButtonGroupText
+ * - 그룹 안의 읽기 전용 텍스트입니다.
+ * - `render`: 다른 요소로 바꿉니다.
+ */
+
 const buttonGroupVariants = cva(
   "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-lg [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
   {

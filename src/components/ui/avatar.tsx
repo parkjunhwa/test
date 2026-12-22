@@ -4,6 +4,26 @@ import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "cn"
 
+/**
+ * 아바타. 사용자 사진이나 이니셜을 보여 줍니다.
+ *
+ * Avatar
+ * - `size`: `sm` | `default` | `lg`. 기본값 `default`.
+ *
+ * AvatarImage
+ * - `src`, `alt`: 이미지 주소와 대체 텍스트.
+ *
+ * AvatarFallback
+ * - 이미지가 없을 때 보여 줄 이니셜이나 아이콘입니다.
+ * - `delay`: 대체 내용을 보여 주기 전 대기 시간(ms).
+ *
+ * AvatarBadge
+ * - 아바타 오른쪽 아래 상태 점입니다.
+ *
+ * AvatarGroup / AvatarGroupCount
+ * - Group은 아바타를 겹쳐 보여 주고, Count는 나머지 인원 수를 표시합니다.
+ */
+
 function Avatar({
   className,
   size = "default",
