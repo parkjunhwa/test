@@ -40,7 +40,7 @@ function ExampleWrapper({
   }, [])
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-muted dark:bg-background">
       <div
         ref={ref}
         data-slot="example-wrapper"
@@ -83,7 +83,7 @@ function Example({
       <div
         data-slot="example-content"
         className={cn(
-          "flex min-w-0 flex-col items-start gap-3 overflow-x-auto rounded-xl bg-card p-3 text-foreground sm:p-4 style-lyra:rounded-none style-sera:rounded-none *:[div:not([class*='w-'])]:w-full",
+          "flex min-w-0 flex-col items-start gap-3 overflow-x-auto rounded-xl bg-card p-3 text-foreground ring-1 ring-foreground/10 sm:p-4 style-lyra:rounded-none style-sera:rounded-none *:[div:not([class*='w-'])]:w-full",
           className
         )}
       >

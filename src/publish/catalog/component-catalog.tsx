@@ -291,9 +291,9 @@ export { componentNav }
 
 export function ComponentCatalog() {
   return (
-    <div id="components" className="scroll-mt-4 border-t">
-      <div className="flex items-baseline justify-between gap-3 px-4 pt-6 lg:px-6">
-        <h2 className="text-3xl font-semibold tracking-tight">
+    <div id="components" className="scroll-mt-4 bg-background">
+      <div className="flex items-baseline justify-between gap-3 px-4 pt-4 md:pt-6 lg:px-6">
+        <h2 className="text-lg font-semibold">
           Base UI 컴포넌트
         </h2>
         <p className="text-xs text-muted-foreground">
@@ -417,16 +417,16 @@ function CatalogSection({
     <section
       ref={ref}
       id={id}
-      className="scroll-mt-4 border-b bg-muted dark:bg-background"
+      className="scroll-mt-4 bg-background"
     >
-      <h3 className="px-4 pt-6 pb-1 text-3xl font-semibold tracking-tight lg:px-6">
+      <h3 className="px-4 pt-6 pb-1 text-lg font-semibold lg:px-6">
         {title}
       </h3>
       {visible ? (
         <ExampleBoundary name={title}>
           <React.Suspense fallback={<SectionFallback />}>
             {sidebar ? (
-              <div className="mx-4 my-4 flex flex-col gap-6 lg:mx-6">
+              <div className="flex flex-col gap-6 bg-muted px-4 py-4 lg:px-6 dark:bg-background">
                 {children}
               </div>
             ) : (
