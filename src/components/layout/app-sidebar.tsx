@@ -8,6 +8,14 @@ import { NavMain } from "@/components/layout/nav-main"
 import { NavSecondary } from "@/components/layout/nav-secondary"
 import { NavUser } from "@/components/layout/nav-user"
 import {
+  matchesMenuQuery,
+  SidebarMenuSearch,
+  SidebarMenuSearchEmpty,
+  SidebarMenuSearchProvider,
+  useSidebarMenuSearch,
+} from "@/components/layout/sidebar-menu-search"
+import { componentNav } from "@/publish/catalog/component-nav"
+import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -16,7 +24,23 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon, BookOpenIcon } from "lucide-react"
+import {
+  LayoutDashboardIcon,
+  ListIcon,
+  ChartBarIcon,
+  FolderIcon,
+  UsersIcon,
+  CameraIcon,
+  FileTextIcon,
+  Settings2Icon,
+  CircleHelpIcon,
+  SearchIcon,
+  DatabaseIcon,
+  FileChartColumnIcon,
+  FileIcon,
+  CommandIcon,
+  BookOpenIcon,
+} from "lucide-react"
 
 const data = {
   user: {
@@ -28,51 +52,33 @@ const data = {
     {
       title: "대시보드",
       url: "/",
-      icon: (
-        <LayoutDashboardIcon
-        />
-      ),
+      icon: <LayoutDashboardIcon />,
     },
     {
       title: "라이프사이클",
       url: "/lifecycle",
-      icon: (
-        <ListIcon
-        />
-      ),
+      icon: <ListIcon />,
     },
     {
       title: "분석",
       url: "/analytics",
-      icon: (
-        <ChartBarIcon
-        />
-      ),
+      icon: <ChartBarIcon />,
     },
     {
       title: "프로젝트",
       url: "/projects",
-      icon: (
-        <FolderIcon
-        />
-      ),
+      icon: <FolderIcon />,
     },
     {
       title: "팀",
       url: "/team",
-      icon: (
-        <UsersIcon
-        />
-      ),
+      icon: <UsersIcon />,
     },
   ],
   navClouds: [
     {
       title: "Capture",
-      icon: (
-        <CameraIcon
-        />
-      ),
+      icon: <CameraIcon />,
       isActive: true,
       url: "#",
       items: [
@@ -88,10 +94,7 @@ const data = {
     },
     {
       title: "Proposal",
-      icon: (
-        <FileTextIcon
-        />
-      ),
+      icon: <FileTextIcon />,
       url: "#",
       items: [
         {
@@ -106,10 +109,7 @@ const data = {
     },
     {
       title: "Prompts",
-      icon: (
-        <FileTextIcon
-        />
-      ),
+      icon: <FileTextIcon />,
       url: "#",
       items: [
         {
@@ -127,89 +127,100 @@ const data = {
     {
       title: "설정",
       url: "/settings",
-      icon: (
-        <Settings2Icon
-        />
-      ),
+      icon: <Settings2Icon />,
     },
     {
       title: "도움말",
       url: "/help",
-      icon: (
-        <CircleHelpIcon
-        />
-      ),
+      icon: <CircleHelpIcon />,
     },
     {
       title: "검색",
       url: "/search",
-      icon: (
-        <SearchIcon
-        />
-      ),
+      icon: <SearchIcon />,
     },
     {
       title: "README",
       url: "/readme.html",
       newTab: true,
-      icon: (
-        <BookOpenIcon
-        />
-      ),
+      icon: <BookOpenIcon />,
     },
   ],
   documents: [
     {
       name: "데이터 라이브러리",
       url: "/library",
-      icon: (
-        <DatabaseIcon
-        />
-      ),
+      icon: <DatabaseIcon />,
     },
     {
       name: "보고서",
       url: "/reports",
-      icon: (
-        <FileChartColumnIcon
-        />
-      ),
+      icon: <FileChartColumnIcon />,
     },
     {
       name: "문서 도우미",
       url: "/assistant",
-      icon: (
-        <FileIcon
-        />
-      ),
+      icon: <FileIcon />,
     },
   ],
 }
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+function sidebarMenuTitles() {
+  return [
+    "바로 만들기",
+    "받은편지함",
+    ...data.navMain.map((item) => item.title),
+    "Base UI 컴포넌트",
+    ...componentNav.map((item) => item.title),
+    "문서",
+    ...data.documents.map((item) => item.name),
+    "더보기",
+    ...data.navSecondary.map((item) => item.title),
+  ]
+}
+
+function SidebarMenus() {
+  const { query } = useSidebarMenuSearch()
+  const searching = query.trim().length > 0
+  const hasResults = sidebarMenuTitles().some((title) =>
+    matchesMenuQuery(title, query)
+  )
+
   return (
-    <Sidebar collapsible="offcanvas" {...props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
-              render={<a href="/" />}
-            >
-              <CommandIcon className="size-5!" />
-              <span className="text-base font-semibold">샘플데쉬보드</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
+    <>
       <SidebarContent>
         <NavMain items={data.navMain} />
         <NavComponents />
         <NavDocuments items={data.documents} />
+        <SidebarMenuSearchEmpty show={searching && !hasResults} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />
       </SidebarFooter>
+    </>
+  )
+}
+
+export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  return (
+    <Sidebar collapsible="offcanvas" {...props}>
+      <SidebarMenuSearchProvider>
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                className="data-[slot=sidebar-menu-button]:p-1.5!"
+                render={<a href="/" />}
+              >
+                <CommandIcon className="size-5!" />
+                <span className="text-base font-semibold">샘플데쉬보드</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+          <SidebarMenuSearch />
+        </SidebarHeader>
+        <SidebarMenus />
+      </SidebarMenuSearchProvider>
     </Sidebar>
   )
 }

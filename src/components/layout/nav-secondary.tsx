@@ -2,6 +2,10 @@ import * as React from "react"
 
 import { useAppPath } from "@/hooks/use-app-path"
 import {
+  matchesMenuQuery,
+  useSidebarMenuSearch,
+} from "@/components/layout/sidebar-menu-search"
+import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
@@ -21,12 +25,20 @@ export function NavSecondary({
   }[]
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
   const path = useAppPath()
+  const { query } = useSidebarMenuSearch()
+  const visibleItems = items.filter((item) =>
+    matchesMenuQuery(item.title, query)
+  )
+
+  if (visibleItems.length === 0) {
+    return null
+  }
 
   return (
     <SidebarGroup {...props}>
       <SidebarGroupContent>
         <SidebarMenu>
-          {items.map((item) => (
+          {visibleItems.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
                 isActive={!item.newTab && path === item.url}

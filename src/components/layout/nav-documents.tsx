@@ -1,4 +1,8 @@
 import {
+  matchesMenuQuery,
+  useSidebarMenuSearch,
+} from "@/components/layout/sidebar-menu-search"
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -15,7 +19,12 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { useAppPath } from "@/hooks/use-app-path"
-import { MoreHorizontalIcon, FolderIcon, ShareIcon, Trash2Icon } from "lucide-react"
+import {
+  MoreHorizontalIcon,
+  FolderIcon,
+  ShareIcon,
+  Trash2Icon,
+} from "lucide-react"
 
 export function NavDocuments({
   items,
@@ -28,11 +37,22 @@ export function NavDocuments({
 }) {
   const { isMobile } = useSidebar()
   const path = useAppPath()
+  const { query } = useSidebarMenuSearch()
+  const groupMatches = matchesMenuQuery("문서", query)
+  const visibleItems = groupMatches
+    ? items
+    : items.filter((item) => matchesMenuQuery(item.name, query))
+  const showMore = matchesMenuQuery("더보기", query)
+
+  if (visibleItems.length === 0 && !showMore) {
+    return null
+  }
+
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
       <SidebarGroupLabel>문서</SidebarGroupLabel>
       <SidebarMenu>
-        {items.map((item) => (
+        {visibleItems.map((item) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton
               isActive={path === item.url}
@@ -50,8 +70,7 @@ export function NavDocuments({
                   />
                 }
               >
-                <MoreHorizontalIcon
-                />
+                <MoreHorizontalIcon />
                 <span className="sr-only">더보기</span>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -60,31 +79,30 @@ export function NavDocuments({
                 align={isMobile ? "end" : "start"}
               >
                 <DropdownMenuItem render={<a href={item.url} />}>
-                  <FolderIcon
-                  />
+                  <FolderIcon />
                   <span>열기</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <ShareIcon
-                  />
+                  <ShareIcon />
                   <span>공유</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive">
-                  <Trash2Icon
-                  />
+                  <Trash2Icon />
                   <span>삭제</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </SidebarMenuItem>
         ))}
-        <SidebarMenuItem>
-          <SidebarMenuButton className="text-sidebar-foreground/70">
-            <MoreHorizontalIcon className="text-sidebar-foreground/70" />
-            <span>더보기</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
+        {showMore ? (
+          <SidebarMenuItem>
+            <SidebarMenuButton className="text-sidebar-foreground/70">
+              <MoreHorizontalIcon className="text-sidebar-foreground/70" />
+              <span>더보기</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        ) : null}
       </SidebarMenu>
     </SidebarGroup>
   )

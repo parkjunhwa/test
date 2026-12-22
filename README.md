@@ -319,80 +319,81 @@ import {
 
 | 컴포넌트 | 파일 | 예시 |
 | --- | --- | --- |
-| 아코디언 | `src/components/ui/accordion.tsx` | `/components#accordion` |
-| 알림 | `src/components/ui/alert.tsx` | `/components#alert` |
-| 알림 대화상자 | `src/components/ui/alert-dialog.tsx` | `/components#alert-dialog` |
-| 화면 비율 | `src/components/ui/aspect-ratio.tsx` | `/components#aspect-ratio` |
-| 첨부 | `src/components/ui/attachment.tsx` | `/components#attachment` |
-| 자동완성 | `src/components/ui/autocomplete.tsx` | `/components#autocomplete` |
-| 아바타 | `src/components/ui/avatar.tsx` | `/components#avatar` |
-| 배지 | `src/components/ui/badge.tsx` | `/components#badge` |
 | 경로 | `src/components/ui/breadcrumb.tsx` | `/components#breadcrumb` |
-| 말풍선 | `src/components/ui/bubble.tsx` | `/components#bubble` |
-| 버튼 | `src/components/ui/button.tsx` | `/components#button` |
-| 버튼 그룹 | `src/components/ui/button-group.tsx` | `/components#button-group` |
-| 달력 | `src/components/ui/calendar.tsx` | `/components#calendar` |
-| 데이터 표 | `src/publish/pages/data-table.tsx` | `/components#data-table` |
+| 구분선 | `src/components/ui/separator.tsx` | `/components#separator` |
+| 기본 선택 | `src/components/ui/native-select.tsx` | `/components#native-select` |
 | 날짜 선택 | `src/components/ui/calendar.tsx`, `src/components/ui/popover.tsx` | `/components#date-picker` |
-| 카드 | `src/components/ui/card.tsx` | `/components#card` |
-| 캐러셀 | `src/components/ui/carousel.tsx` | `/components#carousel` |
-| 차트 | `src/components/ui/chart.tsx` | `/components#chart` |
-| 체크박스 | `src/components/ui/checkbox.tsx` | `/components#checkbox` |
-| 체크박스 그룹 | `src/components/ui/checkbox-group.tsx` | `/components#checkbox-group` |
-| 코드 블록 | `src/components/ui/code-block.tsx` | `/components#code-block` |
-| 접기 | `src/components/ui/collapsible.tsx` | `/components#collapsible` |
-| 콤보박스 | `src/components/ui/combobox.tsx` | `/components#combobox` |
-| 명령 | `src/components/ui/command.tsx` | `/components#command` |
-| 컨텍스트 메뉴 | `src/components/ui/context-menu.tsx` | `/components#context-menu` |
+| 내비게이션 메뉴 | `src/components/ui/navigation-menu.tsx` | `/components#navigation-menu` |
+| 달력 | `src/components/ui/calendar.tsx` | `/components#calendar` |
 | 대화상자 | `src/components/ui/dialog.tsx` | `/components#dialog` |
-| 방향 | `src/components/ui/direction.tsx` | `/components#direction` |
-| 서랍 | `src/components/ui/drawer.tsx` | `/components#drawer` |
+| 데이터 표 | `src/publish/pages/data-table.tsx` | `/components#data-table` |
 | 드롭다운 메뉴 | `src/components/ui/dropdown-menu.tsx` | `/components#dropdown-menu` |
-| 빈 상태 | `src/components/ui/empty.tsx` | `/components#empty` |
-| 필드 | `src/components/ui/field.tsx` | `/components#field` |
-| 필드셋 | `src/components/ui/fieldset.tsx` | `/components#fieldset` |
-| 폼 | `src/components/ui/form.tsx` | `/components#form` |
-| 호버 카드 | `src/components/ui/hover-card.tsx` | `/components#hover-card` |
-| 입력 | `src/components/ui/input.tsx` | `/components#input` |
-| 입력 그룹 | `src/components/ui/input-group.tsx` | `/components#input-group` |
-| 인증번호 입력 | `src/components/ui/input-otp.tsx` | `/components#input-otp` |
-| 항목 | `src/components/ui/item.tsx` | `/components#item` |
-| 키보드 | `src/components/ui/kbd.tsx` | `/components#kbd` |
+| 라디오 그룹 | `src/components/ui/radio-group.tsx` | `/components#radio-group` |
 | 레이블 | `src/components/ui/label.tsx` | `/components#label` |
 | 마커 | `src/components/ui/marker.tsx` | `/components#marker` |
+| 말풍선 | `src/components/ui/bubble.tsx` | `/components#bubble` |
 | 메뉴바 | `src/components/ui/menubar.tsx` | `/components#menubar` |
 | 메시지 | `src/components/ui/message.tsx` | `/components#message` |
 | 메시지 스크롤 | `src/components/ui/message-scroller.tsx` | `/components#message-scroller` |
+| 명령 | `src/components/ui/command.tsx` | `/components#command` |
 | 미터 | `src/components/ui/meter.tsx` | `/components#meter` |
-| 기본 선택 | `src/components/ui/native-select.tsx` | `/components#native-select` |
-| 내비게이션 메뉴 | `src/components/ui/navigation-menu.tsx` | `/components#navigation-menu` |
-| 숫자 입력 | `src/components/ui/number-field.tsx` | `/components#number-field` |
-| 페이지네이션 | `src/components/ui/pagination.tsx` | `/components#pagination` |
-| 팝오버 | `src/components/ui/popover.tsx` | `/components#popover` |
-| 진행률 | `src/components/ui/progress.tsx` | `/components#progress` |
-| 설문 | `src/components/ui/questionnaire.tsx` | `/components#questionnaire` |
-| 라디오 그룹 | `src/components/ui/radio-group.tsx` | `/components#radio-group` |
-| 크기 조절 | `src/components/ui/resizable.tsx` | `/components#resizable` |
-| 스크롤 영역 | `src/components/ui/scroll-area.tsx` | `/components#scroll-area` |
-| 선택 | `src/components/ui/select.tsx` | `/components#select` |
-| 구분선 | `src/components/ui/separator.tsx` | `/components#separator` |
-| 시트 | `src/components/ui/sheet.tsx` | `/components#sheet` |
+| 방향 | `src/components/ui/direction.tsx` | `/components#direction` |
+| 배지 | `src/components/ui/badge.tsx` | `/components#badge` |
+| 버튼 | `src/components/ui/button.tsx` | `/components#button` |
+| 버튼 그룹 | `src/components/ui/button-group.tsx` | `/components#button-group` |
+| 빈 상태 | `src/components/ui/empty.tsx` | `/components#empty` |
 | 사이드바 | `src/components/ui/sidebar.tsx` | `/components#sidebar` |
-| 스켈레톤 | `src/components/ui/skeleton.tsx` | `/components#skeleton` |
-| 슬라이더 | `src/components/ui/slider.tsx` | `/components#slider` |
+| 서랍 | `src/components/ui/drawer.tsx` | `/components#drawer` |
+| 선택 | `src/components/ui/select.tsx` | `/components#select` |
+| 설문 | `src/components/ui/questionnaire.tsx` | `/components#questionnaire` |
 | 소너 | `src/components/ui/sonner.tsx` | `/components#sonner` |
-| 스피너 | `src/components/ui/spinner.tsx` | `/components#spinner` |
+| 숫자 입력 | `src/components/ui/number-field.tsx` | `/components#number-field` |
 | 스위치 | `src/components/ui/switch.tsx` | `/components#switch` |
-| 표 | `src/components/ui/table.tsx` | `/components#table` |
+| 스켈레톤 | `src/components/ui/skeleton.tsx` | `/components#skeleton` |
+| 스크롤 영역 | `src/components/ui/scroll-area.tsx` | `/components#scroll-area` |
+| 스피너 | `src/components/ui/spinner.tsx` | `/components#spinner` |
+| 슬라이더 | `src/components/ui/slider.tsx` | `/components#slider` |
+| 시트 | `src/components/ui/sheet.tsx` | `/components#sheet` |
+| 아바타 | `src/components/ui/avatar.tsx` | `/components#avatar` |
+| 아코디언 | `src/components/ui/accordion.tsx` | `/components#accordion` |
+| 알림 | `src/components/ui/alert.tsx` | `/components#alert` |
+| 알림 대화상자 | `src/components/ui/alert-dialog.tsx` | `/components#alert-dialog` |
+| 인증번호 입력 | `src/components/ui/input-otp.tsx` | `/components#input-otp` |
+| 입력 | `src/components/ui/input.tsx` | `/components#input` |
+| 입력 그룹 | `src/components/ui/input-group.tsx` | `/components#input-group` |
+| 자동완성 | `src/components/ui/autocomplete.tsx` | `/components#autocomplete` |
+| 접기 | `src/components/ui/collapsible.tsx` | `/components#collapsible` |
+| 진행률 | `src/components/ui/progress.tsx` | `/components#progress` |
+| 차트 | `src/components/ui/chart.tsx` | `/components#chart` |
+| 첨부 | `src/components/ui/attachment.tsx` | `/components#attachment` |
+| 체크박스 | `src/components/ui/checkbox.tsx` | `/components#checkbox` |
+| 체크박스 그룹 | `src/components/ui/checkbox-group.tsx` | `/components#checkbox-group` |
+| 카드 | `src/components/ui/card.tsx` | `/components#card` |
+| 카운트다운 | `src/components/ui/countdown.tsx` | `/components#countdown` |
+| 캐러셀 | `src/components/ui/carousel.tsx` | `/components#carousel` |
+| 컨텍스트 메뉴 | `src/components/ui/context-menu.tsx` | `/components#context-menu` |
+| 코드 블록 | `src/components/ui/code-block.tsx` | `/components#code-block` |
+| 콤보박스 | `src/components/ui/combobox.tsx` | `/components#combobox` |
+| 크기 조절 | `src/components/ui/resizable.tsx` | `/components#resizable` |
+| 키보드 | `src/components/ui/kbd.tsx` | `/components#kbd` |
+| 타이포그래피 | `src/styles/typeset.css` | `/components#typeset` |
 | 탭 | `src/components/ui/tabs.tsx` | `/components#tabs` |
 | 텍스트 영역 | `src/components/ui/textarea.tsx` | `/components#textarea` |
-| 토스트 | `src/components/ui/toast.tsx` | `/components#toast` |
 | 토글 | `src/components/ui/toggle.tsx` | `/components#toggle` |
 | 토글 그룹 | `src/components/ui/toggle-group.tsx` | `/components#toggle-group` |
+| 토스트 | `src/components/ui/toast.tsx` | `/components#toast` |
 | 툴바 | `src/components/ui/toolbar.tsx` | `/components#toolbar` |
 | 툴팁 | `src/components/ui/tooltip.tsx` | `/components#tooltip` |
 | 트레이스 | `src/components/ui/trace.tsx` | `/components#trace` |
-| 타이포그래피 | `src/styles/typeset.css` | `/components#typeset` |
+| 팝오버 | `src/components/ui/popover.tsx` | `/components#popover` |
+| 페이지네이션 | `src/components/ui/pagination.tsx` | `/components#pagination` |
+| 폼 | `src/components/ui/form.tsx` | `/components#form` |
+| 표 | `src/components/ui/table.tsx` | `/components#table` |
+| 필드 | `src/components/ui/field.tsx` | `/components#field` |
+| 필드셋 | `src/components/ui/fieldset.tsx` | `/components#fieldset` |
+| 항목 | `src/components/ui/item.tsx` | `/components#item` |
+| 호버 카드 | `src/components/ui/hover-card.tsx` | `/components#hover-card` |
+| 화면 비율 | `src/components/ui/aspect-ratio.tsx` | `/components#aspect-ratio` |
 
 예시를 만들 때는 원본 파일을 복사하지 말고, 원본에 prop을 바꿔 씁니다. 새 UI 부품이 필요하면 아래처럼 추가합니다. 파일은 `src/components/ui/`에 생깁니다.
 
@@ -554,6 +555,8 @@ src/
 달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다. 기본 로케일과 시작 요일은 `src/components/ui/calendar.tsx` 주석과 구현을 보면 됩니다.
 
 날짜 선택은 달력과 팝오버를 조합합니다. `/components#date-picker`에서 기본, 기간, 생년월일, 입력, 시간 예시를 볼 수 있습니다.
+
+카운트다운은 목표일까지 남은 년·월·일을 보여 줍니다. `/components#countdown`에서 목표일을 바꿔 확인할 수 있습니다.
 
 데이터 표는 `src/publish/pages/data-table.tsx`입니다. `/components#data-table`과 대시보드에서 같은 표를 씁니다. 항목과 목표 열만 정렬할 수 있습니다.
 

@@ -1,9 +1,6 @@
 import * as React from "react"
 
-import {
-  DirectionProvider,
-  useDirection,
-} from "@/components/ui/direction"
+import { DirectionProvider, useDirection } from "@/components/ui/direction"
 import { Example, ExampleWrapper } from "@/publish/catalog/example"
 import {
   componentNav,
@@ -85,6 +82,9 @@ const DataTableExample = React.lazy(
 )
 const DatePickerExample = React.lazy(
   () => import("@/publish/catalog/date-picker-example")
+)
+const CountdownExample = React.lazy(
+  () => import("@/publish/catalog/countdown-example")
 )
 const DialogExample = React.lazy(
   () => import("@/publish/catalog/dialog-example")
@@ -233,6 +233,7 @@ const sectionViews: Record<string, React.ReactNode> = {
   calendar: <CalendarExample />,
   "data-table": <DataTableExample />,
   "date-picker": <DatePickerExample />,
+  countdown: <CountdownExample />,
   card: <CardExample />,
   carousel: <CarouselExample />,
   chart: <ChartExample />,
@@ -303,7 +304,9 @@ export function ComponentCatalog() {
   return (
     <div id="components" className="scroll-mt-4 border-t">
       <div className="flex items-baseline justify-between gap-3 px-4 pt-6 lg:px-6">
-        <h2 className="text-3xl font-semibold tracking-tight">Base UI 컴포넌트</h2>
+        <h2 className="text-3xl font-semibold tracking-tight">
+          Base UI 컴포넌트
+        </h2>
         <p className="text-xs text-muted-foreground">
           {componentNav.length}개 예제
         </p>
@@ -431,7 +434,9 @@ function CatalogSection({
         <ExampleBoundary name={title}>
           <React.Suspense fallback={<SectionFallback />}>
             {sidebar ? (
-              <div className="sidebar-preview mx-4 my-4 lg:mx-6">{children}</div>
+              <div className="sidebar-preview mx-4 my-4 lg:mx-6">
+                {children}
+              </div>
             ) : (
               children
             )}
@@ -477,8 +482,8 @@ function DirectionReadout() {
     <p className="w-full text-start text-sm" lang={rtl ? "ar" : "ko"}>
       {rtl ? (
         <>
-          الاتجاه <span className="font-medium">{String(direction)}</span>.
-          هذه الجملة تتبع اتجاه الكتابة الحالي.
+          الاتجاه <span className="font-medium">{String(direction)}</span>. هذه
+          الجملة تتبع اتجاه الكتابة الحالي.
         </>
       ) : (
         <>

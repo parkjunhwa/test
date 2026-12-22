@@ -1,8 +1,14 @@
 "use client"
 
+import * as React from "react"
+
 import { componentNav } from "@/publish/catalog/component-nav"
 import { useActiveSection } from "@/hooks/use-active-section"
 import { useAppPath } from "@/hooks/use-app-path"
+import {
+  matchesMenuQuery,
+  useSidebarMenuSearch,
+} from "@/components/layout/sidebar-menu-search"
 import {
   Collapsible,
   CollapsibleContent,
@@ -80,6 +86,7 @@ import {
   TextCursorIcon,
   TextCursorInputIcon,
   TextIcon,
+  TimerIcon,
   ToggleLeftIcon,
   ToggleRightIcon,
   TypeIcon,
@@ -108,6 +115,7 @@ const componentIcons: Record<string, LucideIcon> = {
   calendar: CalendarIcon,
   "data-table": TablePropertiesIcon,
   "date-picker": CalendarDaysIcon,
+  countdown: TimerIcon,
   card: SquareIcon,
   carousel: GalleryHorizontalIcon,
   chart: ChartColumnIcon,
@@ -175,16 +183,29 @@ const componentIcons: Record<string, LucideIcon> = {
 export function NavComponents() {
   const activeId = useActiveSection()
   const path = useAppPath()
+  const { query } = useSidebarMenuSearch()
+  const [open, setOpen] = React.useState(true)
+  const searching = query.trim().length > 0
+  const groupMatches = matchesMenuQuery("Base UI 컴포넌트", query)
+  const items = groupMatches
+    ? componentNav
+    : componentNav.filter((item) => matchesMenuQuery(item.title, query))
+
+  if (searching && items.length === 0) {
+    return null
+  }
 
   return (
     <SidebarGroup>
       <SidebarMenu>
-        <Collapsible defaultOpen className="group/collapsible">
+        <Collapsible
+          open={searching ? true : open}
+          onOpenChange={setOpen}
+          className="group/collapsible"
+        >
           <SidebarMenuItem>
             <CollapsibleTrigger
-              render={
-                <SidebarMenuButton tooltip="Base UI 컴포넌트" />
-              }
+              render={<SidebarMenuButton tooltip="Base UI 컴포넌트" />}
             >
               <LayoutGridIcon />
               <span>Base UI 컴포넌트</span>
@@ -192,13 +213,15 @@ export function NavComponents() {
             </CollapsibleTrigger>
             <CollapsibleContent>
               <SidebarMenuSub>
-                {componentNav.map((item) => {
+                {items.map((item) => {
                   const Icon = componentIcons[item.id]
                   return (
                     <SidebarMenuSubItem key={item.id}>
                       <SidebarMenuSubButton
                         href={`/components#${item.id}`}
-                        isActive={path === "/components" && activeId === item.id}
+                        isActive={
+                          path === "/components" && activeId === item.id
+                        }
                       >
                         {Icon ? <Icon /> : null}
                         <span>{item.title}</span>
@@ -214,4 +237,3 @@ export function NavComponents() {
     </SidebarGroup>
   )
 }
-
