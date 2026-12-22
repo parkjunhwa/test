@@ -37,11 +37,9 @@ export const componentNav = [
   { id: "sheet", title: "시트" },
   { id: "avatar", title: "아바타" },
   { id: "icons", title: "아이콘" },
-  { id: "sidebar-icon", title: "아이콘 사이드바" },
   { id: "accordion", title: "아코디언" },
   { id: "alert", title: "알림" },
   { id: "alert-dialog", title: "알림 대화상자" },
-  { id: "sidebar-inset", title: "인셋 사이드바" },
   { id: "input-otp", title: "인증번호 입력" },
   { id: "input", title: "입력" },
   { id: "input-group", title: "입력 그룹" },
@@ -74,7 +72,6 @@ export const componentNav = [
   { id: "pagination", title: "페이지네이션" },
   { id: "form", title: "폼" },
   { id: "table", title: "표" },
-  { id: "sidebar-floating", title: "플로팅 사이드바" },
   { id: "field", title: "필드" },
   { id: "fieldset", title: "필드셋" },
   { id: "item", title: "항목" },
@@ -82,9 +79,4 @@ export const componentNav = [
   { id: "aspect-ratio", title: "화면 비율" },
 ] as const
 
-export const sidebarSectionIds = new Set([
-  "sidebar",
-  "sidebar-icon",
-  "sidebar-inset",
-  "sidebar-floating",
-])
+export const sidebarSectionIds = new Set(["sidebar"])

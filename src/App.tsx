@@ -6,7 +6,12 @@ import { LoginPage } from "@/publish/pages/login-page"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { useAppPath } from "@/hooks/use-app-path"
 import { useSession } from "@/hooks/use-session"
-import { componentsPath, loginPath, navigate } from "@/lib/app-routes"
+import {
+  catalogSectionId,
+  componentsPath,
+  loginPath,
+  navigate,
+} from "@/lib/app-routes"
 
 const ComponentCatalog = React.lazy(() =>
   import("@/publish/catalog/component-catalog").then((mod) => ({
@@ -64,7 +69,7 @@ function useClientNavigation() {
 }
 
 function scrollToRoute() {
-  const hash = window.location.hash.replace("#", "")
+  const hash = catalogSectionId(window.location.hash.replace("#", ""))
   if (hash) {
     const target = document.getElementById(hash)
     if (target) {

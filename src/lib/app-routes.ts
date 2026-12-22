@@ -31,6 +31,12 @@ export function menuPath(id: string) {
   return `/${id}`
 }
 
+const catalogHashAliases: Record<string, string> = {
+  "sidebar-icon": "sidebar",
+  "sidebar-inset": "sidebar",
+  "sidebar-floating": "sidebar",
+}
+
 export function normalizeLegacyHash() {
   const hash = window.location.hash.replace("#", "")
   if (!hash || window.location.pathname !== "/") return
@@ -41,6 +47,20 @@ export function normalizeLegacyHash() {
   }
 
   window.history.replaceState(null, "", `${componentsPath}#${hash}`)
+}
+
+export function catalogSectionId(hash: string) {
+  return catalogHashAliases[hash] ?? hash
+}
+
+export function normalizeCatalogHash() {
+  if (window.location.pathname !== componentsPath) return
+
+  const hash = window.location.hash.replace("#", "")
+  const alias = catalogHashAliases[hash]
+  if (!alias) return
+
+  window.history.replaceState(null, "", `${componentsPath}#${alias}`)
 }
 
 export function navigate(to: string) {

@@ -1,13 +1,15 @@
 import * as React from "react"
 
+import { catalogSectionId } from "@/lib/app-routes"
+
 export function useActiveSection() {
   const [activeId, setActiveId] = React.useState(() =>
-    window.location.hash.replace("#", "")
+    catalogSectionId(window.location.hash.replace("#", ""))
   )
 
   React.useEffect(() => {
     const sync = () => {
-      setActiveId(window.location.hash.replace("#", ""))
+      setActiveId(catalogSectionId(window.location.hash.replace("#", "")))
     }
 
     window.addEventListener("hashchange", sync)

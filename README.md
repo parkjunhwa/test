@@ -290,7 +290,7 @@ import {
 </SidebarProvider>
 ```
 
-화면 예시는 `/components#sidebar`, `/components#sidebar-floating`에서 볼 수 있습니다.
+화면 예시는 `/components#sidebar`에서 볼 수 있습니다. 기본, 아이콘, 인셋, 플로팅 사이드바가 한 페이지에 있습니다. 예전 주소 `/components#sidebar-icon`, `/components#sidebar-inset`, `/components#sidebar-floating`으로 들어오면 `/components#sidebar`로 바뀝니다.
 
 ### 예: 타이포그래피
 
@@ -503,7 +503,7 @@ src/
 
 `/components`만 한 페이지에서 스크롤하며 보고, 각 예시는 `#button`처럼 주소 뒤 앵커로 이동합니다. 나머지 메뉴는 각각 독립된 페이지입니다.
 
-예전 주소 `/#lifecycle`, `/#button`으로 들어오면 새 주소로 바뀝니다.
+예전 주소 `/#lifecycle`, `/#button`으로 들어오면 새 주소로 바뀝니다. 예전 사이드바 예시 주소 `/components#sidebar-icon`, `/components#sidebar-inset`, `/components#sidebar-floating`도 `/components#sidebar`로 바뀝니다.
 
 화면 뼈대는 다음과 같습니다.
 
@@ -550,6 +550,7 @@ src/
 - 데모 화면
 - 아코디언, 버튼, 달력 등 개별 컴포넌트 예시
 - 데이터 표, 날짜 선택, 타이포그래피 예시
+- 사이드바 예시는 기본, 아이콘, 인셋, 플로팅을 `/components#sidebar`에서 함께 봅니다.
 - 예시는 화면 너비에 따라 1, 2, 3, 4, 6단으로 배열됩니다.
 
 달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다. 기본 로케일과 시작 요일은 `src/components/ui/calendar.tsx` 주석과 구현을 보면 됩니다.

@@ -34,7 +34,45 @@ import {
 } from "@/components/ui/sidebar"
 import { ChevronsUpDownIcon, CheckIcon, SearchIcon } from "lucide-react"
 
+import SidebarFloatingExample from "@/publish/catalog/sidebar-floating-example"
+import SidebarIconExample from "@/publish/catalog/sidebar-icon-example"
+import SidebarInsetExample from "@/publish/catalog/sidebar-inset-example"
+
+function SidebarPreview({
+  title,
+  children,
+}: {
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      <h4 className="text-base font-semibold tracking-tight">{title}</h4>
+      <div className="sidebar-preview">{children}</div>
+    </div>
+  )
+}
+
 export default function SidebarExample() {
+  return (
+    <>
+      <SidebarPreview title="기본">
+        <SidebarDefaultExample />
+      </SidebarPreview>
+      <SidebarPreview title="아이콘">
+        <SidebarIconExample />
+      </SidebarPreview>
+      <SidebarPreview title="인셋">
+        <SidebarInsetExample />
+      </SidebarPreview>
+      <SidebarPreview title="플로팅">
+        <SidebarFloatingExample />
+      </SidebarPreview>
+    </>
+  )
+}
+
+function SidebarDefaultExample() {
   const data = {
     versions: ["1.0.1", "1.1.0-alpha", "2.0.0-beta1"],
     navMain: [

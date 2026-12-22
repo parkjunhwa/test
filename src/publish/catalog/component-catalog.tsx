@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { DirectionProvider, useDirection } from "@/components/ui/direction"
 import { Example, ExampleWrapper } from "@/publish/catalog/example"
+import { catalogSectionId } from "@/lib/app-routes"
 import {
   componentNav,
   sidebarSectionIds,
@@ -164,15 +165,6 @@ const SeparatorExample = React.lazy(
   () => import("@/publish/catalog/separator-example")
 )
 const SheetExample = React.lazy(() => import("@/publish/catalog/sheet-example"))
-const SidebarFloatingExample = React.lazy(
-  () => import("@/publish/catalog/sidebar-floating-example")
-)
-const SidebarIconExample = React.lazy(
-  () => import("@/publish/catalog/sidebar-icon-example")
-)
-const SidebarInsetExample = React.lazy(
-  () => import("@/publish/catalog/sidebar-inset-example")
-)
 const SidebarExample = React.lazy(
   () => import("@/publish/catalog/sidebar-example")
 )
@@ -278,9 +270,6 @@ const sectionViews: Record<string, React.ReactNode> = {
   separator: <SeparatorExample />,
   sheet: <SheetExample />,
   sidebar: <SidebarExample />,
-  "sidebar-icon": <SidebarIconExample />,
-  "sidebar-inset": <SidebarInsetExample />,
-  "sidebar-floating": <SidebarFloatingExample />,
   skeleton: <SkeletonExample />,
   slider: <SliderExample />,
   sonner: <SonnerExample />,
@@ -338,7 +327,7 @@ function CatalogSection({
 }) {
   const ref = React.useRef<HTMLElement>(null)
   const [visible, setVisible] = React.useState(
-    () => window.location.hash.replace("#", "") === id
+    () => catalogSectionId(window.location.hash.replace("#", "")) === id
   )
 
   React.useEffect(() => {
@@ -348,7 +337,7 @@ function CatalogSection({
     if (!node) return
 
     const showIfTargeted = () => {
-      if (window.location.hash.replace("#", "") === id) {
+      if (catalogSectionId(window.location.hash.replace("#", "")) === id) {
         setVisible(true)
       }
     }
@@ -387,12 +376,15 @@ function CatalogSection({
       userMoved = true
     }
     const scroll = () => {
-      if (!userMoved && window.location.hash.replace("#", "") === id) {
+      if (
+        !userMoved &&
+        catalogSectionId(window.location.hash.replace("#", "")) === id
+      ) {
         node.scrollIntoView()
       }
     }
     const start = () => {
-      if (window.location.hash.replace("#", "") !== id) return
+      if (catalogSectionId(window.location.hash.replace("#", "")) !== id) return
       userMoved = false
       scroll()
       observer?.disconnect()
@@ -434,7 +426,7 @@ function CatalogSection({
         <ExampleBoundary name={title}>
           <React.Suspense fallback={<SectionFallback />}>
             {sidebar ? (
-              <div className="sidebar-preview mx-4 my-4 lg:mx-6">
+              <div className="mx-4 my-4 flex flex-col gap-6 lg:mx-6">
                 {children}
               </div>
             ) : (
