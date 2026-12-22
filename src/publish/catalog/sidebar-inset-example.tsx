@@ -161,6 +161,7 @@ export default function SidebarInsetExample() {
                 <Collapsible
                   key={item.title}
                   defaultOpen={item.isActive}
+                  className="group/collapsible"
                   render={<SidebarMenuItem />}
                 >
                   <SidebarMenuButton
@@ -174,11 +175,10 @@ export default function SidebarInsetExample() {
                     <>
                       <CollapsibleTrigger
                         render={
-                          <SidebarMenuAction className="data-open:rotate-90" />
+                          <SidebarMenuAction />
                         }
                       >
-                        <ChevronRightIcon
-                        />
+                        <ChevronRightIcon className="transition-transform duration-100 group-data-open/collapsible:rotate-90" />
                         <span className="sr-only">전환</span>
                       </CollapsibleTrigger>
                       <CollapsibleContent>
