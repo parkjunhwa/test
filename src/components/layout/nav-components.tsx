@@ -24,6 +24,7 @@ import {
   BellIcon,
   BoldIcon,
   BookmarkIcon,
+  CalendarDaysIcon,
   CalendarIcon,
   ChartColumnIcon,
   ChevronDownIcon,
@@ -73,6 +74,7 @@ import {
   SquareIcon,
   SwatchBookIcon,
   TableIcon,
+  TablePropertiesIcon,
   TagIcon,
   TerminalIcon,
   TextCursorIcon,
@@ -80,6 +82,7 @@ import {
   TextIcon,
   ToggleLeftIcon,
   ToggleRightIcon,
+  TypeIcon,
   ClipboardListIcon,
   TriangleAlertIcon,
   WrenchIcon,
@@ -103,6 +106,8 @@ const componentIcons: Record<string, LucideIcon> = {
   button: RectangleHorizontalIcon,
   "button-group": GroupIcon,
   calendar: CalendarIcon,
+  "data-table": TablePropertiesIcon,
+  "date-picker": CalendarDaysIcon,
   card: SquareIcon,
   carousel: GalleryHorizontalIcon,
   chart: ChartColumnIcon,
@@ -164,6 +169,7 @@ const componentIcons: Record<string, LucideIcon> = {
   toolbar: WrenchIcon,
   tooltip: InfoIcon,
   trace: GitBranchIcon,
+  typeset: TypeIcon,
 }
 
 export function NavComponents() {

@@ -33,6 +33,7 @@ import {
   rowSortingFeature,
   tableFeatures,
   useTable,
+  type Column,
   type ColumnFiltersState,
   type ColumnVisibilityState,
   type Row,
@@ -96,7 +97,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs"
-import { GripVerticalIcon, CircleCheckIcon, LoaderIcon, EllipsisVerticalIcon, Columns3Icon, ChevronDownIcon, PlusIcon, ChevronsLeftIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsRightIcon, TrendingUpIcon } from "lucide-react"
+import { GripVerticalIcon, CircleCheckIcon, LoaderIcon, EllipsisVerticalIcon, Columns3Icon, ChevronDownIcon, PlusIcon, ChevronsLeftIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsRightIcon, TrendingUpIcon, ArrowDownIcon, ArrowUpIcon, ArrowUpDownIcon } from "lucide-react"
 
 // New in v9: declare the features this table uses — anything you don't
 // register is tree-shaken out of the bundle.
@@ -144,6 +145,42 @@ function DragHandle({ id }: { id: number }) {
     </Button>
   )
 }
+
+function SortHeader({
+  column,
+  children,
+  align = "left",
+}: {
+  column: Column<typeof features, z.infer<typeof schema>>
+  children: React.ReactNode
+  align?: "left" | "right"
+}) {
+  const sorted = column.getIsSorted()
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      className={
+        align === "right"
+          ? "-mr-2 ml-auto h-8 px-2"
+          : "-ml-2 h-8 px-2"
+      }
+      onClick={(event) => column.getToggleSortingHandler()?.(event)}
+    >
+      {children}
+      {sorted === "desc" ? (
+        <ArrowDownIcon data-icon="inline-end" />
+      ) : sorted === "asc" ? (
+        <ArrowUpIcon data-icon="inline-end" />
+      ) : (
+        <ArrowUpDownIcon data-icon="inline-end" />
+      )}
+    </Button>
+  )
+}
+
 const columns = columnHelper.columns([
   columnHelper.display({
     id: "drag",
@@ -178,7 +215,7 @@ const columns = columnHelper.columns([
     enableHiding: false,
   }),
   columnHelper.accessor("header", {
-    header: "항목",
+    header: ({ column }) => <SortHeader column={column}>항목</SortHeader>,
     cell: ({ row }) => {
       return <TableCellViewer item={row.original} />
     },
@@ -186,6 +223,7 @@ const columns = columnHelper.columns([
   }),
   columnHelper.accessor("type", {
     header: "유형",
+    enableSorting: false,
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="px-1.5 text-muted-foreground">
@@ -196,6 +234,7 @@ const columns = columnHelper.columns([
   }),
   columnHelper.accessor("status", {
     header: "상태",
+    enableSorting: false,
     cell: ({ row }) => (
       <Badge variant="outline" className="px-1.5 text-muted-foreground">
         {row.original.status === "완료" ? (
@@ -209,7 +248,15 @@ const columns = columnHelper.columns([
     ),
   }),
   columnHelper.accessor("target", {
-    header: () => <div className="w-full text-right">목표</div>,
+    header: ({ column }) => (
+      <div className="flex w-full justify-end">
+        <SortHeader column={column} align="right">
+          목표
+        </SortHeader>
+      </div>
+    ),
+    sortFn: (rowA, rowB, columnId) =>
+      Number(rowA.getValue(columnId)) - Number(rowB.getValue(columnId)),
     cell: ({ row }) => (
       <form
         onSubmit={(e) => {
@@ -234,6 +281,7 @@ const columns = columnHelper.columns([
   }),
   columnHelper.accessor("limit", {
     header: () => <div className="w-full text-right">한도</div>,
+    enableSorting: false,
     cell: ({ row }) => (
       <form
         onSubmit={(e) => {
@@ -258,6 +306,7 @@ const columns = columnHelper.columns([
   }),
   columnHelper.accessor("reviewer", {
     header: "검토자",
+    enableSorting: false,
     cell: ({ row }) => {
       const isAssigned = row.original.reviewer !== "검토자 지정"
       if (isAssigned) {

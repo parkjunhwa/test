@@ -67,6 +67,7 @@ npm run preview
 | 로그인 처리 | `src/lib/session.ts`, `src/publish/pages/login-page.tsx` |
 | 화면 뼈대 | `src/App.tsx`, `src/components/layout/` |
 | 색과 테마 | `src/styles/index.css`, `src/lib/color-tokens.ts` |
+| 본문 타이포그래피 | `src/styles/typeset.css`, `/components#typeset` |
 | 경로 별칭 | `@/`는 `src/`를 가리킵니다. 설정은 `vite.config.ts`, `tsconfig.app.json` |
 
 ```tsx
@@ -291,9 +292,30 @@ import {
 
 화면 예시는 `/components#sidebar`, `/components#sidebar-floating`에서 볼 수 있습니다.
 
+### 예: 타이포그래피
+
+파일: `src/styles/typeset.css`
+
+타이포그래피는 React 컴포넌트가 아니라 CSS입니다. 마크다운이나 HTML 본문을 아래처럼 감싸면 제목, 문단, 목록, 코드가 스타일됩니다.
+
+```tsx
+<article className="typeset typeset-docs">
+  <h1>배포 안내</h1>
+  <p>본문입니다.</p>
+</article>
+```
+
+- `.typeset`: 스타일을 켭니다.
+- `.typeset-docs`: 문서용. 본문 15px, 줄 간격 1.75.
+- `.typeset-chat`: 채팅용. 줄 간격 1.6, 블록 간격 1em.
+- `--typeset-size`: 본문 글자 크기. 제목은 이 값에 대한 비율로 커집니다.
+- `.not-typeset`: 안쪽 컴포넌트 스타일을 그대로 둡니다.
+
+화면 예시는 `/components#typeset`에서 볼 수 있습니다. 그곳에는 제목 1~6, 본문, 코드의 크기 체계와 14px, 15px, 18px 본문 단계가 있습니다.
+
 ### 컴포넌트 파일 목록
 
-아래 파일도 같은 방식으로 상단 주석을 보면 됩니다. 예시 주소의 `#` 뒤 이름은 파일 이름과 같습니다.
+아래 항목도 같은 방식으로 확인하면 됩니다. UI 파일은 상단 주석을 보고, 타이포그래피는 `src/styles/typeset.css` 상단 주석을 봅니다. 예시 주소의 `#` 뒤 이름은 목록의 예시 칸과 같습니다.
 
 | 컴포넌트 | 파일 | 예시 |
 | --- | --- | --- |
@@ -310,6 +332,8 @@ import {
 | 버튼 | `src/components/ui/button.tsx` | `/components#button` |
 | 버튼 그룹 | `src/components/ui/button-group.tsx` | `/components#button-group` |
 | 달력 | `src/components/ui/calendar.tsx` | `/components#calendar` |
+| 데이터 표 | `src/publish/pages/data-table.tsx` | `/components#data-table` |
+| 날짜 선택 | `src/components/ui/calendar.tsx`, `src/components/ui/popover.tsx` | `/components#date-picker` |
 | 카드 | `src/components/ui/card.tsx` | `/components#card` |
 | 캐러셀 | `src/components/ui/carousel.tsx` | `/components#carousel` |
 | 차트 | `src/components/ui/chart.tsx` | `/components#chart` |
@@ -368,6 +392,7 @@ import {
 | 툴바 | `src/components/ui/toolbar.tsx` | `/components#toolbar` |
 | 툴팁 | `src/components/ui/tooltip.tsx` | `/components#tooltip` |
 | 트레이스 | `src/components/ui/trace.tsx` | `/components#trace` |
+| 타이포그래피 | `src/styles/typeset.css` | `/components#typeset` |
 
 예시를 만들 때는 원본 파일을 복사하지 말고, 원본에 prop을 바꿔 씁니다. 새 UI 부품이 필요하면 아래처럼 추가합니다. 파일은 `src/components/ui/`에 생깁니다.
 
@@ -498,7 +523,8 @@ src/
 - 요약 카드, 기간별 차트, 문서 표가 있습니다.
 - 금액은 원화로 표시합니다.
 - 날짜는 `yyyy.MM.dd` 형식입니다.
-- 표는 정렬, 필터, 페이지 이동, 행 순서 변경을 보여 줍니다.
+- 표는 필터, 페이지 이동, 행 순서 변경을 보여 줍니다.
+- 표의 **항목** 머리글을 누르면 가나다순, **목표** 머리글을 누르면 숫자순으로 정렬됩니다. 한 번 더 누르면 반대 방향입니다.
 
 ### 메뉴 페이지
 
@@ -522,9 +548,16 @@ src/
 - 아이콘 목록
 - 데모 화면
 - 아코디언, 버튼, 달력 등 개별 컴포넌트 예시
+- 데이터 표, 날짜 선택, 타이포그래피 예시
 - 예시는 화면 너비에 따라 1, 2, 3, 4, 6단으로 배열됩니다.
 
 달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다. 기본 로케일과 시작 요일은 `src/components/ui/calendar.tsx` 주석과 구현을 보면 됩니다.
+
+날짜 선택은 달력과 팝오버를 조합합니다. `/components#date-picker`에서 기본, 기간, 생년월일, 입력, 시간 예시를 볼 수 있습니다.
+
+데이터 표는 `src/publish/pages/data-table.tsx`입니다. `/components#data-table`과 대시보드에서 같은 표를 씁니다. 항목과 목표 열만 정렬할 수 있습니다.
+
+타이포그래피는 `/components#typeset`에서 문서, 채팅, 글자 크기 체계를 볼 수 있습니다.
 
 ### 공통 화면 기능
 

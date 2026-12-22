@@ -80,6 +80,12 @@ const CommandExample = React.lazy(
 const ContextMenuExample = React.lazy(
   () => import("@/publish/catalog/context-menu-example")
 )
+const DataTableExample = React.lazy(
+  () => import("@/publish/catalog/data-table-example")
+)
+const DatePickerExample = React.lazy(
+  () => import("@/publish/catalog/date-picker-example")
+)
 const DialogExample = React.lazy(
   () => import("@/publish/catalog/dialog-example")
 )
@@ -204,6 +210,9 @@ const TooltipExample = React.lazy(
   () => import("@/publish/catalog/tooltip-example")
 )
 const TraceExample = React.lazy(() => import("@/publish/catalog/trace-example"))
+const TypesetExample = React.lazy(
+  () => import("@/publish/catalog/typeset-example")
+)
 
 const sectionViews: Record<string, React.ReactNode> = {
   icons: <IconGallery />,
@@ -222,6 +231,8 @@ const sectionViews: Record<string, React.ReactNode> = {
   button: <ButtonExample />,
   "button-group": <ButtonGroupExample />,
   calendar: <CalendarExample />,
+  "data-table": <DataTableExample />,
+  "date-picker": <DatePickerExample />,
   card: <CardExample />,
   carousel: <CarouselExample />,
   chart: <ChartExample />,
@@ -283,6 +294,7 @@ const sectionViews: Record<string, React.ReactNode> = {
   toolbar: <ToolbarExample />,
   tooltip: <TooltipExample />,
   trace: <TraceExample />,
+  typeset: <TypesetExample />,
 }
 
 export { componentNav }

@@ -15,6 +15,8 @@ export const componentNav = [
   { id: "button", title: "버튼" },
   { id: "button-group", title: "버튼 그룹" },
   { id: "calendar", title: "달력" },
+  { id: "data-table", title: "데이터 표" },
+  { id: "date-picker", title: "날짜 선택" },
   { id: "card", title: "카드" },
   { id: "carousel", title: "캐러셀" },
   { id: "chart", title: "차트" },
@@ -76,6 +78,7 @@ export const componentNav = [
   { id: "toolbar", title: "툴바" },
   { id: "tooltip", title: "툴팁" },
   { id: "trace", title: "트레이스" },
+  { id: "typeset", title: "타이포그래피" },
 ] as const
 
 export const sidebarSectionIds = new Set([
