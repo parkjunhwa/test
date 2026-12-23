@@ -62,7 +62,7 @@ npm run preview
 | --- | --- |
 | 화면이 어떻게 보이는지 | 실행 중인 사이트, `/components` |
 | 컴포넌트 prop과 기본값 | `src/components/ui/*.tsx` 상단 한글 주석 |
-| 컴포넌트 사용 예시 | `src/publish/catalog/*-example.tsx`, `/components#버튼이름` |
+| 컴포넌트 사용 예시 | `src/publish/catalog/*-example.tsx`, `/components#button` |
 | 페이지 주소 | `src/lib/app-routes.ts` |
 | 로그인 처리 | `src/lib/session.ts`, `src/publish/pages/login-page.tsx` |
 | 화면 뼈대 | `src/App.tsx`, `src/components/layout/` |
@@ -313,6 +313,33 @@ import {
 
 화면 예시는 `/components#typeset`에서 볼 수 있습니다. 그곳에는 제목 1~6, 본문, 코드의 크기 체계와 14px, 15px, 18px 본문 단계가 있습니다.
 
+### 예: 시간 선택
+
+파일: `src/components/ui/time-picker.tsx`
+
+```tsx
+/**
+ * 시간 선택. 시계 원판에서 시와 분을 고릅니다.
+ *
+ * - `id`: Label의 `htmlFor`와 연결합니다.
+ * - `hourCycle`: `24h`이면 24시간 원판, `12h`이면 오전·오후와 12시간 원판입니다. 기본값 `24h`.
+ * - `value` / `defaultValue`: `HH:mm` 형식의 24시간 값입니다.
+ * - `onValueChange`: 확인하거나 입력 값이 바뀔 때 호출됩니다. 항상 `HH:mm`입니다.
+ * - `disabled`: 입력과 시계 열기를 막습니다.
+ * - `placeholder`: 안내 문구. 기본값 `시간 선택`.
+ * - `className`: 추가 스타일.
+ */
+```
+
+```tsx
+import { TimePicker } from "@/components/ui/time-picker"
+
+<TimePicker id="start-time" defaultValue="10:30" />
+<TimePicker id="start-time-period" hourCycle="12h" defaultValue="10:30" />
+```
+
+`12h`이면 입력에 `오전 10:30`처럼 오전·오후가 앞에 오고, 선택 창에서도 오전·오후가 시·분 왼쪽에 있습니다. 화면 예시는 `/components#time-picker`에서 볼 수 있습니다.
+
 ### 컴포넌트 파일 목록
 
 아래 항목도 같은 방식으로 확인하면 됩니다. UI 파일은 상단 주석을 보고, 타이포그래피는 `src/styles/typeset.css` 상단 주석을 봅니다. 예시 주소의 `#` 뒤 이름은 목록의 예시 칸과 같습니다.
@@ -322,10 +349,10 @@ import {
 | 경로 | `src/components/ui/breadcrumb.tsx` | `/components#breadcrumb` |
 | 구분선 | `src/components/ui/separator.tsx` | `/components#separator` |
 | 기본 선택 | `src/components/ui/native-select.tsx` | `/components#native-select` |
-| 날짜 선택 | `src/components/ui/calendar.tsx`, `src/components/ui/popover.tsx` | `/components#date-picker` |
 | 내비게이션 메뉴 | `src/components/ui/navigation-menu.tsx` | `/components#navigation-menu` |
-| 달력 | `src/components/ui/calendar.tsx` | `/components#calendar` |
+| 달력 | `src/components/ui/calendar.tsx`, `src/components/ui/popover.tsx` | `/components#calendar` |
 | 대화상자 | `src/components/ui/dialog.tsx` | `/components#dialog` |
+| 데모 | `src/publish/catalog/demo.tsx` | `/components#demo` |
 | 데이터 표 | `src/publish/pages/data-table.tsx` | `/components#data-table` |
 | 드롭다운 메뉴 | `src/components/ui/dropdown-menu.tsx` | `/components#dropdown-menu` |
 | 라디오 그룹 | `src/components/ui/radio-group.tsx` | `/components#radio-group` |
@@ -353,8 +380,10 @@ import {
 | 스크롤 영역 | `src/components/ui/scroll-area.tsx` | `/components#scroll-area` |
 | 스피너 | `src/components/ui/spinner.tsx` | `/components#spinner` |
 | 슬라이더 | `src/components/ui/slider.tsx` | `/components#slider` |
+| 시간 선택 | `src/components/ui/time-picker.tsx`, `src/components/ui/input-group.tsx` | `/components#time-picker` |
 | 시트 | `src/components/ui/sheet.tsx` | `/components#sheet` |
 | 아바타 | `src/components/ui/avatar.tsx` | `/components#avatar` |
+| 아이콘 | `src/publish/catalog/icon-gallery.tsx` | `/components#icons` |
 | 아코디언 | `src/components/ui/accordion.tsx` | `/components#accordion` |
 | 알림 | `src/components/ui/alert.tsx` | `/components#alert` |
 | 알림 대화상자 | `src/components/ui/alert-dialog.tsx` | `/components#alert-dialog` |
@@ -372,6 +401,7 @@ import {
 | 카운트다운 | `src/components/ui/countdown.tsx` | `/components#countdown` |
 | 캐러셀 | `src/components/ui/carousel.tsx` | `/components#carousel` |
 | 컨텍스트 메뉴 | `src/components/ui/context-menu.tsx` | `/components#context-menu` |
+| 컴포넌트 | `src/publish/catalog/component-example.tsx` | `/components#component-example` |
 | 코드 블록 | `src/components/ui/code-block.tsx` | `/components#code-block` |
 | 콤보박스 | `src/components/ui/combobox.tsx` | `/components#combobox` |
 | 크기 조절 | `src/components/ui/resizable.tsx` | `/components#resizable` |
@@ -421,7 +451,7 @@ React가 화면을 그리는 기반이고, Base UI가 동작과 접근성을 맡
 
 화면 코드는 `@/components/ui/...`를 씁니다. 호출 순서는 예제 화면 → shadcn 컴포넌트 → Base UI 프리미티브 → React입니다.
 
-캐러셀은 `embla-carousel-react`, 달력은 `react-day-picker`, 차트는 `recharts`를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.
+캐러셀은 `embla-carousel-react`, 달력은 `react-day-picker`, 차트는 `recharts`, 시계 원판은 `timepicker-ui`를 씁니다. 메시지, 말풍선, 트레이스 예시는 AI SDK를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.
 
 ## 폴더 구조
 
@@ -546,16 +576,19 @@ src/
 
 `/components`에서 Base UI 컴포넌트 예시를 볼 수 있습니다.
 
-- 아이콘 목록
-- 데모 화면
+- 아이콘 목록 `/components#icons`
+- 데모 화면 `/components#demo`
+- 컴포넌트 조합 `/components#component-example`
 - 아코디언, 버튼, 달력 등 개별 컴포넌트 예시
-- 데이터 표, 날짜 선택, 타이포그래피 예시
+- 데이터 표, 시간 선택, 타이포그래피 예시
 - 사이드바 예시는 기본, 아이콘, 인셋, 플로팅을 `/components#sidebar`에서 함께 봅니다.
 - 예시는 화면 너비에 따라 1, 2, 3, 4, 6단으로 배열됩니다.
 
 달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다. 기본 로케일과 시작 요일은 `src/components/ui/calendar.tsx` 주석과 구현을 보면 됩니다.
 
-날짜 선택은 달력과 팝오버를 조합합니다. `/components#date-picker`에서 기본, 기간, 생년월일, 입력, 시간 예시를 볼 수 있습니다.
+날짜 선택은 달력과 팝오버를 조합합니다. `/components#calendar`에서 간단한 날짜 선택, 기간 선택, 드롭다운 날짜 선택, 입력 예시를 볼 수 있습니다.
+
+시간 선택은 `/components#time-picker`에서 기본 시간 입력, 24시간 시계 원판, 오전·오후 12시간 시계 원판을 볼 수 있습니다. `hourCycle`이 `24h`이면 24시간 원판이고, `12h`이면 오전·오후와 12시간 원판입니다. 값은 항상 `HH:mm` 형식입니다.
 
 카운트다운은 목표일까지 남은 년·월·일을 보여 줍니다. `/components#countdown`에서 목표일을 바꿔 확인할 수 있습니다.
 
@@ -566,7 +599,7 @@ src/
 ### 공통 화면 기능
 
 - 라이트, 다크, 자동 테마
-- 컬러 토큰 변경. 뉴트럴, 블루, 바이올렛, 그린, 오렌지, 로즈
+- 컬러 토큰 변경. 뉴트럴, 블루, 바이올렛, 그린, 오렌지, 로즈, 직접 지정
 - 사이드바 접기
 - 헤더와 사이드바의 계정 메뉴
 - 프로필 수정 대화상자
@@ -603,4 +636,4 @@ src/
 
 ---
 
-작성 및 수정 : 박준화 (2026.12.22)
+작성 및 수정 : 박준화 (2026.12.23)

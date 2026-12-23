@@ -81,8 +81,8 @@ const ContextMenuExample = React.lazy(
 const DataTableExample = React.lazy(
   () => import("@/publish/catalog/data-table-example")
 )
-const DatePickerExample = React.lazy(
-  () => import("@/publish/catalog/date-picker-example")
+const TimePickerExample = React.lazy(
+  () => import("@/publish/catalog/time-picker-example")
 )
 const CountdownExample = React.lazy(
   () => import("@/publish/catalog/countdown-example")
@@ -224,7 +224,7 @@ const sectionViews: Record<string, React.ReactNode> = {
   "button-group": <ButtonGroupExample />,
   calendar: <CalendarExample />,
   "data-table": <DataTableExample />,
-  "date-picker": <DatePickerExample />,
+  "time-picker": <TimePickerExample />,
   countdown: <CountdownExample />,
   card: <CardExample />,
   carousel: <CarouselExample />,

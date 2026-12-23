@@ -183,3 +183,169 @@
   --typeset-leading: 1.6;
   --typeset-flow: 1em;
 }
+
+[data-slot="time-picker"] .app-time-picker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.tp-ui-modal {
+  --tp-color-scheme: only light;
+  --tp-bg: var(--popover);
+  --tp-surface: var(--muted);
+  --tp-surface-hover: var(--accent);
+  --tp-input-bg: var(--muted);
+  --tp-text: var(--popover-foreground);
+  --tp-text-secondary: var(--muted-foreground);
+  --tp-text-icon: var(--muted-foreground);
+  --tp-primary: var(--primary);
+  --tp-on-primary: var(--primary-foreground);
+  --tp-primary-container: var(--accent);
+  --tp-on-primary-container: var(--accent-foreground);
+  --tp-outline: var(--ring);
+  --tp-border: var(--border);
+  --tp-font-family: var(--font-sans);
+  --tp-border-radius: var(--radius-xl);
+  --tp-backdrop: rgb(0 0 0 / 10%);
+  --tp-btn-text: var(--primary);
+  --tp-am-pm-active: var(--primary);
+  --tp-am-pm-text-selected: var(--primary-foreground);
+  --tp-am-pm-text-unselected: var(--muted-foreground);
+  background-color: rgb(0 0 0 / 10%);
+  backdrop-filter: blur(4px);
+}
+
+.tp-ui-modal .app-time-picker.tp-ui-wrapper {
+  overflow: hidden;
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-select-time {
+  padding: 1rem 1rem 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--popover-foreground);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-header {
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-wrapper-type-time {
+  order: -1;
+  margin-right: 0.5rem;
+  margin-left: 0;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-am,
+.tp-ui-modal .app-time-picker .tp-ui-pm {
+  min-width: 2.75rem;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-color: var(--border);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-am.active,
+.tp-ui-modal .app-time-picker .tp-ui-pm.active,
+.tp-ui-modal .app-time-picker .tp-ui-am[aria-checked="true"],
+.tp-ui-modal .app-time-picker .tp-ui-pm[aria-checked="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-header.mobile,
+.tp-ui-modal .app-time-picker .tp-ui-header.show {
+  padding-bottom: 1rem;
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-mobile-clock-wrapper.expanded {
+  margin-bottom: 1rem;
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-footer {
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklch, var(--muted) 50%, transparent);
+  padding: 0.5rem 1rem;
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-keyboard-icon-wrapper {
+  margin: 0 auto 0 0;
+  border-radius: var(--radius-lg);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-keyboard-icon {
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: var(--radius-lg);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-keyboard-icon:hover {
+  background: var(--muted);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-wrapper-btn {
+  gap: 0.5rem;
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-cancel-btn,
+.tp-ui-modal .app-time-picker .tp-ui-ok-btn {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  padding: 0 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-cancel-btn {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-cancel-btn:hover {
+  background: var(--muted);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-ok-btn {
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.tp-ui-modal .app-time-picker .tp-ui-ok-btn:hover {
+  background: color-mix(in oklch, var(--primary) 80%, transparent);
+}
+
+.dark .tp-ui-modal {
+  --tp-color-scheme: only dark;
+}
+
+.dark .tp-ui-modal .app-time-picker .tp-ui-cancel-btn {
+  border-color: var(--input);
+  background: color-mix(in oklch, var(--input) 30%, transparent);
+}
+
+.dark .tp-ui-modal .app-time-picker .tp-ui-cancel-btn:hover {
+  background: color-mix(in oklch, var(--input) 50%, transparent);
+}

@@ -260,7 +260,7 @@ npm run preview</code></pre>
             </tr>
             <tr>
               <td>컴포넌트 사용 예시</td>
-              <td><code>src/publish/catalog/*-example.tsx</code>, <code>/components#버튼이름</code></td>
+              <td><code>src/publish/catalog/*-example.tsx</code>, <code>/components#button</code></td>
             </tr>
             <tr>
               <td>페이지 주소</td>
@@ -483,6 +483,24 @@ import {
           <li><code>.not-typeset</code>: 안쪽 컴포넌트 스타일을 그대로 둡니다.</li>
         </ul>
         <p>화면 예시는 <code>/components#typeset</code>에서 볼 수 있습니다. 그곳에는 제목 1~6, 본문, 코드의 크기 체계와 14px, 15px, 18px 본문 단계가 있습니다.</p>
+        <h3>예: 시간 선택</h3>
+        <p>파일: <code>src/components/ui/time-picker.tsx</code></p>
+        <pre><code class="language-tsx">/**
+ * 시간 선택. 시계 원판에서 시와 분을 고릅니다.
+ *
+ * - `id`: Label의 `htmlFor`와 연결합니다.
+ * - `hourCycle`: `24h`이면 24시간 원판, `12h`이면 오전·오후와 12시간 원판입니다. 기본값 `24h`.
+ * - `value` / `defaultValue`: `HH:mm` 형식의 24시간 값입니다.
+ * - `onValueChange`: 확인하거나 입력 값이 바뀔 때 호출됩니다. 항상 `HH:mm`입니다.
+ * - `disabled`: 입력과 시계 열기를 막습니다.
+ * - `placeholder`: 안내 문구. 기본값 `시간 선택`.
+ * - `className`: 추가 스타일.
+ */</code></pre>
+        <pre><code class="language-tsx">import { TimePicker } from "@/components/ui/time-picker"
+
+&lt;TimePicker id="start-time" defaultValue="10:30" /&gt;
+&lt;TimePicker id="start-time-period" hourCycle="12h" defaultValue="10:30" /&gt;</code></pre>
+        <p><code>12h</code>이면 입력에 <code>오전 10:30</code>처럼 오전·오후가 앞에 오고, 선택 창에서도 오전·오후가 시·분 왼쪽에 있습니다. 화면 예시는 <code>/components#time-picker</code>에서 볼 수 있습니다.</p>
         <h3>컴포넌트 파일 목록</h3>
         <p>아래 항목도 같은 방식으로 확인하면 됩니다. UI 파일은 상단 주석을 보고, 타이포그래피는 <code>src/styles/typeset.css</code> 상단 주석을 봅니다. 예시 주소의 <code>#</code> 뒤 이름은 목록의 예시 칸과 같습니다.</p>
         <table>
@@ -510,24 +528,24 @@ import {
               <td><code>/components#native-select</code></td>
             </tr>
             <tr>
-              <td>날짜 선택</td>
-              <td><code>src/components/ui/calendar.tsx</code>, <code>src/components/ui/popover.tsx</code></td>
-              <td><code>/components#date-picker</code></td>
-            </tr>
-            <tr>
               <td>내비게이션 메뉴</td>
               <td><code>src/components/ui/navigation-menu.tsx</code></td>
               <td><code>/components#navigation-menu</code></td>
             </tr>
             <tr>
               <td>달력</td>
-              <td><code>src/components/ui/calendar.tsx</code></td>
+              <td><code>src/components/ui/calendar.tsx</code>, <code>src/components/ui/popover.tsx</code></td>
               <td><code>/components#calendar</code></td>
             </tr>
             <tr>
               <td>대화상자</td>
               <td><code>src/components/ui/dialog.tsx</code></td>
               <td><code>/components#dialog</code></td>
+            </tr>
+            <tr>
+              <td>데모</td>
+              <td><code>src/publish/catalog/demo.tsx</code></td>
+              <td><code>/components#demo</code></td>
             </tr>
             <tr>
               <td>데이터 표</td>
@@ -665,6 +683,11 @@ import {
               <td><code>/components#slider</code></td>
             </tr>
             <tr>
+              <td>시간 선택</td>
+              <td><code>src/components/ui/time-picker.tsx</code>, <code>src/components/ui/input-group.tsx</code></td>
+              <td><code>/components#time-picker</code></td>
+            </tr>
+            <tr>
               <td>시트</td>
               <td><code>src/components/ui/sheet.tsx</code></td>
               <td><code>/components#sheet</code></td>
@@ -673,6 +696,11 @@ import {
               <td>아바타</td>
               <td><code>src/components/ui/avatar.tsx</code></td>
               <td><code>/components#avatar</code></td>
+            </tr>
+            <tr>
+              <td>아이콘</td>
+              <td><code>src/publish/catalog/icon-gallery.tsx</code></td>
+              <td><code>/components#icons</code></td>
             </tr>
             <tr>
               <td>아코디언</td>
@@ -758,6 +786,11 @@ import {
               <td>컨텍스트 메뉴</td>
               <td><code>src/components/ui/context-menu.tsx</code></td>
               <td><code>/components#context-menu</code></td>
+            </tr>
+            <tr>
+              <td>컴포넌트</td>
+              <td><code>src/publish/catalog/component-example.tsx</code></td>
+              <td><code>/components#component-example</code></td>
             </tr>
             <tr>
               <td>코드 블록</td>
@@ -912,7 +945,7 @@ import {
           </tbody>
         </table>
         <p>화면 코드는 <code>@/components/ui/...</code>를 씁니다. 호출 순서는 예제 화면 → shadcn 컴포넌트 → Base UI 프리미티브 → React입니다.</p>
-        <p>캐러셀은 <code>embla-carousel-react</code>, 달력은 <code>react-day-picker</code>, 차트는 <code>recharts</code>를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.</p>
+        <p>캐러셀은 <code>embla-carousel-react</code>, 달력은 <code>react-day-picker</code>, 차트는 <code>recharts</code>, 시계 원판은 <code>timepicker-ui</code>를 씁니다. 메시지, 말풍선, 트레이스 예시는 AI SDK를 씁니다. Base UI는 상호작용이 복잡한 기본 컨트롤에 쓰입니다.</p>
       </section>
       <section id="folders">
         <h2>폴더 구조</h2>
@@ -1110,22 +1143,24 @@ import {
         <h3>컴포넌트 가이드</h3>
         <p><code>/components</code>에서 Base UI 컴포넌트 예시를 볼 수 있습니다.</p>
         <ul>
-          <li>아이콘 목록</li>
-          <li>데모 화면</li>
+          <li>아이콘 목록 <code>/components#icons</code></li>
+          <li>데모 화면 <code>/components#demo</code></li>
+          <li>컴포넌트 조합 <code>/components#component-example</code></li>
           <li>아코디언, 버튼, 달력 등 개별 컴포넌트 예시</li>
-          <li>데이터 표, 날짜 선택, 타이포그래피 예시</li>
+          <li>데이터 표, 시간 선택, 타이포그래피 예시</li>
           <li>사이드바 예시는 기본, 아이콘, 인셋, 플로팅을 <code>/components#sidebar</code>에서 함께 봅니다.</li>
           <li>예시는 화면 너비에 따라 1, 2, 3, 4, 6단으로 배열됩니다.</li>
         </ul>
         <p>달력은 일, 월, 화, 수, 목, 금, 토 순서로 시작합니다. 기본 로케일과 시작 요일은 <code>src/components/ui/calendar.tsx</code> 주석과 구현을 보면 됩니다.</p>
-        <p>날짜 선택은 달력과 팝오버를 조합합니다. <code>/components#date-picker</code>에서 기본, 기간, 생년월일, 입력, 시간 예시를 볼 수 있습니다.</p>
+        <p>날짜 선택은 달력과 팝오버를 조합합니다. <code>/components#calendar</code>에서 간단한 날짜 선택, 기간 선택, 드롭다운 날짜 선택, 입력 예시를 볼 수 있습니다.</p>
+        <p>시간 선택은 <code>/components#time-picker</code>에서 기본 시간 입력, 24시간 시계 원판, 오전·오후 12시간 시계 원판을 볼 수 있습니다. <code>hourCycle</code>이 <code>24h</code>이면 24시간 원판이고, <code>12h</code>이면 오전·오후와 12시간 원판입니다. 값은 항상 <code>HH:mm</code> 형식입니다.</p>
         <p>카운트다운은 목표일까지 남은 년·월·일을 보여 줍니다. <code>/components#countdown</code>에서 목표일을 바꿔 확인할 수 있습니다.</p>
         <p>데이터 표는 <code>src/publish/pages/data-table.tsx</code>입니다. <code>/components#data-table</code>과 대시보드에서 같은 표를 씁니다. 항목과 목표 열만 정렬할 수 있습니다.</p>
         <p>타이포그래피는 <code>/components#typeset</code>에서 문서, 채팅, 글자 크기 체계를 볼 수 있습니다.</p>
         <h3>공통 화면 기능</h3>
         <ul>
           <li>라이트, 다크, 자동 테마</li>
-          <li>컬러 토큰 변경. 뉴트럴, 블루, 바이올렛, 그린, 오렌지, 로즈</li>
+          <li>컬러 토큰 변경. 뉴트럴, 블루, 바이올렛, 그린, 오렌지, 로즈, 직접 지정</li>
           <li>사이드바 접기</li>
           <li>헤더와 사이드바의 계정 메뉴</li>
           <li>프로필 수정 대화상자</li>
@@ -1165,7 +1200,7 @@ import {
           <li>등록한 Primitive를 원본에 적용한 뒤 전달합니다.</li>
         </ul>
       </section>
-      <footer>작성 및 수정 : 박준화 (2026.12.22)</footer>
+      <footer>작성 및 수정 : 박준화 (2026.12.23)</footer>
     </div>
   </body>
 </html>

@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Calendar, CalendarDayButton } from "@/components/ui/calendar"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import {
   InputGroup,
   InputGroupAddon,
@@ -42,6 +43,7 @@ export default function CalendarExample() {
       <DatePickerSimple />
       <DataPickerWithDropdowns />
       <DatePickerWithRange />
+      <DatePickerInput />
       <CalendarInCard />
       <CalendarInPopover />
     </ExampleWrapper>
@@ -467,6 +469,50 @@ function DataPickerWithDropdowns() {
             </div>
           </PopoverContent>
         </Popover>
+      </Field>
+    </Example>
+  )
+}
+
+function DatePickerInput() {
+  const [date, setDate] = React.useState<Date>()
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <Example title="입력">
+      <Field className="mx-auto w-72">
+        <FieldLabel htmlFor="date-picker-input">구독일</FieldLabel>
+        <div className="flex gap-2">
+          <Input
+            id="date-picker-input"
+            value={date ? formatKo(date) : ""}
+            placeholder="날짜 선택"
+            readOnly
+          />
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="달력 열기"
+                />
+              }
+            >
+              <CalendarIcon />
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="end">
+              <Calendar
+                mode="single"
+                selected={date}
+                onSelect={(next) => {
+                  setDate(next)
+                  setOpen(false)
+                }}
+              />
+            </PopoverContent>
+          </Popover>
+        </div>
       </Field>
     </Example>
   )
