@@ -9,35 +9,81 @@ function columnCount(width: number) {
   return 1
 }
 
+function packMasonry(heights: number[], columnTotal: number, gap: number) {
+  const buckets = Array.from({ length: columnTotal }, () => [] as number[])
+  const colHeights = Array.from({ length: columnTotal }, () => 0)
+
+  heights.forEach((height, index) => {
+    let target = 0
+    for (let column = 1; column < columnTotal; column++) {
+      if (colHeights[column] < colHeights[target]) {
+        target = column
+      }
+    }
+    if (buckets[target].length > 0) {
+      colHeights[target] += gap
+    }
+    buckets[target].push(index)
+    colHeights[target] += height
+  })
+
+  return buckets
+}
+
+function sameBuckets(a: number[][], b: number[][]) {
+  return JSON.stringify(a) === JSON.stringify(b)
+}
+
 function ExampleWrapper({
   className,
   children,
   ...props
 }: React.ComponentProps<"div">) {
   const ref = React.useRef<HTMLDivElement>(null)
+  const itemRefs = React.useRef<Array<HTMLDivElement | null>>([])
   const [columns, setColumns] = React.useState(1)
+  const [packed, setPacked] = React.useState<number[][]>([])
   const items = React.Children.toArray(children)
   const columnTotal = Math.min(columns, Math.max(items.length, 1))
-  const buckets = Array.from({ length: columnTotal }, () => [] as React.ReactNode[])
 
-  items.forEach((item, index) => {
-    buckets[index % columnTotal].push(item)
+  const fallback = Array.from({ length: columnTotal }, () => [] as number[])
+  items.forEach((_, index) => {
+    fallback[index % columnTotal].push(index)
   })
+  const buckets = packed.length === columnTotal ? packed : fallback
+
+  const pack = React.useCallback(() => {
+    const heights = items.map(
+      (_, index) => itemRefs.current[index]?.getBoundingClientRect().height ?? 0
+    )
+    if (items.length > 0 && heights.some((height) => height === 0)) {
+      return
+    }
+    const next = packMasonry(heights, columnTotal, 16)
+    setPacked((current) => (sameBuckets(current, next) ? current : next))
+  }, [columnTotal, items.length])
 
   React.useLayoutEffect(() => {
     const node = ref.current
     if (!node) return
 
-    const update = () => {
+    const updateColumns = () => {
       const next = columnCount(node.clientWidth)
       setColumns((current) => (current === next ? current : next))
     }
 
-    update()
-    const observer = new ResizeObserver(update)
+    updateColumns()
+    const observer = new ResizeObserver(() => {
+      updateColumns()
+      pack()
+    })
     observer.observe(node)
+    itemRefs.current.forEach((item) => {
+      if (item) observer.observe(item)
+    })
+    pack()
     return () => observer.disconnect()
-  }, [])
+  }, [pack, packed, columnTotal, items.length])
 
   return (
     <div className="w-full bg-muted dark:bg-background">
@@ -56,7 +102,16 @@ function ExampleWrapper({
             key={index}
             className="flex min-w-0 flex-1 flex-col gap-4"
           >
-            {bucket}
+            {bucket.map((itemIndex) => (
+              <div
+                key={itemIndex}
+                ref={(node) => {
+                  itemRefs.current[itemIndex] = node
+                }}
+              >
+                {items[itemIndex]}
+              </div>
+            ))}
           </div>
         ))}
       </div>

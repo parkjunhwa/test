@@ -161,8 +161,6 @@ export default function CodeBlockExample() {
       <CodeBlockShowMoreScroll />
       <CodeBlockHighlighted />
       <CodeBlockEmpty />
-      <CodeBlockSmall />
-      <CodeBlockSmallDestructive />
       <CodeBlockTrace />
       <CodeBlockTypeset />
       <CodeBlockWrapLineNumbers />
@@ -170,7 +168,6 @@ export default function CodeBlockExample() {
       <CodeBlockDiffWrap />
       <CodeBlockHeaderEdges />
       <CodeBlockSmallest />
-      <CodeBlockSmallCombinations />
       <CodeBlockStreamed />
       <CodeBlockMarkdown />
       <CodeBlockLanguages />
@@ -185,9 +182,20 @@ export default function CodeBlockExample() {
 function CodeBlockPlain() {
   return (
     <Example title="일반">
-      <CodeBlock>
-        <CodeBlockContent>{build}</CodeBlockContent>
-      </CodeBlock>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">기본</p>
+          <CodeBlock>
+            <CodeBlockContent>{build}</CodeBlockContent>
+          </CodeBlock>
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">작게</p>
+          <CodeBlock size="sm">
+            <CodeBlockContent>{build}</CodeBlockContent>
+          </CodeBlock>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -218,39 +226,92 @@ function CodeBlockLineNumbers() {
   )
 }
 
+function CodeBlockHeaderSample({ size }: { size?: "sm" }) {
+  return (
+    <CodeBlock size={size}>
+      <CodeBlockHeader>
+        <CodeBlockTitle>
+          <TerminalIcon
+          />
+          터미널
+        </CodeBlockTitle>
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={install} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent>{install}</CodeBlockContent>
+    </CodeBlock>
+  )
+}
+
 function CodeBlockWithHeader() {
   return (
     <Example title="머리글">
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>
-            <TerminalIcon
-            />
-            터미널
-          </CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={install} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
-        <CodeBlockContent>{install}</CodeBlockContent>
-      </CodeBlock>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">기본</p>
+          <CodeBlockHeaderSample />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">작게</p>
+          <CodeBlockHeaderSample size="sm" />
+        </div>
+      </div>
     </Example>
+  )
+}
+
+function CodeBlockDestructiveSample({ size }: { size?: "sm" }) {
+  return (
+    <CodeBlock size={size} variant="destructive">
+      <CodeBlockHeader>
+        <CodeBlockTitle>오류</CodeBlockTitle>
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={error} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent wrap>{error}</CodeBlockContent>
+    </CodeBlock>
   )
 }
 
 function CodeBlockDestructive() {
   return (
     <Example title="삭제">
-      <CodeBlock variant="destructive">
-        <CodeBlockHeader>
-          <CodeBlockTitle>오류</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={error} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
-        <CodeBlockContent wrap>{error}</CodeBlockContent>
-      </CodeBlock>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">기본</p>
+          <CodeBlockDestructiveSample />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">작게</p>
+          <CodeBlockDestructiveSample size="sm" />
+        </div>
+      </div>
     </Example>
+  )
+}
+
+function CodeBlockDiffSample({
+  size,
+  lines,
+}: {
+  size?: "sm"
+  lines: React.ReactNode[]
+}) {
+  return (
+    <CodeBlock size={size}>
+      <CodeBlockHeader>
+        <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
+      </CodeBlockHeader>
+      <CodeBlockContent lineNumbers>
+        {lines.map((line, index) => (
+          <CodeBlockLine key={index} variant={diff[index]?.variant}>
+            {line}
+          </CodeBlockLine>
+        ))}
+      </CodeBlockContent>
+    </CodeBlock>
   )
 }
 
@@ -262,18 +323,16 @@ function CodeBlockDiff() {
 
   return (
     <Example title="차이">
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
-        </CodeBlockHeader>
-        <CodeBlockContent lineNumbers>
-          {lines.map((line, index) => (
-            <CodeBlockLine key={index} variant={diff[index]?.variant}>
-              {line}
-            </CodeBlockLine>
-          ))}
-        </CodeBlockContent>
-      </CodeBlock>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">기본</p>
+          <CodeBlockDiffSample lines={lines} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">작게</p>
+          <CodeBlockDiffSample size="sm" lines={lines} />
+        </div>
+      </div>
     </Example>
   )
 }
@@ -348,36 +407,6 @@ function CodeBlockEmpty() {
     <Example title="비어 있음">
       <CodeBlock>
         <CodeBlockContent>{""}</CodeBlockContent>
-      </CodeBlock>
-    </Example>
-  )
-}
-
-function CodeBlockSmall() {
-  return (
-    <Example title="작게">
-      <CodeBlock size="sm">
-        <CodeBlockHeader>
-          <CodeBlockTitle>
-            <TerminalIcon
-            />
-            pnpm add ai @ai-sdk/react zod
-          </CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={install} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
-        <CodeBlockContent wrap>{install}</CodeBlockContent>
-      </CodeBlock>
-    </Example>
-  )
-}
-
-function CodeBlockSmallDestructive() {
-  return (
-    <Example title="작은 삭제">
-      <CodeBlock size="sm" variant="destructive">
-        <CodeBlockContent wrap>{error}</CodeBlockContent>
       </CodeBlock>
     </Example>
   )
@@ -748,12 +777,26 @@ function CodeBlockWrapLineNumbers() {
 function CodeBlockStartLine() {
   return (
     <Example title="시작 줄">
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>
-        </CodeBlockHeader>
-        <Highlighted code={middle} language="tsx" lineNumbers startLine={995} />
-      </CodeBlock>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">기본</p>
+          <CodeBlock>
+            <CodeBlockHeader>
+              <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>
+            </CodeBlockHeader>
+            <Highlighted code={middle} language="tsx" lineNumbers startLine={995} />
+          </CodeBlock>
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <p className="text-sm font-medium text-muted-foreground">작게</p>
+          <CodeBlock size="sm">
+            <CodeBlockHeader>
+              <CodeBlockTitle>app/dashboard/page.tsx</CodeBlockTitle>
+            </CodeBlockHeader>
+            <Highlighted code={middle} language="tsx" lineNumbers startLine={995} />
+          </CodeBlock>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -844,43 +887,6 @@ function CodeBlockSmallest() {
         </CodeBlock>
         <CodeBlock>
           <Highlighted code="pnpm dev" language="bash" />
-        </CodeBlock>
-      </div>
-    </Example>
-  )
-}
-
-function CodeBlockSmallCombinations() {
-  const lines = useHighlightedCode(
-    diff.map((line) => line.text).join("\n"),
-    "tsx"
-  )
-
-  return (
-    <Example title="작은 조합">
-      <div className="flex flex-col gap-4">
-        <CodeBlock size="sm">
-          <CodeBlockHeader>
-            <CodeBlockTitle>components/greeting.tsx</CodeBlockTitle>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={source} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
-          <CodeBlockContent lineNumbers>
-            {lines.map((line, index) => (
-              <CodeBlockLine key={index} variant={diff[index]?.variant}>
-                {line}
-              </CodeBlockLine>
-            ))}
-          </CodeBlockContent>
-        </CodeBlock>
-        <CodeBlock size="sm">
-          <Highlighted
-            code={source}
-            language="ts"
-            lineNumbers
-            startLine={995}
-          />
         </CodeBlock>
       </div>
     </Example>

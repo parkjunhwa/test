@@ -31,9 +31,7 @@ export default function AlertDialogExample() {
   return (
     <ExampleWrapper>
       <AlertDialogBasic />
-      <AlertDialogSmall />
       <AlertDialogWithMedia />
-      <AlertDialogSmallWithMedia />
       <AlertDialogDestructive />
       <AlertDialogInDialog />
       <AlertDialogRtl />
@@ -44,45 +42,46 @@ export default function AlertDialogExample() {
 function AlertDialogBasic() {
   return (
     <Example title="기본" className="items-center">
-      <AlertDialog>
-        <AlertDialogTrigger
-          render={<Button variant="outline">기본</Button>}
-        />
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>정말로 진행할까요?</AlertDialogTitle>
-            <AlertDialogDescription>
-              이 작업은 되돌릴 수 없습니다. 계정이 영구 삭제되고 서버의 데이터도 지워집니다.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>취소</AlertDialogCancel>
-            <AlertDialogAction>계속</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </Example>
-  )
-}
-
-function AlertDialogSmall() {
-  return (
-    <Example title="작게" className="items-center">
-      <AlertDialog>
-        <AlertDialogTrigger render={<Button variant="outline">작게</Button>} />
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogTitle>액세서리 연결을 허용할까요?</AlertDialogTitle>
-            <AlertDialogDescription>
-              USB 액세서리가 이 기기에 연결되도록 허용할까요?
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>허용 안 함</AlertDialogCancel>
-            <AlertDialogAction>허용</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <div className="flex flex-col items-center gap-4">
+        <div className="flex min-w-0 flex-col items-center gap-3">
+          <p className="text-sm font-medium text-muted-foreground">기본</p>
+          <AlertDialog>
+            <AlertDialogTrigger
+              render={<Button variant="outline">기본</Button>}
+            />
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>정말로 진행할까요?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  이 작업은 되돌릴 수 없습니다. 계정이 영구 삭제되고 서버의 데이터도 지워집니다.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>취소</AlertDialogCancel>
+                <AlertDialogAction>계속</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+        <div className="flex min-w-0 flex-col items-center gap-3">
+          <p className="text-sm font-medium text-muted-foreground">작게</p>
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button variant="outline">작게</Button>} />
+            <AlertDialogContent size="sm">
+              <AlertDialogHeader>
+                <AlertDialogTitle>액세서리 연결을 허용할까요?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  USB 액세서리가 이 기기에 연결되도록 허용할까요?
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>허용 안 함</AlertDialogCancel>
+                <AlertDialogAction>허용</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -90,56 +89,56 @@ function AlertDialogSmall() {
 function AlertDialogWithMedia() {
   return (
     <Example title="미디어 포함" className="items-center">
-      <AlertDialog>
-        <AlertDialogTrigger
-          render={<Button variant="outline">기본 (미디어)</Button>}
-        />
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogMedia>
-              <BluetoothIcon
-              />
-            </AlertDialogMedia>
-            <AlertDialogTitle>정말로 진행할까요?</AlertDialogTitle>
-            <AlertDialogDescription>
-              계정이 영구 삭제되고 서버의 데이터도 지워집니다.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>취소</AlertDialogCancel>
-            <AlertDialogAction>계속</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </Example>
-  )
-}
-
-function AlertDialogSmallWithMedia() {
-  return (
-    <Example title="미디어가 있는 작게" className="items-center">
-      <AlertDialog>
-        <AlertDialogTrigger
-          render={<Button variant="outline">작게 (미디어)</Button>}
-        />
-
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogMedia>
-              <BluetoothIcon
-              />
-            </AlertDialogMedia>
-            <AlertDialogTitle>액세서리 연결을 허용할까요?</AlertDialogTitle>
-            <AlertDialogDescription>
-              USB 액세서리가 이 기기에 연결되도록 허용할까요?
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>허용 안 함</AlertDialogCancel>
-            <AlertDialogAction>허용</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <div className="flex flex-col items-center gap-4">
+        <div className="flex min-w-0 flex-col items-center gap-3">
+          <p className="text-sm font-medium text-muted-foreground">기본</p>
+          <AlertDialog>
+            <AlertDialogTrigger
+              render={<Button variant="outline">기본 (미디어)</Button>}
+            />
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogMedia>
+                  <BluetoothIcon
+                  />
+                </AlertDialogMedia>
+                <AlertDialogTitle>정말로 진행할까요?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  계정이 영구 삭제되고 서버의 데이터도 지워집니다.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>취소</AlertDialogCancel>
+                <AlertDialogAction>계속</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+        <div className="flex min-w-0 flex-col items-center gap-3">
+          <p className="text-sm font-medium text-muted-foreground">작게</p>
+          <AlertDialog>
+            <AlertDialogTrigger
+              render={<Button variant="outline">작게 (미디어)</Button>}
+            />
+            <AlertDialogContent size="sm">
+              <AlertDialogHeader>
+                <AlertDialogMedia>
+                  <BluetoothIcon
+                  />
+                </AlertDialogMedia>
+                <AlertDialogTitle>액세서리 연결을 허용할까요?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  USB 액세서리가 이 기기에 연결되도록 허용할까요?
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>허용 안 함</AlertDialogCancel>
+                <AlertDialogAction>허용</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+      </div>
     </Example>
   )
 }

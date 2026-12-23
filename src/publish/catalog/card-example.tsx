@@ -57,19 +57,21 @@ const spacingOptions = [
 export default function CardExample() {
   return (
     <ExampleWrapper>
-      <CardDefault />
-      <CardSmall />
+      <CardSizeCompare />
       <CardContentEdgeToEdge />
       <CardCustomSpacing />
-      <CardHeaderWithBorder />
-      <CardFooterWithBorder />
-      <CardHeaderWithBorderSmall />
-      <CardFooterWithBorderSmall />
-      <CardWithImage />
-      <CardWithImageSmall />
+      <CardHeaderWithBorderCompare />
+      <CardFooterWithBorderCompare />
+      <CardWithImageCompare />
       <CardLogin />
       <CardMeetingNotes />
     </ExampleWrapper>
+  )
+}
+
+function CardSizeLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-sm font-medium text-muted-foreground">{children}</p>
   )
 }
 
@@ -271,186 +273,176 @@ function CardMeetingNotes() {
   )
 }
 
-function CardWithImage() {
+function CardImageSample({ size = "default" }: { size?: "default" | "sm" }) {
+  return (
+    <Card size={size} className="relative mx-auto w-full max-w-sm pt-0">
+      <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
+      <img
+        src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="사진: Unsplash"
+        title="사진: Unsplash"
+        className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
+      />
+      <CardHeader>
+        <CardTitle>아름다운 풍경</CardTitle>
+        <CardDescription>
+          자연의 아름다움이 잘 담긴 풍경입니다.
+        </CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button size={size === "sm" ? "sm" : undefined} className="w-full">
+          <PlusIcon data-icon="inline-start" />
+          버튼
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+function CardWithImageCompare() {
   return (
     <Example title="이미지 포함">
-      <Card size="default" className="relative mx-auto w-full max-w-sm pt-0">
-        <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
-        <img
-          src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="사진: Unsplash"
-          title="사진: Unsplash"
-          className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
-        />
-        <CardHeader>
-          <CardTitle>아름다운 풍경</CardTitle>
-          <CardDescription>
-            자연의 아름다움이 잘 담긴 풍경입니다.
-          </CardDescription>
-        </CardHeader>
-        <CardFooter>
-          <Button className="w-full">
-            <PlusIcon data-icon="inline-start" />
-            버튼
-          </Button>
-        </CardFooter>
-      </Card>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>기본</CardSizeLabel>
+          <CardImageSample />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>작게</CardSizeLabel>
+          <CardImageSample size="sm" />
+        </div>
+      </div>
     </Example>
   )
 }
 
-function CardWithImageSmall() {
+function CardHeaderWithBorderSample({
+  size = "default",
+}: {
+  size?: "default" | "sm"
+}) {
   return (
-    <Example title="이미지 (작게) 포함">
-      <Card size="sm" className="relative mx-auto w-full max-w-sm pt-0">
-        <div className="absolute inset-0 z-30 aspect-video bg-primary opacity-50 mix-blend-color" />
-        <img
-          src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="사진: Unsplash"
-          title="사진: Unsplash"
-          className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
-        />
-        <CardHeader>
-          <CardTitle>아름다운 풍경</CardTitle>
-          <CardDescription>
-            자연의 아름다움이 잘 담긴 풍경입니다.
-          </CardDescription>
-        </CardHeader>
-        <CardFooter>
-          <Button size="sm" className="w-full">
-            <PlusIcon data-icon="inline-start" />
-            버튼
-          </Button>
-        </CardFooter>
-      </Card>
-    </Example>
+    <Card size={size} className="mx-auto w-full max-w-sm">
+      <CardHeader className="border-b">
+        <CardTitle>테두리 있는 머리글</CardTitle>
+        <CardDescription>
+          아래 테두리가 있는 머리글을 가진 카드입니다.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>
+          머리글에 아래 테두리가 있어 내용과 시각적으로 구분됩니다.
+        </p>
+      </CardContent>
+    </Card>
   )
 }
 
-function CardHeaderWithBorder() {
+function CardHeaderWithBorderCompare() {
   return (
     <Example title="테두리 있는 머리글">
-      <Card className="mx-auto w-full max-w-sm">
-        <CardHeader className="border-b">
-          <CardTitle>테두리 있는 머리글</CardTitle>
-          <CardDescription>
-            아래 테두리가 있는 머리글을 가진 카드입니다.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p>
-            머리글에 아래 테두리가 있어 내용과 시각적으로 구분됩니다.
-          </p>
-        </CardContent>
-      </Card>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>기본</CardSizeLabel>
+          <CardHeaderWithBorderSample />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>작게</CardSizeLabel>
+          <CardHeaderWithBorderSample size="sm" />
+        </div>
+      </div>
     </Example>
   )
 }
 
-function CardFooterWithBorder() {
+function CardFooterWithBorderSample({
+  size = "default",
+}: {
+  size?: "default" | "sm"
+}) {
+  return (
+    <Card size={size} className="mx-auto w-full max-w-sm">
+      <CardContent>
+        <p>
+          바닥글에 위 테두리가 있어 내용과 시각적으로 구분됩니다.
+        </p>
+      </CardContent>
+      <CardFooter className="border-t">
+        <Button
+          variant="outline"
+          size={size === "sm" ? "sm" : undefined}
+          className="w-full"
+        >
+          테두리 있는 바닥글
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+function CardFooterWithBorderCompare() {
   return (
     <Example title="테두리 있는 바닥글">
-      <Card className="mx-auto w-full max-w-sm">
-        <CardContent>
-          <p>
-            바닥글에 위 테두리가 있어 내용과 시각적으로 구분됩니다.
-          </p>
-        </CardContent>
-        <CardFooter className="border-t">
-          <Button variant="outline" className="w-full">
-            테두리 있는 바닥글
-          </Button>
-        </CardFooter>
-      </Card>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>기본</CardSizeLabel>
+          <CardFooterWithBorderSample />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>작게</CardSizeLabel>
+          <CardFooterWithBorderSample size="sm" />
+        </div>
+      </div>
     </Example>
   )
 }
 
-function CardDefault() {
+function CardSizeSample({ size = "default" }: { size?: "default" | "sm" }) {
+  const small = size === "sm"
+
   return (
-    <Example title="기본 크기">
-      <Card size="default" className="mx-auto w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>기본 카드</CardTitle>
-          <CardDescription>
-            이 카드는 기본 크기를 사용합니다.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p>
-            카드는 크기 속성을 받으며, 기본값은 보통 간격의 default입니다.
-          </p>
-        </CardContent>
-        <CardFooter>
-          <Button variant="outline" className="w-full">
-            작업
-          </Button>
-        </CardFooter>
-      </Card>
-    </Example>
+    <Card size={size} className="mx-auto w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>{small ? "작은 카드" : "기본 카드"}</CardTitle>
+        <CardDescription>
+          {small
+            ? "이 카드는 작은 크기를 사용합니다."
+            : "이 카드는 기본 크기를 사용합니다."}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>
+          {small
+            ? "카드를 더 작게 보이려면 크기 속성을 sm으로 두면 됩니다."
+            : "카드는 크기 속성을 받으며, 기본값은 보통 간격의 default입니다."}
+        </p>
+      </CardContent>
+      <CardFooter>
+        <Button
+          variant="outline"
+          size={small ? "sm" : undefined}
+          className="w-full"
+        >
+          작업
+        </Button>
+      </CardFooter>
+    </Card>
   )
 }
 
-function CardSmall() {
+function CardSizeCompare() {
   return (
-    <Example title="작은 크기">
-      <Card size="sm" className="mx-auto w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>작은 카드</CardTitle>
-          <CardDescription>
-            이 카드는 작은 크기를 사용합니다.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p>
-            카드를 더 작게 보이려면 크기 속성을 sm으로 두면 됩니다.
-          </p>
-        </CardContent>
-        <CardFooter>
-          <Button variant="outline" size="sm" className="w-full">
-            작업
-          </Button>
-        </CardFooter>
-      </Card>
-    </Example>
-  )
-}
-
-function CardHeaderWithBorderSmall() {
-  return (
-    <Example title="테두리 있는 머리글 (작게)">
-      <Card size="sm" className="mx-auto w-full max-w-sm">
-        <CardHeader className="border-b">
-          <CardTitle>테두리 있는 머리글</CardTitle>
-          <CardDescription>
-            아래 테두리가 있는 머리글을 가진 작은 카드입니다.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p>
-            머리글에 아래 테두리가 있어 내용과 시각적으로 구분됩니다.
-          </p>
-        </CardContent>
-      </Card>
-    </Example>
-  )
-}
-
-function CardFooterWithBorderSmall() {
-  return (
-    <Example title="테두리 있는 바닥글 (작게)">
-      <Card size="sm" className="mx-auto w-full max-w-sm">
-        <CardContent>
-          <p>
-            바닥글에 위 테두리가 있어 내용과 시각적으로 구분됩니다.
-          </p>
-        </CardContent>
-        <CardFooter className="border-t">
-          <Button variant="outline" size="sm" className="w-full">
-            테두리 있는 바닥글
-          </Button>
-        </CardFooter>
-      </Card>
+    <Example title="크기">
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>기본</CardSizeLabel>
+          <CardSizeSample />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <CardSizeLabel>작게</CardSizeLabel>
+          <CardSizeSample size="sm" />
+        </div>
+      </div>
     </Example>
   )
 }
