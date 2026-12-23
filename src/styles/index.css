@@ -279,7 +279,7 @@
   margin-bottom: 0;
   border-top: 1px solid var(--border);
   background: color-mix(in oklch, var(--muted) 50%, transparent);
-  padding: 0.5rem 1rem;
+  padding: 1rem;
 }
 
 .tp-ui-modal .app-time-picker .tp-ui-keyboard-icon-wrapper {
