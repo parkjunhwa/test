@@ -27,14 +27,6 @@ import {
   ExampleWrapper,
 } from "@/publish/catalog/example"
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
@@ -74,59 +66,50 @@ export default function ChartExample() {
 function ChartAreaExample() {
   return (
     <Example title="영역 차트">
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle>영역 차트</CardTitle>
-          <CardDescription>
-            최근 6개월 방문자 합계
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ChartContainer config={areaChartConfig}>
-            <AreaChart
-              accessibilityLayer
-              data={areaChartData}
-              margin={{
-                left: 12,
-                right: 12,
-              }}
-            >
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="month"
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                tickFormatter={(value) => value.slice(0, 3)}
-              />
-              <ChartTooltip
-                cursor={false}
-                content={<ChartTooltipContent indicator="line" />}
-              />
-              <Area
-                dataKey="desktop"
-                type="natural"
-                fill="var(--color-desktop)"
-                fillOpacity={0.4}
-                stroke="var(--color-desktop)"
-              />
-            </AreaChart>
-          </ChartContainer>
-        </CardContent>
-        <CardFooter>
-          <div className="flex w-full items-start gap-2">
-            <div className="grid gap-2">
-              <div className="flex items-center gap-2 leading-none font-medium">
-                이번 달 5.2% 상승 
-                <TrendingUpIcon className="size-4" />
-              </div>
-              <div className="flex items-center gap-2 leading-none text-muted-foreground">
-                2024.01.01 - 2024.06.30
-              </div>
+      <div className="flex w-full flex-col gap-3">
+        <p className="text-sm text-muted-foreground">최근 6개월 방문자 합계</p>
+        <ChartContainer config={areaChartConfig}>
+          <AreaChart
+            accessibilityLayer
+            data={areaChartData}
+            margin={{
+              left: 12,
+              right: 12,
+            }}
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              tickFormatter={(value) => value.slice(0, 3)}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="line" />}
+            />
+            <Area
+              dataKey="desktop"
+              type="natural"
+              fill="var(--color-desktop)"
+              fillOpacity={0.4}
+              stroke="var(--color-desktop)"
+            />
+          </AreaChart>
+        </ChartContainer>
+        <div className="flex w-full items-start gap-2">
+          <div className="grid gap-2">
+            <div className="flex items-center gap-2 leading-none font-medium">
+              이번 달 5.2% 상승
+              <TrendingUpIcon className="size-4" />
+            </div>
+            <div className="flex items-center gap-2 leading-none text-muted-foreground">
+              2024.01.01 - 2024.06.30
             </div>
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -154,41 +137,36 @@ const barChartConfig = {
 function ChartBarExample() {
   return (
     <Example title="막대 차트">
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle>막대 차트 - 여러 계열</CardTitle>
-          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ChartContainer config={barChartConfig}>
-            <BarChart accessibilityLayer data={barChartData}>
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="month"
-                tickLine={false}
-                tickMargin={10}
-                axisLine={false}
-                tickFormatter={(value) => value.slice(0, 3)}
-              />
-              <ChartTooltip
-                cursor={false}
-                content={<ChartTooltipContent indicator="dashed" />}
-              />
-              <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-              <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
-            </BarChart>
-          </ChartContainer>
-        </CardContent>
-        <CardFooter className="flex-col items-start gap-2">
+      <div className="flex w-full flex-col gap-3">
+        <p className="text-sm text-muted-foreground">2024.01.01 - 2024.06.30</p>
+        <ChartContainer config={barChartConfig}>
+          <BarChart accessibilityLayer data={barChartData}>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              tickMargin={10}
+              axisLine={false}
+              tickFormatter={(value) => value.slice(0, 3)}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="dashed" />}
+            />
+            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+            <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+          </BarChart>
+        </ChartContainer>
+        <div className="flex flex-col items-start gap-2">
           <div className="flex gap-2 leading-none font-medium">
-            이번 달 5.2% 상승 
+            이번 달 5.2% 상승
             <TrendingUpIcon className="size-4" />
           </div>
           <div className="leading-none text-muted-foreground">
             최근 6개월 방문자 합계
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -216,61 +194,54 @@ const lineChartConfig = {
 function ChartLineExample() {
   return (
     <Example title="선 차트">
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle>선 차트 - 여러 계열</CardTitle>
-          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ChartContainer config={lineChartConfig}>
-            <LineChart
-              accessibilityLayer
-              data={lineChartData}
-              margin={{
-                left: 12,
-                right: 12,
-              }}
-            >
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="month"
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                tickFormatter={(value) => value.slice(0, 3)}
-              />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-              <Line
-                dataKey="desktop"
-                type="monotone"
-                stroke="var(--color-desktop)"
-                strokeWidth={2}
-                dot={false}
-              />
-              <Line
-                dataKey="mobile"
-                type="monotone"
-                stroke="var(--color-mobile)"
-                strokeWidth={2}
-                dot={false}
-              />
-            </LineChart>
-          </ChartContainer>
-        </CardContent>
-        <CardFooter>
-          <div className="flex w-full items-start gap-2">
-            <div className="grid gap-2">
-              <div className="flex items-center gap-2 leading-none font-medium">
-                이번 달 5.2% 상승 
-                <TrendingUpIcon className="size-4" />
-              </div>
-              <div className="flex items-center gap-2 leading-none text-muted-foreground">
-                최근 6개월 방문자 합계
-              </div>
+      <div className="flex w-full flex-col gap-3">
+        <p className="text-sm text-muted-foreground">2024.01.01 - 2024.06.30</p>
+        <ChartContainer config={lineChartConfig}>
+          <LineChart
+            accessibilityLayer
+            data={lineChartData}
+            margin={{
+              left: 12,
+              right: 12,
+            }}
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              tickFormatter={(value) => value.slice(0, 3)}
+            />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+            <Line
+              dataKey="desktop"
+              type="monotone"
+              stroke="var(--color-desktop)"
+              strokeWidth={2}
+              dot={false}
+            />
+            <Line
+              dataKey="mobile"
+              type="monotone"
+              stroke="var(--color-mobile)"
+              strokeWidth={2}
+              dot={false}
+            />
+          </LineChart>
+        </ChartContainer>
+        <div className="flex w-full items-start gap-2">
+          <div className="grid gap-2">
+            <div className="flex items-center gap-2 leading-none font-medium">
+              이번 달 5.2% 상승
+              <TrendingUpIcon className="size-4" />
+            </div>
+            <div className="flex items-center gap-2 leading-none text-muted-foreground">
+              최근 6개월 방문자 합계
             </div>
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -316,71 +287,68 @@ function ChartPieExample() {
 
   return (
     <Example title="원형 차트">
-      <Card className="w-full">
-        <CardHeader className="items-center pb-0">
-          <CardTitle>원형 차트 - 글자가 있는 도넛</CardTitle>
-          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
-        </CardHeader>
-        <CardContent className="flex-1 pb-0">
-          <ChartContainer
-            config={pieChartConfig}
-            className="mx-auto aspect-square max-h-[250px]"
-          >
-            <PieChart>
-              <ChartTooltip
-                cursor={false}
-                content={<ChartTooltipContent hideLabel />}
-              />
-              <Pie
-                data={pieChartData}
-                dataKey="visitors"
-                nameKey="browser"
-                innerRadius={60}
-                strokeWidth={5}
-              >
-                <Label
-                  content={({ viewBox }) => {
-                    if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                      return (
-                        <text
+      <div className="flex w-full flex-col items-center gap-3">
+        <p className="w-full text-sm text-muted-foreground">
+          2024.01.01 - 2024.06.30
+        </p>
+        <ChartContainer
+          config={pieChartConfig}
+          className="mx-auto aspect-square w-full max-h-[250px]"
+        >
+          <PieChart>
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel />}
+            />
+            <Pie
+              data={pieChartData}
+              dataKey="visitors"
+              nameKey="browser"
+              innerRadius={60}
+              strokeWidth={5}
+            >
+              <Label
+                content={({ viewBox }) => {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                    return (
+                      <text
+                        x={viewBox.cx}
+                        y={viewBox.cy}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                      >
+                        <tspan
                           x={viewBox.cx}
                           y={viewBox.cy}
-                          textAnchor="middle"
-                          dominantBaseline="middle"
+                          className="fill-foreground text-3xl font-bold"
                         >
-                          <tspan
-                            x={viewBox.cx}
-                            y={viewBox.cy}
-                            className="fill-foreground text-3xl font-bold"
-                          >
-                            {totalVisitors.toLocaleString()}
-                          </tspan>
-                          <tspan
-                            x={viewBox.cx}
-                            y={(viewBox.cy || 0) + 24}
-                            className="fill-muted-foreground"
-                          >
-                            방문자
-                          </tspan>
-                        </text>
-                      )
-                    }
-                  }}
-                />
-              </Pie>
-            </PieChart>
-          </ChartContainer>
-        </CardContent>
-        <CardFooter className="flex-col gap-2">
+                          {totalVisitors.toLocaleString()}
+                        </tspan>
+                        <tspan
+                          x={viewBox.cx}
+                          y={(viewBox.cy || 0) + 24}
+                          className="fill-muted-foreground"
+                        >
+                          방문자
+                        </tspan>
+                      </text>
+                    )
+                  }
+                }}
+              />
+            </Pie>
+          </PieChart>
+        </ChartContainer>
+        <div className="flex flex-col items-center gap-2">
           <div className="flex items-center gap-2 leading-none font-medium">
-            이번 달 5.2% 상승 
+            이번 달 5.2% 상승
             <TrendingUpIcon className="size-4" />
           </div>
           <div className="leading-none text-muted-foreground">
             최근 6개월 방문자 합계
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -408,44 +376,39 @@ const radarChartConfig = {
 function ChartRadarExample() {
   return (
     <Example title="방사형 차트">
-      <Card className="w-full">
-        <CardHeader className="items-center pb-4">
-          <CardTitle>방사형 차트 - 여러 계열</CardTitle>
-          <CardDescription>
-            최근 6개월 방문자 합계
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pb-0">
-          <ChartContainer
-            config={radarChartConfig}
-            className="mx-auto aspect-square max-h-[250px]"
-          >
-            <RadarChart data={radarChartData}>
-              <ChartTooltip
-                cursor={false}
-                content={<ChartTooltipContent indicator="line" />}
-              />
-              <PolarAngleAxis dataKey="month" />
-              <PolarGrid />
-              <Radar
-                dataKey="desktop"
-                fill="var(--color-desktop)"
-                fillOpacity={0.6}
-              />
-              <Radar dataKey="mobile" fill="var(--color-mobile)" />
-            </RadarChart>
-          </ChartContainer>
-        </CardContent>
-        <CardFooter className="flex-col gap-2">
+      <div className="flex w-full flex-col items-center gap-3">
+        <p className="w-full text-sm text-muted-foreground">
+          최근 6개월 방문자 합계
+        </p>
+        <ChartContainer
+          config={radarChartConfig}
+          className="mx-auto aspect-square w-full max-h-[250px]"
+        >
+          <RadarChart data={radarChartData}>
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="line" />}
+            />
+            <PolarAngleAxis dataKey="month" />
+            <PolarGrid />
+            <Radar
+              dataKey="desktop"
+              fill="var(--color-desktop)"
+              fillOpacity={0.6}
+            />
+            <Radar dataKey="mobile" fill="var(--color-mobile)" />
+          </RadarChart>
+        </ChartContainer>
+        <div className="flex flex-col items-center gap-2">
           <div className="flex items-center gap-2 leading-none font-medium">
-            이번 달 5.2% 상승 
+            이번 달 5.2% 상승
             <TrendingUpIcon className="size-4" />
           </div>
           <div className="flex items-center gap-2 leading-none text-muted-foreground">
             2024.01.01 - 2024.06.30
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </Example>
   )
 }
@@ -467,74 +430,71 @@ const radialChartConfig = {
 function ChartRadialExample() {
   return (
     <Example title="원형 진행 차트">
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle>원형 진행 차트 - 모양</CardTitle>
-          <CardDescription>2024.01.01 - 2024.06.30</CardDescription>
-        </CardHeader>
-        <CardContent className="flex-1 pb-0">
-          <ChartContainer
-            config={radialChartConfig}
-            className="mx-auto aspect-square max-h-[210px]"
+      <div className="flex w-full flex-col items-center gap-3">
+        <p className="w-full text-sm text-muted-foreground">
+          2024.01.01 - 2024.06.30
+        </p>
+        <ChartContainer
+          config={radialChartConfig}
+          className="mx-auto aspect-square w-full max-h-[210px]"
+        >
+          <RadialBarChart
+            data={radialChartData}
+            endAngle={100}
+            innerRadius={64}
+            outerRadius={94}
           >
-            <RadialBarChart
-              data={radialChartData}
-              endAngle={100}
-              innerRadius={64}
-              outerRadius={94}
-            >
-              <PolarGrid
-                gridType="circle"
-                radialLines={false}
-                stroke="none"
-                className="first:fill-muted last:fill-background"
-                polarRadius={[86, 74]}
-              />
-              <RadialBar dataKey="visitors" background />
-              <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-                <Label
-                  content={({ viewBox }) => {
-                    if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                      return (
-                        <text
+            <PolarGrid
+              gridType="circle"
+              radialLines={false}
+              stroke="none"
+              className="first:fill-muted last:fill-background"
+              polarRadius={[86, 74]}
+            />
+            <RadialBar dataKey="visitors" background />
+            <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+              <Label
+                content={({ viewBox }) => {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                    return (
+                      <text
+                        x={viewBox.cx}
+                        y={viewBox.cy}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                      >
+                        <tspan
                           x={viewBox.cx}
                           y={viewBox.cy}
-                          textAnchor="middle"
-                          dominantBaseline="middle"
+                          className="fill-foreground text-4xl font-bold"
                         >
-                          <tspan
-                            x={viewBox.cx}
-                            y={viewBox.cy}
-                            className="fill-foreground text-4xl font-bold"
-                          >
-                            {radialChartData[0].visitors.toLocaleString()}
-                          </tspan>
-                          <tspan
-                            x={viewBox.cx}
-                            y={(viewBox.cy || 0) + 24}
-                            className="fill-muted-foreground"
-                          >
-                            방문자
-                          </tspan>
-                        </text>
-                      )
-                    }
-                  }}
-                />
-              </PolarRadiusAxis>
-            </RadialBarChart>
-          </ChartContainer>
-        </CardContent>
-        <CardFooter className="flex-col gap-2">
+                          {radialChartData[0].visitors.toLocaleString()}
+                        </tspan>
+                        <tspan
+                          x={viewBox.cx}
+                          y={(viewBox.cy || 0) + 24}
+                          className="fill-muted-foreground"
+                        >
+                          방문자
+                        </tspan>
+                      </text>
+                    )
+                  }
+                }}
+              />
+            </PolarRadiusAxis>
+          </RadialBarChart>
+        </ChartContainer>
+        <div className="flex flex-col items-center gap-2">
           <div className="flex items-center gap-2 leading-none font-medium">
-            이번 달 5.2% 상승 
+            이번 달 5.2% 상승
             <TrendingUpIcon className="size-4" />
           </div>
           <div className="leading-none text-muted-foreground">
             최근 6개월 방문자 합계
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     </Example>
   )
 }
