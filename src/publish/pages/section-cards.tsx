@@ -2,8 +2,8 @@ import { Badge } from "@/components/ui/badge"
 import {
   Card,
   CardAction,
+  CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -26,15 +26,12 @@ export function SectionCards() {
             </Badge>
           </CardAction>
         </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            이번 달 상승세{" "}
-            <TrendingUpIcon className="size-4" />
-          </div>
-          <div className="text-muted-foreground">
-            최근 6개월 방문자
-          </div>
-        </CardFooter>
+        <CardContent>
+          <p className="text-sm leading-5 break-keep text-muted-foreground">
+            이번 달 상승세. 최근 6개월 방문자
+            <TrendingUpIcon className="ml-1 inline-block size-4 align-[-0.2em]" />
+          </p>
+        </CardContent>
       </Card>
       <Card className="@container/card">
         <CardHeader>
@@ -50,15 +47,12 @@ export function SectionCards() {
             </Badge>
           </CardAction>
         </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            이번 기간 20% 감소{" "}
-            <TrendingDownIcon className="size-4" />
-          </div>
-          <div className="text-muted-foreground">
-            유입에 주의가 필요합니다
-          </div>
-        </CardFooter>
+        <CardContent>
+          <p className="text-sm leading-5 break-keep text-muted-foreground">
+            이번 기간 20% 감소. 유입에 주의가 필요합니다
+            <TrendingDownIcon className="ml-1 inline-block size-4 align-[-0.2em]" />
+          </p>
+        </CardContent>
       </Card>
       <Card className="@container/card">
         <CardHeader>
@@ -74,13 +68,12 @@ export function SectionCards() {
             </Badge>
           </CardAction>
         </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            사용자 유지율이 높습니다{" "}
-            <TrendingUpIcon className="size-4" />
-          </div>
-          <div className="text-muted-foreground">참여가 목표를 넘었습니다</div>
-        </CardFooter>
+        <CardContent>
+          <p className="text-sm leading-5 break-keep text-muted-foreground">
+            사용자 유지율이 높습니다. 참여가 목표를 넘었습니다
+            <TrendingUpIcon className="ml-1 inline-block size-4 align-[-0.2em]" />
+          </p>
+        </CardContent>
       </Card>
       <Card className="@container/card">
         <CardHeader>
@@ -96,13 +89,12 @@ export function SectionCards() {
             </Badge>
           </CardAction>
         </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            실적이 꾸준히 오르고 있습니다{" "}
-            <TrendingUpIcon className="size-4" />
-          </div>
-          <div className="text-muted-foreground">성장 전망을 충족합니다</div>
-        </CardFooter>
+        <CardContent>
+          <p className="text-sm leading-5 break-keep text-muted-foreground">
+            실적이 꾸준히 오르고 있습니다. 성장 전망을 충족합니다
+            <TrendingUpIcon className="ml-1 inline-block size-4 align-[-0.2em]" />
+          </p>
+        </CardContent>
       </Card>
     </div>
   )
