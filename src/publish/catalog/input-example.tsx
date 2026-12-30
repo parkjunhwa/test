@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import {
   Example,
   ExampleWrapper,
@@ -10,6 +12,12 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/input-group"
 import {
   NativeSelect,
   NativeSelectOption,
@@ -32,6 +40,7 @@ export default function InputExample() {
       <InputWithDescription />
       <InputDisabled />
       <InputTypes />
+      <InputThousands />
       <InputWithSelect />
       <InputWithButton />
       <InputWithNativeSelect />
@@ -122,7 +131,7 @@ function InputTypes() {
           <Input
             id="input-demo-tel"
             type="tel"
-            placeholder="+1 (555) 123-4567"
+            placeholder="+82 10-1234-5678"
           />
         </Field>
         <Field>
@@ -154,6 +163,75 @@ function InputTypes() {
           <Input id="input-demo-file" type="file" />
         </Field>
       </div>
+    </Example>
+  )
+}
+
+function formatThousands(digits: string) {
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+}
+
+function digitCountBefore(value: string, caret: number) {
+  return value.slice(0, caret).replace(/\D/g, "").length
+}
+
+function caretFromDigitCount(formatted: string, digits: number) {
+  if (digits <= 0) return 0
+
+  let seen = 0
+  for (let index = 0; index < formatted.length; index += 1) {
+    if (/\d/.test(formatted[index] ?? "")) {
+      seen += 1
+      if (seen === digits) return index + 1
+    }
+  }
+
+  return formatted.length
+}
+
+function InputThousands() {
+  const [digits, setDigits] = React.useState("")
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const caretDigitsRef = React.useRef(0)
+  const formatted = formatThousands(digits)
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const nextValue = event.target.value
+    const caret = event.target.selectionStart ?? nextValue.length
+    caretDigitsRef.current = digitCountBefore(nextValue, caret)
+    setDigits(nextValue.replace(/\D/g, ""))
+  }
+
+  React.useLayoutEffect(() => {
+    const node = inputRef.current
+    if (!node || document.activeElement !== node) return
+    const caret = caretFromDigitCount(node.value, caretDigitsRef.current)
+    node.setSelectionRange(caret, caret)
+  }, [digits])
+
+  return (
+    <Example title="천 단위 구분">
+      <Field>
+        <FieldLabel htmlFor="input-demo-thousands">금액</FieldLabel>
+        <InputGroup>
+          <InputGroupAddon>
+            <InputGroupText aria-hidden="true">₩</InputGroupText>
+          </InputGroupAddon>
+          <InputGroupInput
+            ref={inputRef}
+            id="input-demo-thousands"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="1,000,000"
+            value={formatted}
+            onChange={handleChange}
+          />
+        </InputGroup>
+        <FieldDescription>
+          숫자만 입력할 수 있고, 세 자리마다 쉼표가 표시됩니다.
+        </FieldDescription>
+      </Field>
     </Example>
   )
 }
@@ -195,9 +273,9 @@ function InputWithNativeSelect() {
   return (
     <Example title="기본 선택 포함">
       <div className="flex w-full gap-2">
-        <Input type="tel" placeholder="(555) 123-4567" className="flex-1" />
-        <NativeSelect defaultValue="+1">
-          <NativeSelectOption value="+1">+1</NativeSelectOption>
+        <Input type="tel" placeholder="10-1234-5678" className="flex-1" />
+        <NativeSelect defaultValue="+82">
+          <NativeSelectOption value="+82">+82</NativeSelectOption>
           <NativeSelectOption value="+44">+44</NativeSelectOption>
           <NativeSelectOption value="+46">+46</NativeSelectOption>
         </NativeSelect>
@@ -232,7 +310,7 @@ function InputForm() {
               <Input
                 id="form-phone"
                 type="tel"
-                placeholder="+1 (555) 123-4567"
+                placeholder="+82 10-1234-5678"
               />
             </Field>
             <Field>

@@ -58,7 +58,7 @@ import {
 import { SearchIcon, EyeOffIcon, MicIcon, RadioIcon, InfoIcon, StarIcon, CopyIcon, TrashIcon, ChevronDownIcon, SparklesIcon, CheckIcon, MailIcon, ExternalLinkIcon, ArrowUpIcon, CodeIcon, RefreshCwIcon } from "lucide-react"
 
 export default function InputGroupExample() {
-  const [country, setCountry] = useState("+1")
+  const [country, setCountry] = useState("+82")
 
   return (
     <ExampleWrapper className="min-w-0">
@@ -335,8 +335,8 @@ function InputGroupWithTooltip({
                   sideOffset={10}
                   alignOffset={-8}
                 >
-                  <DropdownMenuItem onClick={() => setCountry("+1")}>
-                    +1
+                  <DropdownMenuItem onClick={() => setCountry("+82")}>
+                    +82
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setCountry("+44")}>
                     +44
