@@ -226,7 +226,11 @@ function InputThousands() {
             placeholder="1,000,000"
             value={formatted}
             onChange={handleChange}
+            className="text-right tabular-nums"
           />
+          <InputGroupAddon align="inline-end">
+            <InputGroupText aria-hidden="true">원</InputGroupText>
+          </InputGroupAddon>
         </InputGroup>
         <FieldDescription>
           숫자만 입력할 수 있고, 세 자리마다 쉼표가 표시됩니다.
